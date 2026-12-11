@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://j1ui703djcks"]
+
+[ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Scenes/Squiggle.gdshader" id="1_0bw36"]
+[ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprites/Alien.png" id="2_jhj3k"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_73qxa"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jhj3k"]
+noise = SubResource("FastNoiseLite_73qxa")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jowom"]
+shader = ExtResource("1_0bw36")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 4.0
+shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
+
+[node name="PiLab" type="Node2D" unique_id=118986655]
+
+[node name="Alien" type="Sprite2D" parent="." unique_id=1023478822]
+material = SubResource("ShaderMaterial_jowom")
+position = Vector2(701, 549)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_jhj3k")
