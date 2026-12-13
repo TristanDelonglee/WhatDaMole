@@ -10,10 +10,11 @@ height = 19.999998
 
 [node name="Mole" type="Node2D" unique_id=935970459]
 script = ExtResource("1_u6efl")
+_positionOffset = Vector2(0, 0)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1898386034]
 modulate = Color(0.5657274, 0.40459657, 0.20377713, 1)
-position = Vector2(0, 1)
+position = Vector2(0, -0.5)
 mesh = SubResource("CapsuleMesh_g4v7s")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="MeshInstance2D" unique_id=193070032]
