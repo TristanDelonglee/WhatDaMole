@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://egv4difxva34"]
+
+[ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="1_5xpld"]
+[ext_resource type="Script" uid="uid://c011gxqn4ij72" path="res://Scripts/GameManager.gd" id="2_1kld7"]
+[ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/SpawnManager.gd" id="2_3nbxp"]
+
+[node name="ValentinTestingScene" type="Node2D" unique_id=464869137]
+
+[node name="Grid" parent="." unique_id=14147166 instance=ExtResource("1_5xpld")]
+_rowsNumberCurrent = 7
+_columnsNumberCurrent = 7
+
+[node name="Spawner" type="Node" parent="." unique_id=534146849 node_paths=PackedStringArray("_GRID")]
+script = ExtResource("2_3nbxp")
+_GRID = NodePath("../Grid")
+_spawnCooldown = 0.5
+_spawnNumber = 10
+_spawnEnabled = true
+
+[node name="GameManager" type="Node" parent="." unique_id=334156139 node_paths=PackedStringArray("_GRID", "_SPAWNER")]
+script = ExtResource("2_1kld7")
+_GRID = NodePath("../Grid")
+_SPAWNER = NodePath("../Spawner")
