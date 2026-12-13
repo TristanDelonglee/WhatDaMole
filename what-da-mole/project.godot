@@ -13,7 +13,7 @@ config_version=5
 config/name="WhatDaMole"
 run/main_scene="uid://b5uon08bxq3i3"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://Art/icon.svg"
 
 [display]
 

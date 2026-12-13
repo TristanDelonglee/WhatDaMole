@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b67gvlgmfd8m0"]
+
+[ext_resource type="Script" uid="uid://b7ueo2ghp7j23" path="res://Scripts/HammerTest.gd" id="1_mudeb"]
+[ext_resource type="Texture2D" uid="uid://dg61url1hx8ot" path="res://Art/icon.svg" id="2_47xxv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_47xxv"]
+
+[node name="TestHammer" type="Node2D" unique_id=2143235703]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1060236018]
+script = ExtResource("1_mudeb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1830470759]
+shape = SubResource("RectangleShape2D_47xxv")
+debug_color = Color(0, 0, 18.892157, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000516676]
+texture = ExtResource("2_47xxv")
