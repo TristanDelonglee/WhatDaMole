@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dluyudrelbjwv"]
+
+[ext_resource type="Texture2D" uid="uid://dybfxyk74i5h1" path="res://Assets/FX_Texture/FX_Texture_taupe/Diamong.png" id="1_k32fb"]
+
+[sub_resource type="Curve" id="Curve_aicjj"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 10.140839), 0.0, 0.0, 0, 0, Vector2(1, -5.070404), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jirx8"]
+curve = SubResource("Curve_aicjj")
+
+[sub_resource type="Curve" id="Curve_myp8c"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.50390625, 0.13207549), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8aeyg"]
+curve = SubResource("Curve_myp8c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6doqv"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 500.0
+initial_velocity_max = 500.0
+angular_velocity_curve = SubResource("CurveTexture_jirx8")
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_8aeyg")
+hue_variation_min = 0.62999994
+hue_variation_max = 0.91999996
+
+[node name="Spawn" type="GPUParticles2D" unique_id=554613243]
+emitting = false
+amount = 30
+texture = ExtResource("1_k32fb")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_6doqv")

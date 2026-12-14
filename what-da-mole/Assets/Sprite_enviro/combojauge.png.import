@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8gwj5ut0qpfy"
-path="res://.godot/imported/Alien.png-96f3b4c72995452f1fc72fec04ac3db9.ctex"
+uid="uid://1wtbyoctksbb"
+path="res://.godot/imported/combojauge.png-a71c89aa317f15077e5f25ac91eb4c9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Alien.png"
-dest_files=["res://.godot/imported/Alien.png-96f3b4c72995452f1fc72fec04ac3db9.ctex"]
+source_file="res://Assets/Sprite_enviro/combojauge.png"
+dest_files=["res://.godot/imported/combojauge.png-a71c89aa317f15077e5f25ac91eb4c9b.ctex"]
 
 [params]
 

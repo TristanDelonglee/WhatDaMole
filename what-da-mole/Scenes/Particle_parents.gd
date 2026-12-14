@@ -3,8 +3,12 @@ extends Node2D
 @export var emitters : Array[GPUParticles2D]
 var lifeTime = 0
 
+func _ready() -> void:
+	get_parent().wrongtaupe.connect(_go)
+	pass
 
-func _ready():
+
+func _go():
 	startEmitters()
 	getLifetime()
 	await get_tree().create_timer(lifeTime).timeout
@@ -30,3 +34,8 @@ func startEmitters():
 func disposeOfEmitters():
 	for emitter in emitters:
 		emitter.queue_free()
+
+
+func _on_fenetre_fx_wrongtaupe() -> void:
+	_go()
+	pass # Replace with function body.
