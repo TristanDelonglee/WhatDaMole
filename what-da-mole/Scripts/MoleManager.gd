@@ -53,9 +53,9 @@ func SetZIndex(z: int):
 	pass
 
 # Events
-func _on_static_body_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event.is_action_pressed("HammerBeat"):
-		get_viewport().set_input_as_handled()
-		SoundPlayerManager.PlaySound(_hitSound)
-		Die()
-	pass
+#func _on_static_body_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	#if event.is_action_pressed("HammerBeat"):
+	#	get_viewport().set_input_as_handled()
+	#	SoundPlayerManager.PlaySound(_hitSound)
+	#	Die()
+	#pass

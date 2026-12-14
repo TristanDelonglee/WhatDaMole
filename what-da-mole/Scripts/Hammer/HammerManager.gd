@@ -38,6 +38,7 @@ var cooldown_timer: float = 0.0
 var has_dealt_hit: bool = false
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	shadow_area.scale.x = shadow_target_size
 	shadow_area.scale.y = shadow_target_size
 
@@ -48,7 +49,7 @@ func _process(delta: float) -> void:
 
 	# Récupère la position actuelle de la souris dans l'espace
 	var mouse_pos: Vector2 = pivot.get_global_mouse_position()
-	shadow_area.position = mouse_pos
+	shadow_area.global_position = mouse_pos
 	# Calcule la position cible en ajoutant le décalage `idle_offset` à la souris.
 	var rest_pos: Vector2 = mouse_pos + idle_offset
 
@@ -144,18 +145,18 @@ func _notify_targets() -> void:
 	var touched_any := false
 
 	# Parcourt toutes les `Area2D` qui chevauchent `hit_area`.
-	for area in hit_area.get_overlapping_areas():
+	for area in shadow_area.get_overlapping_areas():
 		# Vérifie que la cible possède bien une méthode `on_hammer_hit` avant de l'appeler.
-		if area.has_method("on_hammer_hit"):
+		if area.has_method("Die"):
 			touched_any = true
-			area.on_hammer_hit(hit_data)
+			area.Die()
 
 	# Parcourt également tous les corps qui chevauchent `hit_area`.
-	for body in hit_area.get_overlapping_bodies():
+	for body in shadow_area.get_overlapping_bodies():
 		# Vérifie la présence de `on_hammer_hit` puis transmet `hit_data`.
-		if body.has_method("on_hammer_hit"):
+		if body.get_parent().has_method("Die"):
 			touched_any = true
-			body.on_hammer_hit(hit_data)
+			body.Die()
 
 	# Affiche un résumé de l'impact dans la console de sortie.
 	print("Impact à ", pivot.global_position, " | Cible touchée : ", touched_any)
