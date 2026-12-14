@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bx06k308us36r"]
+
+[ext_resource type="Texture2D" uid="uid://ryb4uhwxpwxp" path="res://Assets/FX_Texture/FX_Texture_taupe/Etoile.png" id="1_aynqu"]
+
+[sub_resource type="Curve" id="Curve_phe81"]
+_data = [Vector2(0.017341033, 0.47407407), 0.0, 0.0, 0, 0, Vector2(0.2687861, 1), 0.0, 0.0, 0, 0, Vector2(0.7456647, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_srjhj"]
+curve = SubResource("Curve_phe81")
+
+[sub_resource type="Curve" id="Curve_73qxa"]
+_data = [Vector2(0, 0.5111111), 0.0, 0.0, 0, 0, Vector2(0.3381503, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.11851847), 0.1192074, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_7l53p"]
+curve = SubResource("Curve_73qxa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cht82"]
+particle_flag_disable_z = true
+direction = Vector3(-1, -1, 0)
+spread = 0.0
+initial_velocity_min = 500.0
+initial_velocity_max = 500.0
+angular_velocity_min = 359.99997
+angular_velocity_max = 359.99997
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_7l53p")
+alpha_curve = SubResource("CurveTexture_srjhj")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.7
+
+[node name="Bonk" type="GPUParticles2D" unique_id=421146213]
+emitting = false
+texture = ExtResource("1_aynqu")
+one_shot = true
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_cht82")
