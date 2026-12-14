@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bi6fukoj8wcib"]
 
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="1_8c1mc"]
-[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Scenes/hammerScene.tscn" id="1_kpswo"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="1_kpswo"]
 [ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/SpawnManager.gd" id="2_kpswo"]
 [ext_resource type="Script" uid="uid://kfc2ixom6j4r" path="res://Scripts/UI/GameUIManager.gd" id="3_ky5jx"]
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://barlo4v5arnsc"]
+
+[ext_resource type="Script" uid="uid://c011gxqn4ij72" path="res://Scripts/GameManager.gd" id="1_l2drl"]
+
+[node name="GameManager" type="Node" unique_id=1314821280 node_paths=PackedStringArray("_GRID", "_SPAWNER")]
+script = ExtResource("1_l2drl")
+_GRID = NodePath("")
+_SPAWNER = NodePath("")
