@@ -35,7 +35,7 @@ func ProcessSpawn(delta: float):
 		cellToSpawn = _GRID.GetRandomEmptyCellCoord()
 		
 		var mole = _MOLE.instantiate()
-		mole.get_script().SetZIndex(cellToSpawn.z_index + 0.5) # Mole zindex setup during instantiation
+		mole.SetZIndex(cellToSpawn.z_index + 5) # Mole zindex setup during instantiation
 		cellToSpawn.SetMole(mole)
 
 	ResetCooldown()
