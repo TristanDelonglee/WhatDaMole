@@ -8,8 +8,8 @@
 
 #### Equipe :
 	- Ilyese Cedraschi    : Ergonomie
-    - Romain Messer       : Game Designe
-	- Tarek Abdel Razek   : Game Designe
+    - Romain Messer       : Game Design
+	- Tarek Abdel Razek   : Game Design
 	- Celia Jaouen        : Graphisme
 	- Nina Mohammedi      : Graphisme
 	- Thomas Tavernier    : Graphisme
