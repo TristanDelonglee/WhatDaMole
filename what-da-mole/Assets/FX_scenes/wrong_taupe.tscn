@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c26nvasrfxd7x"]
 
-[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scenes/Particle_parents.gd" id="1_anxn3"]
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="1_anxn3"]
 [ext_resource type="Texture2D" uid="uid://dnh6h88332rhk" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud.png" id="2_2t2dh"]
 [ext_resource type="Texture2D" uid="uid://cwncbagg57m7k" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud2.png" id="3_vcp5n"]
 [ext_resource type="Texture2D" uid="uid://ddhhsv8k126w" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud3.png" id="4_xm7re"]

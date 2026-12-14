@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d33gcyfob1hsl"]
 
-[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scenes/Particle_parents.gd" id="1_3lk8c"]
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="1_3lk8c"]
 [ext_resource type="Texture2D" uid="uid://dybfxyk74i5h1" path="res://Assets/FX_Texture/FX_Texture_taupe/Diamong.png" id="2_rswp0"]
 
 [sub_resource type="Curve" id="Curve_mmqtd"]
