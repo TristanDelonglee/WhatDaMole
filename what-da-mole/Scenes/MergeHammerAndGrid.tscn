@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bi6fukoj8wcib"]
+
+[ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="1_8c1mc"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Scenes/hammerScene.tscn" id="1_kpswo"]
+[ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/SpawnManager.gd" id="2_kpswo"]
+[ext_resource type="Script" uid="uid://kfc2ixom6j4r" path="res://Scripts/UI/GameUIManager.gd" id="3_ky5jx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3nbxp"]
+font_size = 24
+
+[node name="MergeHammerAndGrid" type="Node2D" unique_id=464869137]
+
+[node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("1_kpswo")]
+
+[node name="Grid" parent="." unique_id=14147166 instance=ExtResource("1_8c1mc")]
+position = Vector2(990, 513)
+
+[node name="Spawner" type="Node" parent="." unique_id=534146849 node_paths=PackedStringArray("_GRID")]
+script = ExtResource("2_kpswo")
+_GRID = NodePath("../Grid")
+_spawnCooldown = 0.5
+_spawnEnabled = true
+
+[node name="GameUIManager" type="Node" parent="." unique_id=1630359799 node_paths=PackedStringArray("r_timerLabel", "r_globalTicketsLabel", "r_playerTicketsLabel")]
+script = ExtResource("3_ky5jx")
+r_timerLabel = NodePath("../AdminControl/Panel/VBoxContainer/HBoxContainer/Time")
+r_globalTicketsLabel = NodePath("../AdminControl/Panel/VBoxContainer/HBoxContainer3/GlobalTickets")
+r_playerTicketsLabel = NodePath("../AdminControl/Panel/VBoxContainer/HBoxContainer2/PlayerTickets")
+
+[node name="AdminControl" type="Control" parent="." unique_id=73021491]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 362.0
+offset_bottom = 761.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AdminControl" unique_id=2034269928]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 317.0
+offset_bottom = 286.0
+
+[node name="IncreaseRowButton" type="Button" parent="AdminControl/VBoxContainer" unique_id=319824630]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+action_mode = 0
+text = "Add row"
+
+[node name="IncreaseColumnButton" type="Button" parent="AdminControl/VBoxContainer" unique_id=165017904]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+action_mode = 0
+text = "Add column"
+
+[node name="IncreaseAllButton" type="Button" parent="AdminControl/VBoxContainer" unique_id=2137688262]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+action_mode = 0
+text = "Add both"
+
+[node name="Panel" type="Panel" parent="AdminControl" unique_id=1331504729]
+layout_mode = 0
+offset_right = 317.0
+offset_bottom = 117.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AdminControl/Panel" unique_id=870324246]
+layout_mode = 0
+offset_right = 317.0
+offset_bottom = 117.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="AdminControl/Panel/VBoxContainer" unique_id=1146643348]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer" unique_id=1963150089]
+layout_mode = 2
+text = "Timer :"
+label_settings = SubResource("LabelSettings_3nbxp")
+
+[node name="Time" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer" unique_id=1706499459]
+layout_mode = 2
+text = "00000"
+label_settings = SubResource("LabelSettings_3nbxp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer" unique_id=643702879]
+layout_mode = 2
+text = "s"
+label_settings = SubResource("LabelSettings_3nbxp")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="AdminControl/Panel/VBoxContainer" unique_id=285954549]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer3" unique_id=2013886925]
+layout_mode = 2
+text = "Global tickets :"
+label_settings = SubResource("LabelSettings_3nbxp")
+
+[node name="GlobalTickets" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer3" unique_id=1354107274]
+layout_mode = 2
+text = "00000"
+label_settings = SubResource("LabelSettings_3nbxp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="AdminControl/Panel/VBoxContainer" unique_id=1903992391]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer2" unique_id=1949260782]
+layout_mode = 2
+text = "Player tickets :"
+label_settings = SubResource("LabelSettings_3nbxp")
+
+[node name="PlayerTickets" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer2" unique_id=766132286]
+layout_mode = 2
+text = "200"
+label_settings = SubResource("LabelSettings_3nbxp")
+
+[connection signal="button_down" from="AdminControl/VBoxContainer/IncreaseRowButton" to="Grid" method="_on_increase_row_button_button_down"]
+[connection signal="button_down" from="AdminControl/VBoxContainer/IncreaseColumnButton" to="Grid" method="_on_increase_column_button_button_down"]
+[connection signal="button_down" from="AdminControl/VBoxContainer/IncreaseAllButton" to="Grid" method="_on_increase_all_button_button_down"]
