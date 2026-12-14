@@ -11,7 +11,9 @@ func _playfx(nmbr:int, corr : Vector2):
 	
 	var instance = fx_array[nmbr].instantiate()
 	instance.position = corr
-	instance.emitting = true
+	if "emitting" in instance:
+		instance.emitting = true
+		
 	add_child(instance)
 	pass
 

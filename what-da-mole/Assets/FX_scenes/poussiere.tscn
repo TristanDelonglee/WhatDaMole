@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://461wjhxjamk"]
+
+[ext_resource type="Texture2D" uid="uid://dnh6h88332rhk" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud.png" id="1_j4w1v"]
+[ext_resource type="Texture2D" uid="uid://ddhhsv8k126w" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud3.png" id="2_2q3hk"]
+[ext_resource type="Texture2D" uid="uid://cwncbagg57m7k" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud2.png" id="3_phlrb"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_107xw"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_mtc77"]
+frames = 3
+speed_scale = 0.0
+frame_0/texture = ExtResource("1_j4w1v")
+frame_1/texture = ExtResource("2_2q3hk")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("3_phlrb")
+frame_2/duration = 1.0
+
+[sub_resource type="Curve" id="Curve_mmqtd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_nfm2f"]
+curve = SubResource("Curve_mmqtd")
+
+[sub_resource type="Curve" id="Curve_ty7e4"]
+_limits = [0.0, 0.53211004, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.052734375, 0.09537825), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_srmp6"]
+curve = SubResource("Curve_ty7e4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gq8w2"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+angular_velocity_min = -180.66002
+angular_velocity_max = 175.40997
+radial_velocity_min = 99.99998
+radial_velocity_max = 99.99998
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_srmp6")
+alpha_curve = SubResource("CurveTexture_nfm2f")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 10.23
+
+[node name="GPUParticles2D" type="GPUParticles2D" unique_id=768686855]
+material = SubResource("CanvasItemMaterial_107xw")
+emitting = false
+amount = 6
+texture = SubResource("AnimatedTexture_mtc77")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_gq8w2")
