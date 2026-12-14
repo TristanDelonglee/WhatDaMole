@@ -7,8 +7,8 @@ extends Resource
 @export var _bus: StringName = &"Master"
 
 @export_category("Pitch")
-@export_range(0.1, 4.0, 0.05) var _pitchMin: float = 1.0
-@export_range(0.1, 4.0, 0.05) var _pitchMax: float = 1.0
+@export_range(0.7, 1.5, 0.1) var _pitchMin: float = 1.0
+@export_range(0.7, 1.5, 0.1) var _pitchMax: float = 1.0
 
 @export_category("Volume")
 @export_range(-80.0, 24.0, 0.5, "dB") var _gainDb: float = 0.0
