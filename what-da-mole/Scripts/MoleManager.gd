@@ -13,7 +13,7 @@ class_name MoleManager
 @export var _positionOffset: Vector2 = Vector2(0, -1)
 @export var _ticketNumber: int = 1
 
-var _isDead : bool = false
+var _isDead: bool = false
 var _desappearCooldownCurrent: float
 var _lifeCooldownCurrent: float
 var _lifeCooldownStarted: bool = false
@@ -27,7 +27,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if (_lifeCooldownStarted && !_isDead):
 		ProcessCooldown(delta)
-	elif(_isDead):
+	elif (_isDead):
 		ProcessDesappear(delta)
 	pass
 
@@ -43,7 +43,7 @@ func ProcessDesappear(delta: float):
 	_desappearCooldownCurrent -= delta
 	self.modulate = Color(1, 1, 1, _desappearCooldownCurrent / _desappearCooldown)
 
-	if(_desappearCooldownCurrent < 0):
+	if (_desappearCooldownCurrent < 0):
 		SoundPlayerManager.PlaySound(_dieSound)
 		self.queue_free()
 	pass
@@ -67,9 +67,9 @@ func SetZIndex(z: int):
 	pass
 
 # Events
-func _on_static_body_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event.is_action_pressed("HammerBeat"):
-		get_viewport().set_input_as_handled()
-		SoundPlayerManager.PlaySound(_hitSound)
-		Die()
-	pass
+# func _on_static_body_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+# 	if event.is_action_pressed("HammerBeat"):
+# 		get_viewport().set_input_as_handled()
+# 		SoundPlayerManager.PlaySound(_hitSound)
+# 		Die()
+# 	pass
