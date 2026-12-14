@@ -19,8 +19,16 @@
 [ext_resource type="Texture2D" uid="uid://b1ch3nugkryh6" path="res://Assets/Sprite_enviro/highlight_orange.png" id="12_vmro8"]
 [ext_resource type="PackedScene" uid="uid://461wjhxjamk" path="res://Assets/FX_scenes/poussiere.tscn" id="15_mtc77"]
 [ext_resource type="PackedScene" uid="uid://bw5ardoyx1gwk" path="res://Assets/FX_scenes/default_hit.tscn" id="16_au1rf"]
+[ext_resource type="PackedScene" uid="uid://dptb2vo07xq6f" path="res://Assets/FX_scenes/combo/combo_1.tscn" id="17_t2kg5"]
+[ext_resource type="PackedScene" uid="uid://ck1ns1rx03oso" path="res://Assets/FX_scenes/combo/combo_2.tscn" id="18_a15io"]
+[ext_resource type="PackedScene" uid="uid://bptmd6ib1crm1" path="res://Assets/FX_scenes/combo/combo_3.tscn" id="19_cifph"]
 [ext_resource type="Texture2D" uid="uid://budfrmixsbq0c" path="res://Assets/Sprite_enviro/trou_arriere.png" id="20_esrlf"]
+[ext_resource type="PackedScene" uid="uid://dg5d53cut452d" path="res://Assets/FX_scenes/combo/combo_4.tscn" id="20_y3uby"]
+[ext_resource type="PackedScene" uid="uid://d33gcyfob1hsl" path="res://Assets/FX_scenes/combo/combo_5.tscn" id="21_cwhrb"]
 [ext_resource type="Texture2D" uid="uid://buby5wux2nugj" path="res://Assets/Sprite_enviro/trou_avant.png" id="21_tls1d"]
+[ext_resource type="PackedScene" uid="uid://cj4ejemp8ccnp" path="res://Assets/FX_scenes/combo/combo_6.tscn" id="22_y16iv"]
+[ext_resource type="PackedScene" uid="uid://dvwmfgsl5a583" path="res://Assets/FX_scenes/combo/combo_7.tscn" id="23_hr4h2"]
+[ext_resource type="PackedScene" uid="uid://dpnocwrv8tae7" path="res://Assets/FX_scenes/combo/combo_8.tscn" id="24_w6l8k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1ywpi"]
 shader = ExtResource("10_6doqv")
@@ -98,7 +106,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_1ywpi")
-fx_array = Array[PackedScene]([ExtResource("5_jirx8"), ExtResource("6_myp8c"), ExtResource("7_8aeyg"), ExtResource("15_mtc77"), ExtResource("16_au1rf")])
+fx_array = Array[PackedScene]([ExtResource("5_jirx8"), ExtResource("6_myp8c"), ExtResource("7_8aeyg"), ExtResource("15_mtc77"), ExtResource("16_au1rf"), ExtResource("17_t2kg5"), ExtResource("18_a15io"), ExtResource("19_cifph"), ExtResource("20_y3uby"), ExtResource("21_cwhrb"), ExtResource("22_y16iv"), ExtResource("23_hr4h2"), ExtResource("24_w6l8k")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Fenetre_fx" unique_id=1828567985]
 
@@ -124,6 +132,29 @@ visible = false
 [node name="wrongTaupe" parent="Fenetre_fx" unique_id=1497194416 instance=ExtResource("7_8aeyg")]
 visible = false
 position = Vector2(955, 498)
+
+[node name="Combo1" parent="Fenetre_fx" unique_id=1935370620 instance=ExtResource("17_t2kg5")]
+
+[node name="Combo2" parent="Fenetre_fx" unique_id=1714686281 instance=ExtResource("18_a15io")]
+position = Vector2(-14, -168)
+
+[node name="Combo3" parent="Fenetre_fx" unique_id=2029269910 instance=ExtResource("19_cifph")]
+position = Vector2(-14, -316)
+
+[node name="Combo4" parent="Fenetre_fx" unique_id=555945267 instance=ExtResource("20_y3uby")]
+position = Vector2(-14, -446)
+
+[node name="Combo5" parent="Fenetre_fx" unique_id=1257771895 instance=ExtResource("21_cwhrb")]
+position = Vector2(-14, -547)
+
+[node name="Combo6" parent="Fenetre_fx" unique_id=1674243337 instance=ExtResource("22_y16iv")]
+position = Vector2(-14, -644)
+
+[node name="Combo7" parent="Fenetre_fx" unique_id=707468403 instance=ExtResource("23_hr4h2")]
+position = Vector2(-14, -644)
+
+[node name="Combo8" parent="Fenetre_fx" unique_id=192892059 instance=ExtResource("24_w6l8k")]
+position = Vector2(-14, -636)
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1023478822]
 visible = false
