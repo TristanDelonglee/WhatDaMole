@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b67gvlgmfd8m0"]
 
-[ext_resource type="Script" uid="uid://b7ueo2ghp7j23" path="res://Scripts/HammerTest.gd" id="1_mudeb"]
-[ext_resource type="Texture2D" uid="uid://dg61url1hx8ot" path="res://Art/icon.svg" id="2_47xxv"]
+[ext_resource type="Script" uid="uid://b7ueo2ghp7j23" path="res://Scripts/Hammer/HammerTest.gd" id="1_mudeb"]
+[ext_resource type="Texture2D" uid="uid://dg61url1hx8ot" path="res://Assets/icon.svg" id="2_47xxv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_47xxv"]
 

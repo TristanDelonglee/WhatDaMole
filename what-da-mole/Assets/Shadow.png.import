@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nx8mmfixns5d"
-path="res://.godot/imported/Hammer.png-907dd658a800adc15a4f1440d6266e5c.ctex"
+uid="uid://cilgqeqi24o61"
+path="res://.godot/imported/Shadow.png-983b6206ecdb81e9243583ecccaae850.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Hammer.png"
-dest_files=["res://.godot/imported/Hammer.png-907dd658a800adc15a4f1440d6266e5c.ctex"]
+source_file="res://Assets/Shadow.png"
+dest_files=["res://.godot/imported/Shadow.png-983b6206ecdb81e9243583ecccaae850.ctex"]
 
 [params]
 

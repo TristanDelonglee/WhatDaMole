@@ -3,6 +3,7 @@ extends Node
 # Récupère les noeuds de la scène
 @onready var pivot: Node2D = $Pivot
 @onready var hit_area: Area2D = $Pivot/Area2D
+@onready var shadow_area: Area2D = $Area2D
 @onready var collision_shape: CollisionShape2D = $Pivot/Area2D/CollisionShape2D
 @onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
 @onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
@@ -17,6 +18,8 @@ extends Node
 @export var return_duration: float = 1.0
 # Dégâts envoyés à la cible
 @export var hammer_damage: int = 1
+# Taille de la zone d'impact
+@export var shadow_target_size: float = 1.0
 
 enum State { FOLLOW, STRIKING, RETURNING }
 var current_state: State = State.FOLLOW
@@ -34,6 +37,10 @@ var cooldown_timer: float = 0.0
 # Booleen interdisant les coups trop tôt
 var has_dealt_hit: bool = false
 
+func _ready() -> void:
+	shadow_area.scale.x = shadow_target_size
+	shadow_area.scale.y = shadow_target_size
+
 func _process(delta: float) -> void:
 	# Met à jour le délai minimal entre deux frappes
 	if cooldown_timer > 0.0:
@@ -41,6 +48,7 @@ func _process(delta: float) -> void:
 
 	# Récupère la position actuelle de la souris dans l'espace
 	var mouse_pos: Vector2 = pivot.get_global_mouse_position()
+	shadow_area.position = mouse_pos
 	# Calcule la position cible en ajoutant le décalage `idle_offset` à la souris.
 	var rest_pos: Vector2 = mouse_pos + idle_offset
 

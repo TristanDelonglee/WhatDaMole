@@ -25,38 +25,38 @@ signal e_ticketUpdate
 signal e_endGame
 
 func _init() -> void:
-    _playerTickets = 0
+	_playerTickets = 0
 
-    _ticketNumberCurrent = _TICKET_NUMBER
-    _gameDurationCurrent = _GAME_DURATION
-    pass
+	_ticketNumberCurrent = _TICKET_NUMBER
+	_gameDurationCurrent = _GAME_DURATION
+	pass
 
 func _process(delta: float) -> void:
-    _gameDurationCurrent -= delta
-    if (_gameDurationCurrent <= 0):
-        EndGame()
-    pass
+	_gameDurationCurrent -= delta
+	if (_gameDurationCurrent <= 0):
+		EndGame()
+	pass
 
 func TicketGain(ticketAmount: int):
-    SoundPlayerManager.PlaySound(_ticketGainSound)
-    _playerTickets += ticketAmount
-    _ticketNumberCurrent -= ticketAmount
+	SoundPlayerManager.PlaySound(_ticketGainSound)
+	_playerTickets += ticketAmount
+	_ticketNumberCurrent -= ticketAmount
 
-    e_ticketUpdate.emit()
+	e_ticketUpdate.emit()
 
-    if (_ticketNumberCurrent <= 0):
-        EndGame()
-    pass
+	if (_ticketNumberCurrent <= 0):
+		EndGame()
+	pass
 
 func EndGame():
-    # SoundPlayerManager.PlaySound(_victorySound)
-    # SoundPlayerManager.PlaySound(_defeatSound)
-    e_endGame.emit()
-    pass
+	# SoundPlayerManager.PlaySound(_victorySound)
+	# SoundPlayerManager.PlaySound(_defeatSound)
+	e_endGame.emit()
+	pass
 
 # Getter / Setter
 func GetGlobalTickets() -> int:
-    return _ticketNumberCurrent
+	return _ticketNumberCurrent
 
 func GetPlayerTickets() -> int:
-    return _playerTickets
+	return _playerTickets
