@@ -4,7 +4,12 @@ extends Node2D
 var lifeTime = 0
 
 func _ready() -> void:
-	get_parent().wrongtaupe.connect(_go)
+	startEmitters()
+	getLifetime()
+	await get_tree().create_timer(lifeTime).timeout
+	disposeOfEmitters()
+	queue_free()
+
 	pass
 
 

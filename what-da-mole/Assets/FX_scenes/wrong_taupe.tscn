@@ -93,6 +93,7 @@ scale_curve = SubResource("CurveTexture_myp8c")
 alpha_curve = SubResource("CurveTexture_aicjj")
 
 [node name="wrongTaupe" type="Node2D" unique_id=1497194416 node_paths=PackedStringArray("emitters")]
+position = Vector2(355, 223)
 script = ExtResource("1_anxn3")
 emitters = [NodePath("Explosion2"), NodePath("Explosion1"), NodePath("GPUParticles2D")]
 
