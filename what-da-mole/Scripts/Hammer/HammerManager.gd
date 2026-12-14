@@ -1,0 +1,200 @@
+extends Node
+
+# Récupère les noeuds de la scène
+@onready var pivot: Node2D = $Pivot
+@onready var hit_area: Area2D = $Pivot/Area2D
+@onready var shadow_area: Area2D = $Area2D
+@onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
+@onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
+
+# Décalage du marteau par rapport au curseur au repos
+@export var idle_offset: Vector2 = Vector2(80.0, -60.0)
+# Souplesse du suivi au repos
+@export var follow_smoothness: float = 14.0
+# Temps pour atteindre la cible, quelle que soit la distance
+@export var strike_duration: float = 0.12
+# Délai minimal entre deux clics
+@export var return_duration: float = 1.0
+# Dégâts envoyés à la cible
+@export var hammer_damage: int = 1
+# Rayon de base en pixels
+@export var base_radius: float = 16.0
+# Multiplicateur de taille de la zone d'impact et de l'ombre
+@export var shadow_target_size: float = 1.0
+
+enum State { FOLLOW, STRIKING, RETURNING }
+var current_state: State = State.FOLLOW
+
+var strike_start_pos: Vector2 = Vector2.ZERO
+var strike_target: Vector2 = Vector2.ZERO
+var return_start_pos: Vector2 = Vector2.ZERO
+var state_elapsed: float = 0.0
+var cooldown_timer: float = 0.0
+
+var shadow_circle: CircleShape2D
+var shadow_sprite: Node2D = null
+var shadow_sprite_base_scale: Vector2 = Vector2.ONE
+
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	shadow_area.scale.x = shadow_target_size
+	shadow_area.scale.y = shadow_target_size
+	_setup_shadow_shape()
+	_setup_shadow_visual()
+	update_impact_size(shadow_target_size)
+
+
+func _physics_process(_delta: float) -> void:
+	if current_state == State.STRIKING:
+		shadow_area.global_position = strike_target
+	else:
+		shadow_area.global_position = shadow_area.get_global_mouse_position()
+
+
+func _process(delta: float) -> void:
+	if cooldown_timer > 0.0:
+		cooldown_timer = maxf(cooldown_timer - delta, 0.0)
+
+	var mouse_pos: Vector2 = shadow_area.get_global_mouse_position()
+	var rest_pos: Vector2 = mouse_pos + idle_offset
+
+	match current_state:
+		State.FOLLOW:
+			var t := 1.0 - exp(-follow_smoothness * delta)
+			pivot.global_position = pivot.global_position.lerp(rest_pos, t)
+
+		State.STRIKING:
+			state_elapsed += delta
+			var duration := maxf(strike_duration, 0.001)
+			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
+
+			pivot.global_position = strike_start_pos.lerp(strike_target, progress)
+
+			if progress >= 1.0:
+				_start_return()
+
+		State.RETURNING:
+			state_elapsed += delta
+			var duration := maxf(return_duration, 0.001)
+			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
+
+			pivot.global_position = return_start_pos.lerp(rest_pos, progress)
+
+			if progress >= 1.0:
+				current_state = State.FOLLOW
+
+
+# Prépare ou récupère la forme circulaire de shadow_area
+func _setup_shadow_shape() -> void:
+	var shape_node: CollisionShape2D = null
+	for child in shadow_area.get_children():
+		if child is CollisionShape2D:
+			shape_node = child
+			break
+
+	if shape_node == null:
+		shape_node = CollisionShape2D.new()
+		shadow_area.add_child(shape_node)
+
+	if shape_node.shape is CircleShape2D:
+		shadow_circle = shape_node.shape.duplicate() as CircleShape2D
+	else:
+		shadow_circle = CircleShape2D.new()
+
+	shape_node.shape = shadow_circle
+
+
+# Récupère le sprite de l'ombre enfant de shadow_area et mémorise son échelle initiale
+func _setup_shadow_visual() -> void:
+	for child in shadow_area.get_children():
+		if child is Node2D and not (child is CollisionShape2D):
+			shadow_sprite = child
+			shadow_sprite_base_scale = shadow_sprite.scale
+			break
+
+
+# Modifie dynamiquement la taille du cercle d'impact et du sprite de l'ombre
+func update_impact_size(new_size: float) -> void:
+	shadow_target_size = new_size
+
+	if shadow_circle == null:
+		_setup_shadow_shape()
+	shadow_circle.radius = base_radius * shadow_target_size
+
+	if shadow_sprite == null:
+		_setup_shadow_visual()
+	if shadow_sprite != null:
+		shadow_sprite.scale = shadow_sprite_base_scale * shadow_target_size
+
+
+# Intercepte les clics
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if cooldown_timer <= 0.0 and current_state != State.STRIKING:
+			_start_strike(shadow_area.get_global_mouse_position())
+
+
+# Démarre la frappe et détecte immédiatement les taupes dans shadow_area
+func _start_strike(target_pos: Vector2) -> void:
+	strike_start_pos = pivot.global_position
+	strike_target = target_pos
+	shadow_area.global_position = target_pos
+	state_elapsed = 0.0
+	cooldown_timer = maxf(return_duration, 0.0)
+	current_state = State.STRIKING
+
+	_notify_targets_at(target_pos)
+
+	if anim_player and anim_player.has_animation("hit"):
+		anim_player.stop()
+		anim_player.play("hit")
+
+	if sfx and sfx.stream:
+		sfx.play()
+
+
+func _start_return() -> void:
+	return_start_pos = pivot.global_position
+	state_elapsed = 0.0
+	current_state = State.RETURNING
+
+
+# Interroge directement le moteur physique 2D sur toute la zone circulaire de shadow_area
+func _notify_targets_at(center_pos: Vector2) -> void:
+	if shadow_circle == null:
+		_setup_shadow_shape()
+
+	var space_state := shadow_area.get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shadow_circle
+	query.transform = Transform2D(0.0, center_pos)
+	query.collision_mask = shadow_area.collision_mask
+	query.collide_with_bodies = true
+	query.collide_with_areas = true
+	query.exclude = [shadow_area.get_rid()]
+
+	var results := space_state.intersect_shape(query, 32)
+	var hit_targets: Array[Node] = []
+
+	for item in results:
+		var collider := item.get("collider") as Node
+		if collider == null:
+			continue
+
+		var target := _find_mole_target(collider)
+		if target and target not in hit_targets:
+			hit_targets.append(target)
+
+	for target in hit_targets:
+		target.Die()
+
+
+# Remonte la hiérarchie du nœud touché jusqu'à trouver MoleManager
+func _find_mole_target(node: Node) -> Node:
+	var current: Node = node
+	while current != null:
+		if current is MoleManager or current.has_method("Die"):
+			return current
+		current = current.get_parent()
+	return null
