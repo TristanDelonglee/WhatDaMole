@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bi6fukoj8wcib"]
 
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="1_8c1mc"]
-[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Scenes/hammerScene.tscn" id="1_kpswo"]
 [ext_resource type="AudioStream" uid="uid://db2wn2c72tbo6" path="res://Assets/Sounds/SFX/SFX_HAMMER_TAP_1.wav" id="2_7lioe"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="1_kpswo"]
 [ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/SpawnManager.gd" id="2_kpswo"]
 [ext_resource type="Script" uid="uid://kfc2ixom6j4r" path="res://Scripts/UI/GameUIManager.gd" id="3_ky5jx"]
 [ext_resource type="AudioStream" uid="uid://uth4xvs6trl" path="res://Assets/Sounds/SFX/SFX_HAMMER_TAP_2.wav" id="3_y7h2o"]
@@ -23,6 +23,7 @@ font_size = 24
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("1_kpswo")]
 _tapSound = SubResource("Resource_kpswo")
+position = Vector2(58, 14)
 
 [node name="Grid" parent="." unique_id=14147166 instance=ExtResource("1_8c1mc")]
 position = Vector2(990, 513)

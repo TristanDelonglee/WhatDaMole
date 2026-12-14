@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bct8bobh8seaj"]
+
+[node name="MainMenuTest" type="Node2D" unique_id=1678088550]
+
+[node name="Control" type="Control" parent="." unique_id=977861634]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=2058630302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10642516, 0.09816935, 0.207641, 1)
