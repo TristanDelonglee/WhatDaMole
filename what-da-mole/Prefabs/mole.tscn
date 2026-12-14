@@ -2,16 +2,26 @@
 
 [ext_resource type="Script" uid="uid://bf4yo2myssxid" path="res://Scripts/MoleManager.gd" id="1_u6efl"]
 [ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="2_4aqsr"]
+[ext_resource type="AudioStream" uid="uid://cken8esyvr6hx" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS.wav" id="2_4v632"]
 [ext_resource type="Texture2D" uid="uid://byavxycy6jcni" path="res://Assets/mole.jpg" id="2_gxdv5"]
-[ext_resource type="AudioStream" uid="uid://um8nl06k61jv" path="res://Assets/Sounds/SFX_MOLE_DEAD_1.wav" id="2_sxbte"]
-[ext_resource type="AudioStream" uid="uid://bo00sg4r62end" path="res://Assets/Sounds/SFX_MOLE_DEAD_2.wav" id="3_4v632"]
-[ext_resource type="AudioStream" uid="uid://6w4qhv3vk2ns" path="res://Assets/Sounds/SFX_MOLE_DEAD_3.wav" id="4_x4nw8"]
-[ext_resource type="AudioStream" uid="uid://dahh7a82pfyru" path="res://Assets/Sounds/SFX_MOLE_DEAD_4.wav" id="5_eopuq"]
-[ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
+[ext_resource type="AudioStream" uid="uid://um8nl06k61jv" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_1.wav" id="2_sxbte"]
+[ext_resource type="AudioStream" uid="uid://bo00sg4r62end" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_2.wav" id="3_4v632"]
+[ext_resource type="AudioStream" uid="uid://6w4qhv3vk2ns" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_3.wav" id="4_x4nw8"]
+[ext_resource type="AudioStream" uid="uid://dahh7a82pfyru" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_4.wav" id="5_eopuq"]
+[ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
+
+[sub_resource type="Resource" id="Resource_3nbxp"]
+script = ExtResource("2_4aqsr")
+_sounds = Array[AudioStream]([ExtResource("2_4v632")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2999999999999998
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_iylre"]
 script = ExtResource("2_4aqsr")
 _sounds = Array[AudioStream]([ExtResource("2_sxbte"), ExtResource("3_4v632"), ExtResource("4_x4nw8"), ExtResource("5_eopuq"), ExtResource("6_imh38")])
+_pitchMin = 0.8999999999999999
+_pitchMax = 1.1
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="QuadMesh" id="QuadMesh_6rrw4"]
@@ -21,6 +31,7 @@ size = Vector2(9.895, 10)
 
 [node name="Mole" type="Node2D" unique_id=935970459]
 script = ExtResource("1_u6efl")
+_appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _positionOffset = Vector2(0, 0)
 
