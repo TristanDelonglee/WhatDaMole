@@ -33,6 +33,8 @@ size = Vector2(9.895, 10)
 script = ExtResource("1_u6efl")
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
+_lifeCooldown = 2.0
+_desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1898386034]
