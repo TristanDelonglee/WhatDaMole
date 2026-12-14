@@ -1,0 +1,294 @@
+[gd_scene format=3 uid="uid://j1ui703djcks"]
+
+[ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="1_0bw36"]
+[ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="2_jhj3k"]
+[ext_resource type="Script" uid="uid://bdimebk7u04s0" path="res://Scenes/fenetre_fx.gd" id="3_1ywpi"]
+[ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Assets/shaders/Panning.gdshader" id="3_a15io"]
+[ext_resource type="Script" uid="uid://c7dkq5q2cuarg" path="res://Scripts/Pi/visage_ovni.gd" id="3_cwhrb"]
+[ext_resource type="Texture2D" uid="uid://dyb2sx2hn5hi8" path="res://Assets/Sprite_enviro/texture_visage_ovni.png" id="3_t2kg5"]
+[ext_resource type="Texture2D" uid="uid://b3tlt8wprvcur" path="res://Assets/Sprite_enviro/texture_visage_ovni_light.png" id="5_cifph"]
+[ext_resource type="PackedScene" uid="uid://bx06k308us36r" path="res://Assets/FX_scenes/bonk.tscn" id="5_jirx8"]
+[ext_resource type="Texture2D" uid="uid://3j6ar66qq43l" path="res://Assets/Sprite_enviro/placeholder_shop-bocal.png" id="6_h4thl"]
+[ext_resource type="PackedScene" uid="uid://dluyudrelbjwv" path="res://Assets/FX_scenes/spawn.tscn" id="6_myp8c"]
+[ext_resource type="Texture2D" uid="uid://yh18w4mqkysr" path="res://Assets/Sprite_enviro/IMG_4303.webp" id="6_srmp6"]
+[ext_resource type="Texture2D" uid="uid://b1ebx7ug0wrpd" path="res://Assets/Sprite_enviro/visage_neutre.png" id="6_y3uby"]
+[ext_resource type="Texture2D" uid="uid://ca4vuoal81le4" path="res://Assets/Sprite_enviro/ecran_ticketrestant.png" id="7_1ywpi"]
+[ext_resource type="Texture2D" uid="uid://cp5u63n0gwx0h" path="res://Assets/Sprite_enviro/Machine.png" id="7_6doqv"]
+[ext_resource type="PackedScene" uid="uid://c26nvasrfxd7x" path="res://Assets/FX_scenes/wrong_taupe.tscn" id="7_8aeyg"]
+[ext_resource type="Texture2D" uid="uid://jou6r3ass6rc" path="res://Assets/Sprite_enviro/combo_jauge/combojauge_empty.png" id="9_cwhrb"]
+[ext_resource type="Shader" uid="uid://c04y1ialv0oc6" path="res://Assets/shaders/screenshake.gdshader" id="10_6doqv"]
+[ext_resource type="Texture2D" uid="uid://v7e3toa1qper" path="res://Assets/Sprite_enviro/Lumiere_ecran.png" id="10_b3rh7"]
+[ext_resource type="Texture2D" uid="uid://h42aknq5whvw" path="res://Assets/Sprite_enviro/Under_bar.png" id="10_hr4h2"]
+[ext_resource type="Texture2D" uid="uid://l51c3leq7syx" path="res://Assets/Sprite_enviro/highilight_rouge.png" id="11_gkff4"]
+[ext_resource type="Texture2D" uid="uid://d1f1o1sifsrtt" path="res://Assets/Sprite_enviro/ecran.png" id="11_w6l8k"]
+[ext_resource type="Texture2D" uid="uid://c4m3anf4g7tek" path="res://Assets/Sprite_enviro/highlight_bleu.png" id="12_h4thl"]
+[ext_resource type="Texture2D" uid="uid://b1ch3nugkryh6" path="res://Assets/Sprite_enviro/highlight_orange.png" id="12_vmro8"]
+[ext_resource type="Texture2D" uid="uid://dasmd37bx8g3e" path="res://Assets/Sprite_enviro/CRT.png" id="12_w6l8k"]
+[ext_resource type="PackedScene" uid="uid://461wjhxjamk" path="res://Assets/FX_scenes/poussiere.tscn" id="15_mtc77"]
+[ext_resource type="PackedScene" uid="uid://bw5ardoyx1gwk" path="res://Assets/FX_scenes/default_hit.tscn" id="16_au1rf"]
+[ext_resource type="PackedScene" uid="uid://dptb2vo07xq6f" path="res://Assets/FX_scenes/combo/combo_1.tscn" id="17_t2kg5"]
+[ext_resource type="PackedScene" uid="uid://ck1ns1rx03oso" path="res://Assets/FX_scenes/combo/combo_2.tscn" id="18_a15io"]
+[ext_resource type="PackedScene" uid="uid://bptmd6ib1crm1" path="res://Assets/FX_scenes/combo/combo_3.tscn" id="19_cifph"]
+[ext_resource type="Texture2D" uid="uid://budfrmixsbq0c" path="res://Assets/Sprite_enviro/trou_arriere.png" id="20_esrlf"]
+[ext_resource type="PackedScene" uid="uid://dg5d53cut452d" path="res://Assets/FX_scenes/combo/combo_4.tscn" id="20_y3uby"]
+[ext_resource type="PackedScene" uid="uid://d33gcyfob1hsl" path="res://Assets/FX_scenes/combo/combo_5.tscn" id="21_cwhrb"]
+[ext_resource type="Texture2D" uid="uid://buby5wux2nugj" path="res://Assets/Sprite_enviro/trou_avant.png" id="21_tls1d"]
+[ext_resource type="PackedScene" uid="uid://cj4ejemp8ccnp" path="res://Assets/FX_scenes/combo/combo_6.tscn" id="22_y16iv"]
+[ext_resource type="PackedScene" uid="uid://dvwmfgsl5a583" path="res://Assets/FX_scenes/combo/combo_7.tscn" id="23_hr4h2"]
+[ext_resource type="PackedScene" uid="uid://dpnocwrv8tae7" path="res://Assets/FX_scenes/combo/combo_8.tscn" id="24_w6l8k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a15io"]
+shader = ExtResource("3_a15io")
+shader_parameter/speed = Vector2(0, -0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cwhrb"]
+shader = ExtResource("3_a15io")
+shader_parameter/speed = Vector2(0, 0)
+
+[sub_resource type="Animation" id="Animation_y3uby"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visage:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_cwhrb"]
+resource_name = "idle"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visage:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5333333, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(6, 5), Vector2(6, -5), Vector2(6, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y16iv"]
+_data = {
+&"RESET": SubResource("Animation_y3uby"),
+&"idle": SubResource("Animation_cwhrb")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ywpi"]
+shader = ExtResource("10_6doqv")
+shader_parameter/ShakeStrength = 0.0
+shader_parameter/FactorA = Vector2(100, 100)
+shader_parameter/FactorB = Vector2(1, 1)
+shader_parameter/magnitude = Vector2(0.01, 0.01)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_73qxa"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jhj3k"]
+noise = SubResource("FastNoiseLite_73qxa")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jowom"]
+shader = ExtResource("1_0bw36")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.3
+shader_parameter/fps = 4.0
+shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
+
+[node name="PiLab" type="Node2D" unique_id=118986655]
+
+[node name="Decors" type="Node2D" parent="." unique_id=1351415800]
+
+[node name="Background" type="Sprite2D" parent="Decors" unique_id=547758946]
+position = Vector2(961, 182.00002)
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("6_srmp6")
+
+[node name="placeholder" type="Sprite2D" parent="Decors" unique_id=114177765]
+position = Vector2(1766, 602)
+texture = ExtResource("6_h4thl")
+
+[node name="jaugecombo" type="Sprite2D" parent="Decors" unique_id=361647776]
+position = Vector2(808, 678)
+texture = ExtResource("9_cwhrb")
+
+[node name="jaugecombo2" type="Sprite2D" parent="Decors" unique_id=829370348]
+position = Vector2(808, 678)
+
+[node name="VisageOvni" type="Sprite2D" parent="Decors" unique_id=866193248 node_paths=PackedStringArray("animplayer")]
+position = Vector2(1755, 458)
+script = ExtResource("3_cwhrb")
+animplayer = NodePath("AnimationPlayer")
+
+[node name="Texture" type="Sprite2D" parent="Decors/VisageOvni" unique_id=954059167]
+material = SubResource("ShaderMaterial_a15io")
+position = Vector2(10, 10)
+texture = ExtResource("3_t2kg5")
+
+[node name="Lumiere" type="Sprite2D" parent="Decors/VisageOvni" unique_id=845998784]
+position = Vector2(10, 10)
+texture = ExtResource("5_cifph")
+
+[node name="Visage" type="Sprite2D" parent="Decors/VisageOvni" unique_id=706824118]
+material = SubResource("ShaderMaterial_cwhrb")
+position = Vector2(6, 3)
+texture = ExtResource("6_y3uby")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Decors/VisageOvni" unique_id=950851694]
+libraries/ = SubResource("AnimationLibrary_y16iv")
+
+[node name="Ecran_ticket" type="Sprite2D" parent="Decors" unique_id=899553590]
+position = Vector2(796, 318)
+texture = ExtResource("7_1ywpi")
+
+[node name="Texture" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=952425216]
+material = SubResource("ShaderMaterial_a15io")
+position = Vector2(5, 22.000002)
+scale = Vector2(4.425, 0.885)
+texture = ExtResource("3_t2kg5")
+
+[node name="Control" type="Control" parent="Decors/Ecran_ticket" unique_id=1652363141]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -439.5
+offset_top = -47.5
+offset_right = -439.5
+offset_bottom = -47.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Decors/Ecran_ticket/Control" unique_id=275745960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 34.0
+texture_under = ExtResource("10_hr4h2")
+texture_progress = ExtResource("11_w6l8k")
+
+[node name="Label" type="Label" parent="Decors/Ecran_ticket/Control" unique_id=1078122791]
+layout_mode = 0
+offset_left = 365.5
+offset_right = 405.5
+offset_bottom = 23.0
+scale = Vector2(4, 4)
+theme_override_colors/font_color = Color(0.14111552, 0.17704672, 0.3553672, 1)
+text = "99%"
+
+[node name="Texture2" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1349800499]
+material = SubResource("ShaderMaterial_a15io")
+position = Vector2(7, 2)
+texture = ExtResource("12_w6l8k")
+
+[node name="Machine" type="Sprite2D" parent="Decors" unique_id=613889091]
+position = Vector2(966, 552)
+texture = ExtResource("7_6doqv")
+
+[node name="lumiere_ecran" type="Sprite2D" parent="Decors" unique_id=1582312528]
+position = Vector2(826, 488)
+texture = ExtResource("10_b3rh7")
+
+[node name="Highlight_rouge" type="Sprite2D" parent="Decors" unique_id=1234926979]
+position = Vector2(795, 308)
+texture = ExtResource("11_gkff4")
+
+[node name="Highlight_bleu" type="Sprite2D" parent="Decors" unique_id=1350529544]
+position = Vector2(804, 741)
+texture = ExtResource("12_h4thl")
+
+[node name="Highlight_orange" type="Sprite2D" parent="Decors" unique_id=2124340234]
+position = Vector2(797, 359)
+texture = ExtResource("12_vmro8")
+
+[node name="Fenetre_fx" type="Control" parent="." unique_id=823097990]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_1ywpi")
+fx_array = Array[PackedScene]([ExtResource("5_jirx8"), ExtResource("6_myp8c"), ExtResource("7_8aeyg"), ExtResource("15_mtc77"), ExtResource("16_au1rf"), ExtResource("17_t2kg5"), ExtResource("18_a15io"), ExtResource("19_cifph"), ExtResource("20_y3uby"), ExtResource("21_cwhrb"), ExtResource("22_y16iv"), ExtResource("23_hr4h2"), ExtResource("24_w6l8k")])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Fenetre_fx" unique_id=1828567985]
+
+[node name="Screenshake" type="ColorRect" parent="Fenetre_fx/CanvasLayer" unique_id=1119724600]
+material = SubResource("ShaderMaterial_1ywpi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Default_hit" parent="Fenetre_fx" unique_id=1393542520 instance=ExtResource("16_au1rf")]
+
+[node name="Bonk" parent="Fenetre_fx" unique_id=421146213 instance=ExtResource("5_jirx8")]
+visible = false
+lifetime = 0.5
+explosiveness = 0.1
+
+[node name="Spawn" parent="Fenetre_fx" unique_id=554613243 instance=ExtResource("6_myp8c")]
+visible = false
+
+[node name="wrongTaupe" parent="Fenetre_fx" unique_id=1497194416 instance=ExtResource("7_8aeyg")]
+visible = false
+position = Vector2(955, 498)
+
+[node name="Combo1" parent="Fenetre_fx" unique_id=1935370620 instance=ExtResource("17_t2kg5")]
+
+[node name="Combo2" parent="Fenetre_fx" unique_id=1714686281 instance=ExtResource("18_a15io")]
+position = Vector2(-14, -168)
+
+[node name="Combo3" parent="Fenetre_fx" unique_id=2029269910 instance=ExtResource("19_cifph")]
+position = Vector2(-14, -316)
+
+[node name="Combo4" parent="Fenetre_fx" unique_id=555945267 instance=ExtResource("20_y3uby")]
+position = Vector2(-14, -446)
+
+[node name="Combo5" parent="Fenetre_fx" unique_id=1257771895 instance=ExtResource("21_cwhrb")]
+position = Vector2(-14, -547)
+
+[node name="Combo6" parent="Fenetre_fx" unique_id=1674243337 instance=ExtResource("22_y16iv")]
+position = Vector2(-14, -644)
+
+[node name="Combo7" parent="Fenetre_fx" unique_id=707468403 instance=ExtResource("23_hr4h2")]
+position = Vector2(-14, -644)
+
+[node name="Combo8" parent="Fenetre_fx" unique_id=192892059 instance=ExtResource("24_w6l8k")]
+position = Vector2(-14, -636)
+
+[node name="Alien" type="Sprite2D" parent="." unique_id=1023478822]
+visible = false
+material = SubResource("ShaderMaterial_jowom")
+position = Vector2(822, 667)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_jhj3k")
+
+[node name="Hole" type="Node2D" parent="." unique_id=90762596]
+
+[node name="trou_arriere" type="CanvasLayer" parent="Hole" unique_id=673789435]
+
+[node name="trou_arriere2" type="Sprite2D" parent="Hole/trou_arriere" unique_id=1666365057]
+texture = ExtResource("20_esrlf")
+
+[node name="trou_avant" type="CanvasLayer" parent="Hole" unique_id=313501368]
+layer = 3
+
+[node name="trou_avant" type="Sprite2D" parent="Hole/trou_avant" unique_id=2011949576]
+texture = ExtResource("21_tls1d")

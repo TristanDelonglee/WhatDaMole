@@ -4,7 +4,6 @@ extends Node
 @onready var pivot: Node2D = $Pivot
 @onready var hit_area: Area2D = $Pivot/Area2D
 @onready var shadow_area: Area2D = $Area2D
-@onready var collision_shape: CollisionShape2D = $Pivot/Area2D/CollisionShape2D
 @onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
 @onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
 
@@ -18,144 +17,184 @@ extends Node
 @export var return_duration: float = 1.0
 # Dégâts envoyés à la cible
 @export var hammer_damage: int = 1
-# Taille de la zone d'impact
+# Rayon de base en pixels
+@export var base_radius: float = 16.0
+# Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0
 
 enum State { FOLLOW, STRIKING, RETURNING }
 var current_state: State = State.FOLLOW
 
-# Position du marteau au moment du clic
 var strike_start_pos: Vector2 = Vector2.ZERO
-# Mémorise la position du clic
 var strike_target: Vector2 = Vector2.ZERO
-# Mémorise la position du marteau au début de la phase de retour
 var return_start_pos: Vector2 = Vector2.ZERO
-# Temps écoulé dans l'état en cours
 var state_elapsed: float = 0.0
-# Temps restant avant qu'un nouveau clic soit autorisé
 var cooldown_timer: float = 0.0
-# Booleen interdisant les coups trop tôt
-var has_dealt_hit: bool = false
+
+var shadow_circle: CircleShape2D
+var shadow_sprite: Node2D = null
+var shadow_sprite_base_scale: Vector2 = Vector2.ONE
+
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	shadow_area.scale.x = shadow_target_size
 	shadow_area.scale.y = shadow_target_size
+	_setup_shadow_shape()
+	_setup_shadow_visual()
+	update_impact_size(shadow_target_size)
+
+
+func _physics_process(_delta: float) -> void:
+	if current_state == State.STRIKING:
+		shadow_area.global_position = strike_target
+	else:
+		shadow_area.global_position = shadow_area.get_global_mouse_position()
+
 
 func _process(delta: float) -> void:
-	# Met à jour le délai minimal entre deux frappes
 	if cooldown_timer > 0.0:
 		cooldown_timer = maxf(cooldown_timer - delta, 0.0)
 
-	# Récupère la position actuelle de la souris dans l'espace
-	var mouse_pos: Vector2 = pivot.get_global_mouse_position()
-	shadow_area.position = mouse_pos
-	# Calcule la position cible en ajoutant le décalage `idle_offset` à la souris.
+	var mouse_pos: Vector2 = shadow_area.get_global_mouse_position()
 	var rest_pos: Vector2 = mouse_pos + idle_offset
 
-	# Sélectionne le comportement à appliquer selon l'état du marteau.
 	match current_state:
-		# Cas 1 : le marteau suit la souris avec son décalage.
 		State.FOLLOW:
 			var t := 1.0 - exp(-follow_smoothness * delta)
-			# Déplace progressivement `pivot` vers `rest_pos`.
 			pivot.global_position = pivot.global_position.lerp(rest_pos, t)
 
-		# Cas 2 : le marteau fonce vers `strike_target` en un temps `strike_duration`.
 		State.STRIKING:
 			state_elapsed += delta
 			var duration := maxf(strike_duration, 0.001)
-			# Calcule l'avancement
 			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
 
-			# Avance de strike_start_pos à strike_target en un temps `duration`
 			pivot.global_position = strike_start_pos.lerp(strike_target, progress)
 
-			# Vérifie si la frappe a atteint la fin de sa durée 
 			if progress >= 1.0:
-				# Déclenche la détection et l'envoi d'infos à l'impact.
-				if not has_dealt_hit:
-					has_dealt_hit = true
-					_notify_targets()
-				# Passe à la phase de retour.
 				_start_return()
 
-		# Cas 3 : le marteau revient vers sa position de suivi `rest_pos`.
 		State.RETURNING:
 			state_elapsed += delta
 			var duration := maxf(return_duration, 0.001)
-			# Calcule l'avancement du retour
 			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
-			# Revient vers la position de suivi actuelle en un temps `duration`
+
 			pivot.global_position = return_start_pos.lerp(rest_pos, progress)
 
-			# Une fois le retour terminé, repasse en suivi normal
 			if progress >= 1.0:
 				current_state = State.FOLLOW
 
+
+# Prépare ou récupère la forme circulaire de shadow_area
+func _setup_shadow_shape() -> void:
+	var shape_node: CollisionShape2D = null
+	for child in shadow_area.get_children():
+		if child is CollisionShape2D:
+			shape_node = child
+			break
+
+	if shape_node == null:
+		shape_node = CollisionShape2D.new()
+		shadow_area.add_child(shape_node)
+
+	if shape_node.shape is CircleShape2D:
+		shadow_circle = shape_node.shape.duplicate() as CircleShape2D
+	else:
+		shadow_circle = CircleShape2D.new()
+
+	shape_node.shape = shadow_circle
+
+
+# Récupère le sprite de l'ombre enfant de shadow_area et mémorise son échelle initiale
+func _setup_shadow_visual() -> void:
+	for child in shadow_area.get_children():
+		if child is Node2D and not (child is CollisionShape2D):
+			shadow_sprite = child
+			shadow_sprite_base_scale = shadow_sprite.scale
+			break
+
+
+# Modifie dynamiquement la taille du cercle d'impact et du sprite de l'ombre
+func update_impact_size(new_size: float) -> void:
+	shadow_target_size = new_size
+
+	if shadow_circle == null:
+		_setup_shadow_shape()
+	shadow_circle.radius = base_radius * shadow_target_size
+
+	if shadow_sprite == null:
+		_setup_shadow_visual()
+	if shadow_sprite != null:
+		shadow_sprite.scale = shadow_sprite_base_scale * shadow_target_size
+
+
 # Intercepte les clics
 func _unhandled_input(event: InputEvent) -> void:
-	# Vérifie qu'il s'agit d'un bouton de souris, que c'est le clic gauche et qu'il vient d'être pressé.
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		# N'accepte le clic que si le délai `return_duration` est écoulé et qu'on ne frappe pas déjà
 		if cooldown_timer <= 0.0 and current_state != State.STRIKING:
-			# Lance la frappe vers la position actuelle de la souris.
-			_start_strike(pivot.get_global_mouse_position())
+			_start_strike(shadow_area.get_global_mouse_position())
 
-# Initialise et démarre une frappe vers `target_pos`.
+
+# Démarre la frappe et détecte immédiatement les taupes dans shadow_area
 func _start_strike(target_pos: Vector2) -> void:
-	# Enregistre le point de départ du marteau.
 	strike_start_pos = pivot.global_position
-	# Enregistre la position cible du clic.
 	strike_target = target_pos
-	# Réinitialise le chronomètre d'état à zéro.
+	shadow_area.global_position = target_pos
 	state_elapsed = 0.0
-	# Active le délai minimal avant le prochain clic autorisé 
 	cooldown_timer = maxf(return_duration, 0.0)
-	# Réinitialise la nouvelle frappe.
-	has_dealt_hit = false
-	# Bascule l'état sur STRIKING.
 	current_state = State.STRIKING
 
-	# Lance l'animation Hit
+	_notify_targets_at(target_pos)
+
 	if anim_player and anim_player.has_animation("hit"):
 		anim_player.stop()
 		anim_player.play("hit")
 
-	# Joue le son Stream
 	if sfx and sfx.stream:
 		sfx.play()
 
-# Initialise et démarre la phase de retour vers la position de suivi.
+
 func _start_return() -> void:
-	# Enregistre la position actuelle du marteau comme point de départ du retour.
 	return_start_pos = pivot.global_position
 	state_elapsed = 0.0
-	# Bascule l'état sur RETURNING.
 	current_state = State.RETURNING
 
-# Détecte les cibles et leur transmet les informations du coup.
-func _notify_targets() -> void:
-	# Construit un dictionnaire contenant les infos de la frappe.
-	var hit_data := {
-		"damage": hammer_damage
-	}
 
-	# Indique si au moins une cible a été touchée.
-	var touched_any := false
+# Interroge directement le moteur physique 2D sur toute la zone circulaire de shadow_area
+func _notify_targets_at(center_pos: Vector2) -> void:
+	if shadow_circle == null:
+		_setup_shadow_shape()
 
-	# Parcourt toutes les `Area2D` qui chevauchent `hit_area`.
-	for area in hit_area.get_overlapping_areas():
-		# Vérifie que la cible possède bien une méthode `on_hammer_hit` avant de l'appeler.
-		if area.has_method("on_hammer_hit"):
-			touched_any = true
-			area.on_hammer_hit(hit_data)
+	var space_state := shadow_area.get_world_2d().direct_space_state
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shadow_circle
+	query.transform = Transform2D(0.0, center_pos)
+	query.collision_mask = shadow_area.collision_mask
+	query.collide_with_bodies = true
+	query.collide_with_areas = true
+	query.exclude = [shadow_area.get_rid()]
 
-	# Parcourt également tous les corps qui chevauchent `hit_area`.
-	for body in hit_area.get_overlapping_bodies():
-		# Vérifie la présence de `on_hammer_hit` puis transmet `hit_data`.
-		if body.has_method("on_hammer_hit"):
-			touched_any = true
-			body.on_hammer_hit(hit_data)
+	var results := space_state.intersect_shape(query, 32)
+	var hit_targets: Array[Node] = []
 
-	# Affiche un résumé de l'impact dans la console de sortie.
-	print("Impact à ", pivot.global_position, " | Cible touchée : ", touched_any)
+	for item in results:
+		var collider := item.get("collider") as Node
+		if collider == null:
+			continue
+
+		var target := _find_mole_target(collider)
+		if target and target not in hit_targets:
+			hit_targets.append(target)
+
+	for target in hit_targets:
+		target.Die()
+
+
+# Remonte la hiérarchie du nœud touché jusqu'à trouver MoleManager
+func _find_mole_target(node: Node) -> Node:
+	var current: Node = node
+	while current != null:
+		if current is MoleManager or current.has_method("Die"):
+			return current
+		current = current.get_parent()
+	return null
