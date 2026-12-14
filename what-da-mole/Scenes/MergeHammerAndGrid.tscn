@@ -11,6 +11,7 @@ font_size = 24
 [node name="MergeHammerAndGrid" type="Node2D" unique_id=464869137]
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("1_kpswo")]
+position = Vector2(58, 14)
 
 [node name="Grid" parent="." unique_id=14147166 instance=ExtResource("1_8c1mc")]
 position = Vector2(990, 513)
