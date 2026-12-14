@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dt1mcuphs7u8i"]
+
+[ext_resource type="Script" uid="uid://jfjquibtc4bh" path="res://Scripts/Hammer/HammerManager.gd" id="1_qg3tm"]
+[ext_resource type="Texture2D" uid="uid://b5keupt1k56rv" path="res://Assets/Hammer.png" id="2_85ylh"]
+[ext_resource type="Texture2D" uid="uid://cilgqeqi24o61" path="res://Assets/Shadow.png" id="3_23agp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oqj66"]
+
+[sub_resource type="Animation" id="Animation_tp1xr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_n26dh"]
+resource_name = "hit"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.61086524, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_toass"]
+_data = {
+&"RESET": SubResource("Animation_tp1xr"),
+&"hit": SubResource("Animation_n26dh")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n26dh"]
+radius = 16.0
+
+[node name="HammerScene" type="Node2D" unique_id=1529440538]
+script = ExtResource("1_qg3tm")
+idle_offset = Vector2(90, -50)
+strike_duration = 0.25
+return_duration = 0.5
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1355089078]
+z_index = 100
+rotation = -0.7853982
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_85ylh")
+
+[node name="Area2D" type="Area2D" parent="Pivot" unique_id=1459382726]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Area2D" unique_id=2131050009]
+shape = SubResource("RectangleShape2D_oqj66")
+debug_color = Color(13.541463, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot" unique_id=79086095]
+libraries/ = SubResource("AnimationLibrary_toass")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Pivot" unique_id=1125711320]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1866437712]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=250575795]
+z_index = 100
+shape = SubResource("CircleShape2D_n26dh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=2043668982]
+texture = ExtResource("3_23agp")

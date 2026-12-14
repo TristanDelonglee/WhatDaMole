@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bldgr6doqhver"]
+
+[ext_resource type="Script" uid="uid://kfc2ixom6j4r" path="res://Scripts/UI/GameUIManager.gd" id="1_hxemb"]
+
+[node name="GameUIManager" type="Node" unique_id=1688121716 node_paths=PackedStringArray("r_timerLabel", "r_globalTicketsLabel", "r_playerTicketsLabel")]
+script = ExtResource("1_hxemb")
+r_timerLabel = NodePath("")
+r_globalTicketsLabel = NodePath("")
+r_playerTicketsLabel = NodePath("")
