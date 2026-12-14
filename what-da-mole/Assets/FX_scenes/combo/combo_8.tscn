@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dpnocwrv8tae7"]
+
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scenes/Particle_parents.gd" id="1_vghhu"]
+[ext_resource type="Texture2D" uid="uid://dybfxyk74i5h1" path="res://Assets/FX_Texture/FX_Texture_taupe/Diamong.png" id="2_ww7ib"]
+
+[sub_resource type="Curve" id="Curve_v6ko2"]
+_limits = [0.0, 7.25, 0.0, 1.0]
+_data = [Vector2(0, 5.266509), 0.0, -13.132081, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_t2kg5"]
+curve = SubResource("Curve_v6ko2")
+
+[sub_resource type="Curve" id="Curve_a15io"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1953125, 0.11320758), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cifph"]
+curve = SubResource("Curve_a15io")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y3uby"]
+particle_flag_disable_z = true
+angular_velocity_min = 89.999985
+angular_velocity_max = 719.99994
+radial_velocity_min = 157.88997
+radial_velocity_max = 157.88997
+radial_velocity_curve = SubResource("CurveTexture_t2kg5")
+gravity = Vector3(0, 98, 0)
+scale_curve = SubResource("CurveTexture_cifph")
+color = Color(0.92723316, 0, 0.1980496, 1)
+
+[node name="Combo8" type="Node2D" unique_id=192892059 node_paths=PackedStringArray("emitters")]
+script = ExtResource("1_vghhu")
+emitters = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=772012327]
+position = Vector2(307, 974)
+emitting = false
+texture = ExtResource("2_ww7ib")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_y3uby")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=342643015]
+position = Vector2(1359, 976)
+emitting = false
+texture = ExtResource("2_ww7ib")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_y3uby")

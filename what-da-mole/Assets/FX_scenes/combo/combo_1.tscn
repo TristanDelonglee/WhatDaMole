@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dptb2vo07xq6f"]
+
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scenes/Particle_parents.gd" id="1_37hm6"]
+[ext_resource type="Texture2D" uid="uid://dybfxyk74i5h1" path="res://Assets/FX_Texture/FX_Texture_taupe/Diamong.png" id="2_62ftw"]
+
+[sub_resource type="Curve" id="Curve_7l53p"]
+_limits = [0.0, 7.25, 0.0, 1.0]
+_data = [Vector2(0, 5.266509), 0.0, -13.132081, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2rxdk"]
+curve = SubResource("Curve_7l53p")
+
+[sub_resource type="Curve" id="Curve_ty7e4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1953125, 0.11320758), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cht82"]
+curve = SubResource("Curve_ty7e4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gq8w2"]
+particle_flag_disable_z = true
+angular_velocity_min = 89.999985
+angular_velocity_max = 719.99994
+radial_velocity_min = 157.88997
+radial_velocity_max = 157.88997
+radial_velocity_curve = SubResource("CurveTexture_2rxdk")
+gravity = Vector3(0, 98, 0)
+scale_curve = SubResource("CurveTexture_cht82")
+color = Color(0.954598, 0.8356604, 0.33788577, 1)
+
+[node name="Combo1" type="Node2D" unique_id=1935370620 node_paths=PackedStringArray("emitters")]
+script = ExtResource("1_37hm6")
+emitters = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=110282155]
+position = Vector2(33, 974)
+emitting = false
+texture = ExtResource("2_62ftw")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_gq8w2")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1176995632]
+position = Vector2(1594, 997)
+emitting = false
+texture = ExtResource("2_62ftw")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_gq8w2")

@@ -19,6 +19,10 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 GameManager="*uid://bo3ciey2gjv61"
 SoundPlayerManager="*uid://ckt8s73cuk3j6"
 
+[autoload]
+
+flowerwall_crt="*uid://cc1fomjf362h5"
+
 [display]
 
 window/size/viewport_width=1920
@@ -26,6 +30,9 @@ window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/flowerwall_crt/plugin.cfg")
 [input]
 
 HammerBeat={

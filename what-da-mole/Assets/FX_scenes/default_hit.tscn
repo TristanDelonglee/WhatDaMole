@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bw5ardoyx1gwk"]
+
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scenes/Particle_parents.gd" id="1_rqybd"]
+[ext_resource type="PackedScene" uid="uid://461wjhxjamk" path="res://Assets/FX_scenes/poussiere.tscn" id="2_v4byu"]
+[ext_resource type="Texture2D" uid="uid://d0pg3objvi4tx" path="res://Assets/FX_Texture/FX_Texture_taupe/Star.png" id="3_2xjqh"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_107xw"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_esrlf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_tls1d"]
+curve = SubResource("Curve_esrlf")
+
+[sub_resource type="Curve" id="Curve_ty7e4"]
+_limits = [0.0, 0.53211004, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0859375, 0.13302752), -0.46069482, -0.46069482, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_nfm2f"]
+curve = SubResource("Curve_ty7e4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mmqtd"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+angular_velocity_min = -555.06
+angular_velocity_max = 560.29
+radial_velocity_min = 99.99998
+radial_velocity_max = 99.99998
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_nfm2f")
+alpha_curve = SubResource("CurveTexture_tls1d")
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 10.23
+
+[node name="Default_hit" type="Node2D" unique_id=1393542520 node_paths=PackedStringArray("emitters")]
+script = ExtResource("1_rqybd")
+emitters = [NodePath("Poussiere"), NodePath("Poussiere2")]
+
+[node name="Poussiere" parent="." unique_id=768686855 instance=ExtResource("2_v4byu")]
+
+[node name="Poussiere2" type="GPUParticles2D" parent="." unique_id=484350761]
+material = SubResource("CanvasItemMaterial_107xw")
+emitting = false
+amount = 3
+texture = ExtResource("3_2xjqh")
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_mmqtd")

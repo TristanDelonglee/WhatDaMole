@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bptmd6ib1crm1"]
+
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scenes/Particle_parents.gd" id="1_jofen"]
+[ext_resource type="Texture2D" uid="uid://dybfxyk74i5h1" path="res://Assets/FX_Texture/FX_Texture_taupe/Diamong.png" id="2_7wj3j"]
+
+[sub_resource type="Curve" id="Curve_t2kg5"]
+_limits = [0.0, 7.25, 0.0, 1.0]
+_data = [Vector2(0, 5.266509), 0.0, -13.132081, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a15io"]
+curve = SubResource("Curve_t2kg5")
+
+[sub_resource type="Curve" id="Curve_cifph"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1953125, 0.11320758), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_y3uby"]
+curve = SubResource("Curve_cifph")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cwhrb"]
+particle_flag_disable_z = true
+angular_velocity_min = 89.999985
+angular_velocity_max = 719.99994
+radial_velocity_min = 157.88997
+radial_velocity_max = 157.88997
+radial_velocity_curve = SubResource("CurveTexture_a15io")
+gravity = Vector3(0, 98, 0)
+scale_curve = SubResource("CurveTexture_y3uby")
+color = Color(0.90208423, 0.62446666, 0.18946624, 1)
+
+[node name="Combo3" type="Node2D" unique_id=2029269910 node_paths=PackedStringArray("emitters")]
+script = ExtResource("1_jofen")
+emitters = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1255508291]
+position = Vector2(33, 974)
+emitting = false
+texture = ExtResource("2_7wj3j")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_cwhrb")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=945764637]
+position = Vector2(1594, 997)
+emitting = false
+texture = ExtResource("2_7wj3j")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_cwhrb")
