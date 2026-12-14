@@ -9,21 +9,26 @@ class_name MoleManager
 
 @export_category("Mole Parameters")
 @export_range(0.5, 5, 0.1) var _lifeCooldown: float = 1.0
+@export_range(0.1, 1, 0.05) var _desappearCooldown: float = 0.3
 @export var _positionOffset: Vector2 = Vector2(0, -1)
 @export var _ticketNumber: int = 1
 
+var _isDead : bool = false
+var _desappearCooldownCurrent: float
 var _lifeCooldownCurrent: float
 var _lifeCooldownStarted: bool = false
 
 func _ready() -> void:
 	_lifeCooldownCurrent = _lifeCooldown
+	_desappearCooldownCurrent = _desappearCooldown
 	SoundPlayerManager.PlaySound(_appearSound)
-	# transform.y = _positionOffset
 	pass
 
 func _process(delta: float) -> void:
-	if (_lifeCooldownStarted):
+	if (_lifeCooldownStarted && !_isDead):
 		ProcessCooldown(delta)
+	elif(_isDead):
+		ProcessDesappear(delta)
 	pass
 
 func ProcessCooldown(delta: float):
@@ -34,10 +39,19 @@ func ProcessCooldown(delta: float):
 		self.queue_free()
 	pass
 
+func ProcessDesappear(delta: float):
+	_desappearCooldownCurrent -= delta
+	self.modulate = Color(1, 1, 1, _desappearCooldownCurrent / _desappearCooldown)
+
+	if(_desappearCooldownCurrent < 0):
+		SoundPlayerManager.PlaySound(_dieSound)
+		self.queue_free()
+	pass
+
 func Die():
+	self.modulate = Color(669958)
 	GameManager.TicketGain(_ticketNumber)
-	SoundPlayerManager.PlaySound(_dieSound)
-	self.queue_free()
+	_isDead = true
 	pass
 
 func StartCooldown():
