@@ -20,6 +20,9 @@ extends Node
 @export var hammer_damage: int = 1
 # Taille de la zone d'impact
 @export var shadow_target_size: float = 1.0
+# Son associé à l'animation du marteau on click
+@export_category("Sounds")
+@export var _tapSound: SoundData
 
 enum State { FOLLOW, STRIKING, RETURNING }
 var current_state: State = State.FOLLOW
@@ -121,10 +124,9 @@ func _start_strike(target_pos: Vector2) -> void:
 	if anim_player and anim_player.has_animation("hit"):
 		anim_player.stop()
 		anim_player.play("hit")
+		
+	SoundPlayerManager.PlaySound(_tapSound)
 
-	# Joue le son Stream
-	if sfx and sfx.stream:
-		sfx.play()
 
 # Initialise et démarre la phase de retour vers la position de suivi.
 func _start_return() -> void:
