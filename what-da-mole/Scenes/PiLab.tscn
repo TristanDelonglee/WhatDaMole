@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://j1ui703djcks"]
 
-[ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Scenes/Squiggle.gdshader" id="1_0bw36"]
+[ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="1_0bw36"]
 [ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="2_jhj3k"]
 [ext_resource type="Script" uid="uid://bdimebk7u04s0" path="res://Scenes/fenetre_fx.gd" id="3_1ywpi"]
-[ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Scenes/Panning.gdshader" id="3_a15io"]
-[ext_resource type="Script" uid="uid://c7dkq5q2cuarg" path="res://Scenes/visage_ovni.gd" id="3_cwhrb"]
+[ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Assets/shaders/Panning.gdshader" id="3_a15io"]
+[ext_resource type="Script" uid="uid://c7dkq5q2cuarg" path="res://Scripts/Pi/visage_ovni.gd" id="3_cwhrb"]
 [ext_resource type="Texture2D" uid="uid://dyb2sx2hn5hi8" path="res://Assets/Sprite_enviro/texture_visage_ovni.png" id="3_t2kg5"]
 [ext_resource type="Texture2D" uid="uid://b3tlt8wprvcur" path="res://Assets/Sprite_enviro/texture_visage_ovni_light.png" id="5_cifph"]
 [ext_resource type="PackedScene" uid="uid://bx06k308us36r" path="res://Assets/FX_scenes/bonk.tscn" id="5_jirx8"]
@@ -16,11 +16,14 @@
 [ext_resource type="Texture2D" uid="uid://cp5u63n0gwx0h" path="res://Assets/Sprite_enviro/Machine.png" id="7_6doqv"]
 [ext_resource type="PackedScene" uid="uid://c26nvasrfxd7x" path="res://Assets/FX_scenes/wrong_taupe.tscn" id="7_8aeyg"]
 [ext_resource type="Texture2D" uid="uid://jou6r3ass6rc" path="res://Assets/Sprite_enviro/combo_jauge/combojauge_empty.png" id="9_cwhrb"]
-[ext_resource type="Shader" uid="uid://c04y1ialv0oc6" path="res://Scenes/screenshake.gdshader" id="10_6doqv"]
+[ext_resource type="Shader" uid="uid://c04y1ialv0oc6" path="res://Assets/shaders/screenshake.gdshader" id="10_6doqv"]
 [ext_resource type="Texture2D" uid="uid://v7e3toa1qper" path="res://Assets/Sprite_enviro/Lumiere_ecran.png" id="10_b3rh7"]
+[ext_resource type="Texture2D" uid="uid://h42aknq5whvw" path="res://Assets/Sprite_enviro/Under_bar.png" id="10_hr4h2"]
 [ext_resource type="Texture2D" uid="uid://l51c3leq7syx" path="res://Assets/Sprite_enviro/highilight_rouge.png" id="11_gkff4"]
+[ext_resource type="Texture2D" uid="uid://d1f1o1sifsrtt" path="res://Assets/Sprite_enviro/ecran.png" id="11_w6l8k"]
 [ext_resource type="Texture2D" uid="uid://c4m3anf4g7tek" path="res://Assets/Sprite_enviro/highlight_bleu.png" id="12_h4thl"]
 [ext_resource type="Texture2D" uid="uid://b1ch3nugkryh6" path="res://Assets/Sprite_enviro/highlight_orange.png" id="12_vmro8"]
+[ext_resource type="Texture2D" uid="uid://dasmd37bx8g3e" path="res://Assets/Sprite_enviro/CRT.png" id="12_w6l8k"]
 [ext_resource type="PackedScene" uid="uid://461wjhxjamk" path="res://Assets/FX_scenes/poussiere.tscn" id="15_mtc77"]
 [ext_resource type="PackedScene" uid="uid://bw5ardoyx1gwk" path="res://Assets/FX_scenes/default_hit.tscn" id="16_au1rf"]
 [ext_resource type="PackedScene" uid="uid://dptb2vo07xq6f" path="res://Assets/FX_scenes/combo/combo_1.tscn" id="17_t2kg5"]
@@ -151,6 +154,43 @@ material = SubResource("ShaderMaterial_a15io")
 position = Vector2(5, 22.000002)
 scale = Vector2(4.425, 0.885)
 texture = ExtResource("3_t2kg5")
+
+[node name="Control" type="Control" parent="Decors/Ecran_ticket" unique_id=1652363141]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -439.5
+offset_top = -47.5
+offset_right = -439.5
+offset_bottom = -47.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Decors/Ecran_ticket/Control" unique_id=275745960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 34.0
+texture_under = ExtResource("10_hr4h2")
+texture_progress = ExtResource("11_w6l8k")
+
+[node name="Label" type="Label" parent="Decors/Ecran_ticket/Control" unique_id=1078122791]
+layout_mode = 0
+offset_left = 365.5
+offset_right = 405.5
+offset_bottom = 23.0
+scale = Vector2(4, 4)
+theme_override_colors/font_color = Color(0.14111552, 0.17704672, 0.3553672, 1)
+text = "99%"
+
+[node name="Texture2" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1349800499]
+material = SubResource("ShaderMaterial_a15io")
+position = Vector2(7, 2)
+texture = ExtResource("12_w6l8k")
 
 [node name="Machine" type="Sprite2D" parent="Decors" unique_id=613889091]
 position = Vector2(966, 552)
