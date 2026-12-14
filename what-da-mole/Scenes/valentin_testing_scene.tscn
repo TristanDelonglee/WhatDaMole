@@ -74,7 +74,7 @@ label_settings = SubResource("LabelSettings_3nbxp")
 
 [node name="Time" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer" unique_id=1706499459]
 layout_mode = 2
-text = "00000"
+text = "98.361"
 label_settings = SubResource("LabelSettings_3nbxp")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -94,7 +94,7 @@ label_settings = SubResource("LabelSettings_3nbxp")
 
 [node name="GlobalTickets" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer3" unique_id=1354107274]
 layout_mode = 2
-text = "00000"
+text = "49619"
 label_settings = SubResource("LabelSettings_3nbxp")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -109,7 +109,7 @@ label_settings = SubResource("LabelSettings_3nbxp")
 
 [node name="PlayerTickets" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer2" unique_id=766132286]
 layout_mode = 2
-text = "200"
+text = "381"
 label_settings = SubResource("LabelSettings_3nbxp")
 
 [connection signal="button_down" from="AdminControl/VBoxContainer/IncreaseRowButton" to="Grid" method="_on_increase_row_button_button_down"]
