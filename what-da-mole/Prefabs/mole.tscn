@@ -1,28 +1,31 @@
 [gd_scene format=3 uid="uid://b04oaab6e5no4"]
 
 [ext_resource type="Script" uid="uid://bf4yo2myssxid" path="res://Scripts/MoleManager.gd" id="1_u6efl"]
+[ext_resource type="Texture2D" uid="uid://byavxycy6jcni" path="res://Assets/mole.jpg" id="2_gxdv5"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+[sub_resource type="QuadMesh" id="QuadMesh_6rrw4"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 4.9999995
-height = 19.999998
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
+size = Vector2(9.895, 10)
 
 [node name="Mole" type="Node2D" unique_id=935970459]
 script = ExtResource("1_u6efl")
 _positionOffset = Vector2(0, 0)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1898386034]
-modulate = Color(0.5657274, 0.40459657, 0.20377713, 1)
-position = Vector2(0, -0.5)
-mesh = SubResource("CapsuleMesh_g4v7s")
+position = Vector2(0, -0.25)
+rotation = 3.1415927
+scale = Vector2(1, 1.5)
+mesh = SubResource("QuadMesh_6rrw4")
+texture = ExtResource("2_gxdv5")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="MeshInstance2D" unique_id=193070032]
 position = Vector2(0, 0.5)
+input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeshInstance2D/StaticBody2D" unique_id=1097226807]
 position = Vector2(0, -0.5)
-scale = Vector2(0.1, 0.1)
-shape = SubResource("CapsuleShape2D_g4v7s")
+scale = Vector2(0.1, 0.10000001)
+shape = SubResource("RectangleShape2D_5djgr")
 
 [connection signal="input_event" from="MeshInstance2D/StaticBody2D" to="." method="_on_static_body_2d_input_event"]

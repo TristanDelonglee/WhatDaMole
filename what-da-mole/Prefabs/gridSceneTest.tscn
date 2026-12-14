@@ -11,9 +11,10 @@ r_rowTab = [NodePath("Cells/Row1/CellMesh1"), NodePath("Cells/Row1/CellMesh2"), 
 r_cellsTab = [NodePath("Cells/Row1/CellMesh1"), NodePath("Cells/Row1/CellMesh2"), NodePath("Cells/Row1/CellMesh3"), NodePath("Cells/Row1/CellMesh4"), NodePath("Cells/Row1/CellMesh5"), NodePath("Cells/Row1/CellMesh6"), NodePath("Cells/Row1/CellMesh7"), NodePath("Cells/Row2/CellMesh1"), NodePath("Cells/Row2/CellMesh2"), NodePath("Cells/Row2/CellMesh3"), NodePath("Cells/Row2/CellMesh4"), NodePath("Cells/Row2/CellMesh5"), NodePath("Cells/Row2/CellMesh6"), NodePath("Cells/Row2/CellMesh7"), NodePath("Cells/Row3/CellMesh1"), NodePath("Cells/Row3/CellMesh2"), NodePath("Cells/Row3/CellMesh3"), NodePath("Cells/Row3/CellMesh4"), NodePath("Cells/Row3/CellMesh5"), NodePath("Cells/Row3/CellMesh6"), NodePath("Cells/Row3/CellMesh7"), NodePath("Cells/Row4/CellMesh1"), NodePath("Cells/Row4/CellMesh2"), NodePath("Cells/Row4/CellMesh3"), NodePath("Cells/Row4/CellMesh4"), NodePath("Cells/Row4/CellMesh5"), NodePath("Cells/Row4/CellMesh6"), NodePath("Cells/Row4/CellMesh7"), NodePath("Cells/Row5/CellMesh1"), NodePath("Cells/Row5/CellMesh2"), NodePath("Cells/Row5/CellMesh3"), NodePath("Cells/Row5/CellMesh4"), NodePath("Cells/Row5/CellMesh5"), NodePath("Cells/Row5/CellMesh6"), NodePath("Cells/Row5/CellMesh7"), NodePath("Cells/Row6/CellMesh1"), NodePath("Cells/Row6/CellMesh2"), NodePath("Cells/Row6/CellMesh3"), NodePath("Cells/Row6/CellMesh4"), NodePath("Cells/Row6/CellMesh5"), NodePath("Cells/Row6/CellMesh6"), NodePath("Cells/Row6/CellMesh7"), NodePath("Cells/Row7/CellMesh1"), NodePath("Cells/Row7/CellMesh2"), NodePath("Cells/Row7/CellMesh3"), NodePath("Cells/Row7/CellMesh4"), NodePath("Cells/Row7/CellMesh5"), NodePath("Cells/Row7/CellMesh6"), NodePath("Cells/Row7/CellMesh7")]
 
 [node name="Cells" type="Node2D" parent="." unique_id=1656353819]
+position = Vector2(-801, -501)
 
 [node name="Row1" type="Node2D" parent="Cells" unique_id=846791842]
-z_index = 1
+z_index = 10
 
 [node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row1" unique_id=1999232099]
 modulate = Color(0, 0, 0, 1)
@@ -65,7 +66,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 script = ExtResource("2_7fj7y")
 
 [node name="Row2" type="Node2D" parent="Cells" unique_id=1215174737]
-z_index = 2
+z_index = 20
 position = Vector2(0, 100)
 
 [node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row2" unique_id=1100652407]
@@ -118,7 +119,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 script = ExtResource("2_7fj7y")
 
 [node name="Row3" type="Node2D" parent="Cells" unique_id=851100740]
-z_index = 3
+z_index = 30
 position = Vector2(0, 200)
 
 [node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row3" unique_id=1679422771]
@@ -171,7 +172,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 script = ExtResource("2_7fj7y")
 
 [node name="Row4" type="Node2D" parent="Cells" unique_id=1172309050]
-z_index = 4
+z_index = 40
 position = Vector2(0, 300)
 
 [node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row4" unique_id=558080158]
@@ -224,7 +225,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 script = ExtResource("2_7fj7y")
 
 [node name="Row5" type="Node2D" parent="Cells" unique_id=1684201989]
-z_index = 5
+z_index = 50
 position = Vector2(0, 400)
 
 [node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row5" unique_id=1061318147]
@@ -277,7 +278,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 script = ExtResource("2_7fj7y")
 
 [node name="Row6" type="Node2D" parent="Cells" unique_id=1198141421]
-z_index = 6
+z_index = 60
 position = Vector2(0, 500)
 
 [node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row6" unique_id=244564038]
@@ -330,7 +331,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 script = ExtResource("2_7fj7y")
 
 [node name="Row7" type="Node2D" parent="Cells" unique_id=1263980070]
-z_index = 7
+z_index = 70
 position = Vector2(0, 600)
 
 [node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row7" unique_id=1784180280]

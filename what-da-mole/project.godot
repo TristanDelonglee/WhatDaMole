@@ -16,7 +16,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*uid://c011gxqn4ij72"
+GameManager="*uid://bo3ciey2gjv61"
+SoundPlayerManager="*uid://ckt8s73cuk3j6"
 
 [display]
 
