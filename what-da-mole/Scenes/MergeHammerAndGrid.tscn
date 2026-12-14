@@ -1,9 +1,20 @@
 [gd_scene format=3 uid="uid://bi6fukoj8wcib"]
 
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="1_8c1mc"]
+[ext_resource type="AudioStream" uid="uid://db2wn2c72tbo6" path="res://Assets/Sounds/SFX/SFX_HAMMER_TAP_1.wav" id="2_7lioe"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="1_kpswo"]
 [ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/SpawnManager.gd" id="2_kpswo"]
 [ext_resource type="Script" uid="uid://kfc2ixom6j4r" path="res://Scripts/UI/GameUIManager.gd" id="3_ky5jx"]
+[ext_resource type="AudioStream" uid="uid://uth4xvs6trl" path="res://Assets/Sounds/SFX/SFX_HAMMER_TAP_2.wav" id="3_y7h2o"]
+[ext_resource type="AudioStream" uid="uid://d2x1yutk0nh38" path="res://Assets/Sounds/SFX/SFX_HAMMER_TAP_3.wav" id="4_yv17f"]
+[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="5_nulwq"]
+
+[sub_resource type="Resource" id="Resource_kpswo"]
+script = ExtResource("5_nulwq")
+_sounds = Array[AudioStream]([ExtResource("2_7lioe"), ExtResource("3_y7h2o"), ExtResource("4_yv17f")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="LabelSettings" id="LabelSettings_3nbxp"]
 font_size = 24
@@ -11,6 +22,7 @@ font_size = 24
 [node name="MergeHammerAndGrid" type="Node2D" unique_id=464869137]
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("1_kpswo")]
+_tapSound = SubResource("Resource_kpswo")
 position = Vector2(58, 14)
 
 [node name="Grid" parent="." unique_id=14147166 instance=ExtResource("1_8c1mc")]
