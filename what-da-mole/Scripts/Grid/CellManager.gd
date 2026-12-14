@@ -1,4 +1,5 @@
-extends MeshInstance2D
+@tool
+extends Node2D
 class_name CellManager
 
 var r_moleManager # : MoleManager
@@ -10,7 +11,7 @@ func SetActive(enabled: bool) -> void:
 	_enabled = enabled
 
 	# Change color to black or white depending of enabled
-	if(enabled):
+	if (enabled):
 		modulate = Color.WHITE
 		print("cell enabled")
 	else:
@@ -18,8 +19,8 @@ func SetActive(enabled: bool) -> void:
 		print("cell disabled")
 	pass
 
-func SetMole(mole : Node2D) -> void:
+func SetMole(mole: Node2D) -> void:
 	self.add_child(mole)
-	var moleManager : MoleManager = mole
+	var moleManager: MoleManager = mole
 	moleManager.StartCooldown()
 	pass
