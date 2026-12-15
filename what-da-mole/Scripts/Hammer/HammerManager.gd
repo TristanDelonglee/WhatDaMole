@@ -28,9 +28,12 @@ extends Node
 @export var base_radius: float = 16.0
 # Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0
+# Son associé à l'animation du marteau on click
+@export_category("Sounds")
+@export var _tapSound: SoundData
 @export var shadow_size_percent: float = 0.1
 
-enum State { FOLLOW, STRIKING, RETURNING }
+enum State {FOLLOW, STRIKING, RETURNING}
 var current_state: State = State.FOLLOW
 
 var strike_start_pos: Vector2 = Vector2.ZERO
@@ -178,9 +181,8 @@ func _start_strike(target_pos: Vector2) -> void:
 	if anim_player and anim_player.has_animation("hit"):
 		anim_player.stop()
 		anim_player.play("hit")
-
-	if sfx and sfx.stream:
-		sfx.play()
+		
+	SoundPlayerManager.PlaySound(_tapSound)
 
 
 func _start_return() -> void:

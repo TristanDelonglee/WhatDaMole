@@ -1,117 +1,124 @@
 [gd_scene format=3 uid="uid://egv4difxva34"]
 
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="1_5xpld"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="1_6rrw4"]
 [ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/SpawnManager.gd" id="2_3nbxp"]
 [ext_resource type="Script" uid="uid://kfc2ixom6j4r" path="res://Scripts/UI/GameUIManager.gd" id="4_6rrw4"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_3nbxp"]
+[sub_resource type="LabelSettings" id="LabelSettings_6rrw4"]
 font_size = 24
 
 [node name="ValentinTestingScene" type="Node2D" unique_id=464869137]
 
-[node name="Grid" parent="." unique_id=14147166 instance=ExtResource("1_5xpld")]
-position = Vector2(990, 513)
+[node name="HammerScene2" parent="." unique_id=1529440538 instance=ExtResource("1_6rrw4")]
+idle_offset = Vector2(200, -100)
+strike_duration = 0.0
+return_duration = 0.15
+shadow_target_size = 2.0
 
-[node name="Spawner" type="Node" parent="." unique_id=534146849 node_paths=PackedStringArray("_GRID")]
+[node name="Grid2" parent="." unique_id=14147166 node_paths=PackedStringArray("r_rowTab", "r_cellsTab") instance=ExtResource("1_5xpld")]
+position = Vector2(990, 513)
+r_rowTab = [NodePath("Cells/Row1"), NodePath("Cells/Row2"), NodePath("Cells/Row3"), NodePath("Cells/Row4"), NodePath("Cells/Row5"), NodePath("Cells/Row6")]
+r_cellsTab = [NodePath("Cells/Row1/Cell_1_1"), NodePath("Cells/Row1/Cell_1_2"), NodePath("Cells/Row1/Cell_1_3"), NodePath("Cells/Row1/Cell_1_4"), NodePath("Cells/Row1/Cell_1_5"), NodePath("Cells/Row1/Cell_1_6"), NodePath("Cells/Row1/Cell_1_7"), NodePath("Cells/Row1/Cell_1_8"), NodePath("Cells/Row2/Cell_2_1"), NodePath("Cells/Row2/Cell_2_2"), NodePath("Cells/Row2/Cell_2_3"), NodePath("Cells/Row2/Cell_2_4"), NodePath("Cells/Row2/Cell_2_5"), NodePath("Cells/Row2/Cell_2_6"), NodePath("Cells/Row2/Cell_2_7"), NodePath("Cells/Row2/Cell_2_8"), NodePath("Cells/Row3/Cell_3_1"), NodePath("Cells/Row3/Cell_3_2"), NodePath("Cells/Row3/Cell_3_3"), NodePath("Cells/Row3/Cell_3_4"), NodePath("Cells/Row3/Cell_3_5"), NodePath("Cells/Row3/Cell_3_6"), NodePath("Cells/Row3/Cell_3_7"), NodePath("Cells/Row3/Cell_3_8"), NodePath("Cells/Row4/Cell_4_1"), NodePath("Cells/Row4/Cell_4_2"), NodePath("Cells/Row4/Cell_4_3"), NodePath("Cells/Row4/Cell_4_4"), NodePath("Cells/Row4/Cell_4_5"), NodePath("Cells/Row4/Cell_4_6"), NodePath("Cells/Row4/Cell_4_7"), NodePath("Cells/Row4/Cell_4_8"), NodePath("Cells/Row5/Cell_5_1"), NodePath("Cells/Row5/Cell_5_2"), NodePath("Cells/Row5/Cell_5_3"), NodePath("Cells/Row5/Cell_5_4"), NodePath("Cells/Row5/Cell_5_5"), NodePath("Cells/Row5/Cell_5_6"), NodePath("Cells/Row5/Cell_5_7"), NodePath("Cells/Row5/Cell_5_8"), NodePath("Cells/Row6/Cell_6_1"), NodePath("Cells/Row6/Cell_6_2"), NodePath("Cells/Row6/Cell_6_3"), NodePath("Cells/Row6/Cell_6_4"), NodePath("Cells/Row6/Cell_6_5"), NodePath("Cells/Row6/Cell_6_6"), NodePath("Cells/Row6/Cell_6_7"), NodePath("Cells/Row6/Cell_6_8")]
+_rowsNumberMax = 6
+_columnsNumberMax = 8
+
+[node name="Spawner2" type="Node" parent="." unique_id=830817395 node_paths=PackedStringArray("_GRID")]
 script = ExtResource("2_3nbxp")
-_GRID = NodePath("../Grid")
+_GRID = NodePath("../Grid2")
 _spawnCooldown = 0.5
 _spawnEnabled = true
 
-[node name="GameUIManager" type="Node" parent="." unique_id=1630359799 node_paths=PackedStringArray("r_timerLabel", "r_globalTicketsLabel", "r_playerTicketsLabel")]
+[node name="GameUIManager2" type="Node" parent="." unique_id=902773156 node_paths=PackedStringArray("r_timerLabel", "r_globalTicketsLabel", "r_playerTicketsLabel")]
 script = ExtResource("4_6rrw4")
-r_timerLabel = NodePath("../AdminControl/Panel/VBoxContainer/HBoxContainer/Time")
-r_globalTicketsLabel = NodePath("../AdminControl/Panel/VBoxContainer/HBoxContainer3/GlobalTickets")
-r_playerTicketsLabel = NodePath("../AdminControl/Panel/VBoxContainer/HBoxContainer2/PlayerTickets")
+r_timerLabel = NodePath("../AdminControl2/Panel/VBoxContainer/HBoxContainer/Time")
+r_globalTicketsLabel = NodePath("../AdminControl2/Panel/VBoxContainer/HBoxContainer3/GlobalTickets")
+r_playerTicketsLabel = NodePath("../AdminControl2/Panel/VBoxContainer/HBoxContainer2/PlayerTickets")
 
-[node name="AdminControl" type="Control" parent="." unique_id=73021491]
+[node name="AdminControl2" type="Control" parent="." unique_id=140222119]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 362.0
 offset_bottom = 761.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="AdminControl" unique_id=2034269928]
+[node name="VBoxContainer" type="VBoxContainer" parent="AdminControl2" unique_id=513443289]
 layout_mode = 0
 offset_top = 128.0
 offset_right = 317.0
 offset_bottom = 286.0
 
-[node name="IncreaseRowButton" type="Button" parent="AdminControl/VBoxContainer" unique_id=319824630]
+[node name="IncreaseRowButton" type="Button" parent="AdminControl2/VBoxContainer" unique_id=1145394889]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 action_mode = 0
 text = "Add row"
 
-[node name="IncreaseColumnButton" type="Button" parent="AdminControl/VBoxContainer" unique_id=165017904]
+[node name="IncreaseColumnButton" type="Button" parent="AdminControl2/VBoxContainer" unique_id=961601077]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 action_mode = 0
 text = "Add column"
 
-[node name="IncreaseAllButton" type="Button" parent="AdminControl/VBoxContainer" unique_id=2137688262]
+[node name="IncreaseAllButton" type="Button" parent="AdminControl2/VBoxContainer" unique_id=394659401]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 action_mode = 0
 text = "Add both"
 
-[node name="Panel" type="Panel" parent="AdminControl" unique_id=1331504729]
+[node name="Panel" type="Panel" parent="AdminControl2" unique_id=1478315956]
 layout_mode = 0
 offset_right = 317.0
 offset_bottom = 117.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="AdminControl/Panel" unique_id=870324246]
+[node name="VBoxContainer" type="VBoxContainer" parent="AdminControl2/Panel" unique_id=1609983851]
 layout_mode = 0
 offset_right = 317.0
 offset_bottom = 117.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="AdminControl/Panel/VBoxContainer" unique_id=1146643348]
+[node name="HBoxContainer" type="HBoxContainer" parent="AdminControl2/Panel/VBoxContainer" unique_id=158507957]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer" unique_id=1963150089]
+[node name="Label" type="Label" parent="AdminControl2/Panel/VBoxContainer/HBoxContainer" unique_id=961215514]
 layout_mode = 2
 text = "Timer :"
-label_settings = SubResource("LabelSettings_3nbxp")
+label_settings = SubResource("LabelSettings_6rrw4")
 
-[node name="Time" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer" unique_id=1706499459]
+[node name="Time" type="Label" parent="AdminControl2/Panel/VBoxContainer/HBoxContainer" unique_id=1349483837]
 layout_mode = 2
 text = "98.361"
-label_settings = SubResource("LabelSettings_3nbxp")
+label_settings = SubResource("LabelSettings_6rrw4")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer" unique_id=643702879]
+[node name="Label2" type="Label" parent="AdminControl2/Panel/VBoxContainer/HBoxContainer" unique_id=363944798]
 layout_mode = 2
 text = "s"
-label_settings = SubResource("LabelSettings_3nbxp")
+label_settings = SubResource("LabelSettings_6rrw4")
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="AdminControl/Panel/VBoxContainer" unique_id=285954549]
+[node name="HBoxContainer3" type="HBoxContainer" parent="AdminControl2/Panel/VBoxContainer" unique_id=1802377372]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer3" unique_id=2013886925]
+[node name="Label" type="Label" parent="AdminControl2/Panel/VBoxContainer/HBoxContainer3" unique_id=1060377775]
 layout_mode = 2
 text = "Global tickets :"
-label_settings = SubResource("LabelSettings_3nbxp")
+label_settings = SubResource("LabelSettings_6rrw4")
 
-[node name="GlobalTickets" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer3" unique_id=1354107274]
+[node name="GlobalTickets" type="Label" parent="AdminControl2/Panel/VBoxContainer/HBoxContainer3" unique_id=918066924]
 layout_mode = 2
 text = "49619"
-label_settings = SubResource("LabelSettings_3nbxp")
+label_settings = SubResource("LabelSettings_6rrw4")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="AdminControl/Panel/VBoxContainer" unique_id=1903992391]
+[node name="HBoxContainer2" type="HBoxContainer" parent="AdminControl2/Panel/VBoxContainer" unique_id=1909764823]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer2" unique_id=1949260782]
+[node name="Label" type="Label" parent="AdminControl2/Panel/VBoxContainer/HBoxContainer2" unique_id=1327826811]
 layout_mode = 2
 text = "Player tickets :"
-label_settings = SubResource("LabelSettings_3nbxp")
+label_settings = SubResource("LabelSettings_6rrw4")
 
-[node name="PlayerTickets" type="Label" parent="AdminControl/Panel/VBoxContainer/HBoxContainer2" unique_id=766132286]
+[node name="PlayerTickets" type="Label" parent="AdminControl2/Panel/VBoxContainer/HBoxContainer2" unique_id=1326759362]
 layout_mode = 2
 text = "381"
-label_settings = SubResource("LabelSettings_3nbxp")
-
-[connection signal="button_down" from="AdminControl/VBoxContainer/IncreaseRowButton" to="Grid" method="_on_increase_row_button_button_down"]
-[connection signal="button_down" from="AdminControl/VBoxContainer/IncreaseColumnButton" to="Grid" method="_on_increase_column_button_button_down"]
-[connection signal="button_down" from="AdminControl/VBoxContainer/IncreaseAllButton" to="Grid" method="_on_increase_all_button_button_down"]
+label_settings = SubResource("LabelSettings_6rrw4")

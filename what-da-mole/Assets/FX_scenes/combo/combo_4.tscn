@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dg5d53cut452d"]
+
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="1_4tmdp"]
+[ext_resource type="Texture2D" uid="uid://dybfxyk74i5h1" path="res://Assets/FX_Texture/FX_Texture_taupe/Diamong.png" id="2_gkxs7"]
+
+[sub_resource type="Curve" id="Curve_y16iv"]
+_limits = [0.0, 7.25, 0.0, 1.0]
+_data = [Vector2(0, 5.266509), 0.0, -13.132081, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hr4h2"]
+curve = SubResource("Curve_y16iv")
+
+[sub_resource type="Curve" id="Curve_w6l8k"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1953125, 0.11320758), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1ctjv"]
+curve = SubResource("Curve_w6l8k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gndas"]
+particle_flag_disable_z = true
+angular_velocity_min = 89.999985
+angular_velocity_max = 719.99994
+radial_velocity_min = 157.88997
+radial_velocity_max = 157.88997
+radial_velocity_curve = SubResource("CurveTexture_hr4h2")
+gravity = Vector3(0, 98, 0)
+scale_curve = SubResource("CurveTexture_1ctjv")
+color = Color(0.8594636, 0.5241315, 0.0827963, 1)
+
+[node name="Combo4" type="Node2D" unique_id=555945267 node_paths=PackedStringArray("emitters")]
+script = ExtResource("1_4tmdp")
+emitters = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1181321100]
+position = Vector2(49, 974)
+emitting = false
+texture = ExtResource("2_gkxs7")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_gndas")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1354966121]
+position = Vector2(1575, 995)
+emitting = false
+texture = ExtResource("2_gkxs7")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_gndas")
