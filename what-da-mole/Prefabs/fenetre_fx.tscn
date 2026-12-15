@@ -23,7 +23,7 @@ shader_parameter/FactorA = Vector2(100, 100)
 shader_parameter/FactorB = Vector2(1, 1)
 shader_parameter/magnitude = Vector2(0.01, 0.01)
 
-[node name="Fenetre_fx" type="Control" unique_id=427341374]
+[node name="Fenetre_fx" type="Control" unique_id=427341374 node_paths=PackedStringArray("screen_shake")]
 z_index = 500
 layout_mode = 3
 anchors_preset = 15
@@ -36,6 +36,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_bxjk3")
 fx_array = Array[PackedScene]([ExtResource("2_f81lo"), ExtResource("3_rngo4"), ExtResource("4_66b2a"), ExtResource("5_67qew"), ExtResource("6_m7his"), ExtResource("7_to37r"), ExtResource("8_ypqms"), ExtResource("9_wv84c"), ExtResource("10_tgr8k"), ExtResource("11_wxbvt"), ExtResource("12_g8dgj"), ExtResource("13_r22od"), ExtResource("14_uta44")])
+screen_shake = NodePath("CanvasLayer/Screenshake")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=367405984]
 layer = 15
@@ -55,7 +56,6 @@ z_index = 10
 
 [node name="Bonk" parent="." unique_id=421146213 instance=ExtResource("2_f81lo")]
 visible = false
-lifetime = 0.5
 explosiveness = 0.1
 
 [node name="Spawn" parent="." unique_id=554613243 instance=ExtResource("3_rngo4")]
