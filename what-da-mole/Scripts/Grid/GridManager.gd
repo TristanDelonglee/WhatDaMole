@@ -2,6 +2,10 @@
 extends Node2D
 class_name GridManager
 
+@export_category("Nodes")
+@export var MainGameScene : Node2D
+
+
 @export_category("References")
 @export var r_rowTab: Array[Node2D] = []
 @export var r_cellsTab: Array[CellManager]
@@ -28,7 +32,6 @@ var r_randomGenerator: RandomNumberGenerator = RandomNumberGenerator.new()
 @warning_ignore("UNUSED_PRIVATE_CLASS_VARIABLE")
 var _generateGridButton = GenerateGrid
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if not Engine.is_editor_hint():
@@ -37,7 +40,6 @@ func _ready() -> void:
 				cell.e_moleRemoved.connect(_on_cell_mole_removed)
 		UpdateEnabledCells()
 	pass
-
 
 func IncreaseGridSize(column: bool, row: bool) -> void:
 	if (column && _columnsNumberCurrent < _columnsNumberMax):

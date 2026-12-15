@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b5uon08bxq3i3"]
+[gd_scene format=3 uid="uid://bm6ysja7o6it4"]
 
 [ext_resource type="Script" uid="uid://jfjquibtc4bh" path="res://Scripts/Hammer/HammerManager.gd" id="1_tp1xr"]
 [ext_resource type="Texture2D" uid="uid://brkj3kcekt2wu" path="res://Assets/Marteau.png" id="2_3sm1n"]
@@ -55,8 +55,7 @@ strike_offset = Vector2(30, -25)
 idle_texture = ExtResource("2_3sm1n")
 strike_texture = ExtResource("3_obdk7")
 strike_duration = 0.1
-shadow_target_size = 2.0
-shadow_size_percent = 0.5
+shadow_target_size = 200.0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
 

@@ -3,6 +3,10 @@ class_name MoleManager
 
 @export_category("Child node")
 @export var Anim: AnimationPlayer
+#@export var canva: CanvasLayer
+
+@export_category(("fx"))
+@export var fx_array : Array[PackedScene]
 
 @export_category("Sounds")
 @export var _appearSound: SoundData
@@ -25,6 +29,7 @@ var _healthPoints: int = 1
 func _ready() -> void:
 	_lifeCooldownCurrent = _lifeCooldown
 	_desappearCooldownCurrent = _desappearCooldown
+	_playfx(0, self.global_position)
 	Anim.play("spawn")
 	SoundPlayerManager.PlaySound(_appearSound)
 	pass
@@ -55,6 +60,7 @@ func ProcessDesappear(delta: float):
 	pass
 
 func Die():
+	Anim.play("death")
 	self.modulate = Color(669958)
 	GameManager.TicketGain(_ticketNumber)
 	_isDead = true
@@ -76,7 +82,16 @@ func GetOffset() -> float:
 func SetZIndex(z: int):
 	self.z_index = z
 	pass
-
+	
+func _playfx(nmbr:int, corr : Vector2):
+	
+	var instance = fx_array[nmbr].instantiate()
+	instance.position = corr
+	if "emitting" in instance:
+		instance.emitting = true
+		
+	add_child(instance)
+	pass
 # Events
 # func _on_static_body_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 # 	if event.is_action_pressed("HammerBeat"):

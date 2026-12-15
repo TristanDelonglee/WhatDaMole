@@ -32,6 +32,11 @@ func ProcessSpawn(delta: float):
 		_cooldownCurrent -= delta
 		return
 	
+	if(_beatIndexCurrent >= _beatList.size()):
+		_spawnEnabled = false
+		GameManager.EndGame()
+		return
+
 	ProcessWave()
 	pass
 
@@ -56,9 +61,23 @@ func ProcessWave():
 		_beatIndexCurrent += 1
 		# if more than last beat then endgame (win)
 		if (_beatIndexCurrent >= _beatList.size()):
-			_spawnEnabled = false
 			return
-		_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
+		else:
+			match _beatList[_beatIndexCurrent-1]._beatGridGrowingType:
+				SpawnEnums.BeatGridGrowingType.COLUMN:
+					print("COLUMN")
+					_grid.IncreaseGridSize(true, false)
+				SpawnEnums.BeatGridGrowingType.ROW:
+					print("ROW")
+					_grid.IncreaseGridSize(false, true)
+				SpawnEnums.BeatGridGrowingType.BOTH:
+					print("BOTH")
+					_grid.IncreaseGridSize(true, true)
+				SpawnEnums.BeatGridGrowingType.NONE:
+					print("NONE")
+					pass
+
+			_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
 		
 	ResetCooldown()
 	pass

@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://bf4yo2myssxid" path="res://Scripts/MoleManager.gd" id="1_u6efl"]
 [ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="2_4aqsr"]
 [ext_resource type="AudioStream" uid="uid://cken8esyvr6hx" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS.wav" id="2_4v632"]
+[ext_resource type="PackedScene" uid="uid://dluyudrelbjwv" path="res://Assets/FX_scenes/spawn.tscn" id="2_eopuq"]
 [ext_resource type="AudioStream" uid="uid://um8nl06k61jv" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_1.wav" id="2_sxbte"]
 [ext_resource type="AudioStream" uid="uid://bo00sg4r62end" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_2.wav" id="3_4v632"]
+[ext_resource type="PackedScene" uid="uid://bx06k308us36r" path="res://Assets/FX_scenes/bonk.tscn" id="3_imh38"]
 [ext_resource type="AudioStream" uid="uid://6w4qhv3vk2ns" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_3.wav" id="4_x4nw8"]
 [ext_resource type="AudioStream" uid="uid://dahh7a82pfyru" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_4.wav" id="5_eopuq"]
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
@@ -134,6 +136,7 @@ _data = {
 [node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
 script = ExtResource("1_u6efl")
 Anim = NodePath("AnimationPlayer")
+fx_array = Array[PackedScene]([ExtResource("2_eopuq"), ExtResource("3_imh38")])
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0

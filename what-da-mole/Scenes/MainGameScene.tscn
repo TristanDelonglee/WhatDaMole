@@ -17,28 +17,17 @@
 [ext_resource type="Texture2D" uid="uid://l51c3leq7syx" path="res://Assets/Sprite_enviro/highilight_rouge.png" id="15_ubgc4"]
 [ext_resource type="Texture2D" uid="uid://c4m3anf4g7tek" path="res://Assets/Sprite_enviro/highlight_bleu.png" id="16_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://b1ch3nugkryh6" path="res://Assets/Sprite_enviro/highlight_orange.png" id="17_r7gjv"]
-[ext_resource type="Script" uid="uid://bdimebk7u04s0" path="res://Scenes/fenetre_fx.gd" id="18_lqyj6"]
-[ext_resource type="PackedScene" uid="uid://bx06k308us36r" path="res://Assets/FX_scenes/bonk.tscn" id="19_xbyje"]
-[ext_resource type="PackedScene" uid="uid://dluyudrelbjwv" path="res://Assets/FX_scenes/spawn.tscn" id="20_4by2a"]
-[ext_resource type="PackedScene" uid="uid://c26nvasrfxd7x" path="res://Assets/FX_scenes/wrong_taupe.tscn" id="21_ietpb"]
-[ext_resource type="PackedScene" uid="uid://461wjhxjamk" path="res://Assets/FX_scenes/poussiere.tscn" id="22_3ibse"]
-[ext_resource type="PackedScene" uid="uid://bw5ardoyx1gwk" path="res://Assets/FX_scenes/default_hit.tscn" id="23_wmavg"]
-[ext_resource type="PackedScene" uid="uid://dptb2vo07xq6f" path="res://Assets/FX_scenes/combo/combo_1.tscn" id="24_81fse"]
-[ext_resource type="PackedScene" uid="uid://ck1ns1rx03oso" path="res://Assets/FX_scenes/combo/combo_2.tscn" id="25_ihr0m"]
-[ext_resource type="PackedScene" uid="uid://bptmd6ib1crm1" path="res://Assets/FX_scenes/combo/combo_3.tscn" id="26_vuj6o"]
-[ext_resource type="PackedScene" uid="uid://dg5d53cut452d" path="res://Assets/FX_scenes/combo/combo_4.tscn" id="27_dnbxr"]
-[ext_resource type="PackedScene" uid="uid://d33gcyfob1hsl" path="res://Assets/FX_scenes/combo/combo_5.tscn" id="28_smy5w"]
-[ext_resource type="PackedScene" uid="uid://cj4ejemp8ccnp" path="res://Assets/FX_scenes/combo/combo_6.tscn" id="29_6pp8o"]
-[ext_resource type="PackedScene" uid="uid://dvwmfgsl5a583" path="res://Assets/FX_scenes/combo/combo_7.tscn" id="30_dpb0l"]
-[ext_resource type="PackedScene" uid="uid://dpnocwrv8tae7" path="res://Assets/FX_scenes/combo/combo_8.tscn" id="31_ucurr"]
-[ext_resource type="Shader" uid="uid://c04y1ialv0oc6" path="res://Assets/shaders/screenshake.gdshader" id="32_gqhe7"]
+[ext_resource type="PackedScene" uid="uid://by03b3fo4gsni" path="res://Prefabs/fenetre_fx.tscn" id="18_5t7ax"]
+[ext_resource type="Texture2D" uid="uid://dgnk41pkfrk7a" path="res://Assets/sprite_peluches/IMG_4344.webp" id="27_a54ei"]
+[ext_resource type="Texture2D" uid="uid://bndkaq7g41vrx" path="res://Assets/sprite_peluches/IMG_4345.webp" id="28_1hbj2"]
+[ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="29_bv0vi"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="35_rtikl"]
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="36_u8ayb"]
 [ext_resource type="PackedScene" uid="uid://bldgr6doqhver" path="res://Prefabs/game_ui_manager.tscn" id="37_8iax6"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="37_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="38_8iax6"]
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="38_gb1ci"]
-[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Scenes/hammerScene.tscn" id="38_rtikl"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="38_rtikl"]
 [ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="38_u8ayb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
@@ -94,13 +83,6 @@ font_size = 60
 font_size = 80
 outline_size = 22
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_f5ox4"]
-shader = ExtResource("32_gqhe7")
-shader_parameter/ShakeStrength = 0.0
-shader_parameter/FactorA = Vector2(100, 100)
-shader_parameter/FactorB = Vector2(1, 1)
-shader_parameter/magnitude = Vector2(0.01, 0.01)
 
 [sub_resource type="Resource" id="Resource_mxo32"]
 script = ExtResource("36_u8ayb")
@@ -270,66 +252,8 @@ offset_bottom = 69.095
 text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
 
-[node name="Fenetre_fx" type="Control" parent="." unique_id=777880357]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("18_lqyj6")
-fx_array = Array[PackedScene]([ExtResource("19_xbyje"), ExtResource("20_4by2a"), ExtResource("21_ietpb"), ExtResource("22_3ibse"), ExtResource("23_wmavg"), ExtResource("24_81fse"), ExtResource("25_ihr0m"), ExtResource("26_vuj6o"), ExtResource("27_dnbxr"), ExtResource("28_smy5w"), ExtResource("29_6pp8o"), ExtResource("30_dpb0l"), ExtResource("31_ucurr")])
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Fenetre_fx" unique_id=89741942]
-
-[node name="Screenshake" type="ColorRect" parent="Fenetre_fx/CanvasLayer" unique_id=1249259805]
-material = SubResource("ShaderMaterial_f5ox4")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Default_hit" parent="Fenetre_fx" unique_id=1393542520 instance=ExtResource("23_wmavg")]
-
-[node name="Bonk" parent="Fenetre_fx" unique_id=421146213 instance=ExtResource("19_xbyje")]
-visible = false
-lifetime = 0.5
-explosiveness = 0.1
-
-[node name="Spawn" parent="Fenetre_fx" unique_id=554613243 instance=ExtResource("20_4by2a")]
-visible = false
-
-[node name="wrongTaupe" parent="Fenetre_fx" unique_id=1497194416 instance=ExtResource("21_ietpb")]
-visible = false
-position = Vector2(955, 498)
-
-[node name="Combo1" parent="Fenetre_fx" unique_id=1935370620 instance=ExtResource("24_81fse")]
-
-[node name="Combo2" parent="Fenetre_fx" unique_id=1714686281 instance=ExtResource("25_ihr0m")]
-position = Vector2(-14, -168)
-
-[node name="Combo3" parent="Fenetre_fx" unique_id=2029269910 instance=ExtResource("26_vuj6o")]
-position = Vector2(-14, -316)
-
-[node name="Combo4" parent="Fenetre_fx" unique_id=555945267 instance=ExtResource("27_dnbxr")]
-position = Vector2(-14, -446)
-
-[node name="Combo5" parent="Fenetre_fx" unique_id=1257771895 instance=ExtResource("28_smy5w")]
-position = Vector2(-14, -547)
-
-[node name="Combo6" parent="Fenetre_fx" unique_id=1674243337 instance=ExtResource("29_6pp8o")]
-position = Vector2(-14, -644)
-
-[node name="Combo7" parent="Fenetre_fx" unique_id=707468403 instance=ExtResource("30_dpb0l")]
-position = Vector2(-14, -644)
-
-[node name="Combo8" parent="Fenetre_fx" unique_id=192892059 instance=ExtResource("31_ucurr")]
-position = Vector2(-14, -636)
+[node name="Fenetre_fx" parent="." unique_id=427341374 instance=ExtResource("18_5t7ax")]
+unique_name_in_owner = true
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("38_rtikl")]
 z_index = 4096
@@ -348,5 +272,23 @@ r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/Label
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 r_endLabel = NodePath("../Decors/Control/EndLabel")
 
-[node name="Grid" parent="." unique_id=14147166 instance=ExtResource("38_8iax6")]
+[node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(821, 734)
+MainGameScene = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320529814]
+
+[node name="Img4344" type="Sprite2D" parent="." unique_id=682331906]
+position = Vector2(1754, 723)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("27_a54ei")
+
+[node name="Img4345" type="Sprite2D" parent="." unique_id=823696218]
+position = Vector2(1814, 838)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("28_1hbj2")
+
+[node name="Img4354" type="Sprite2D" parent="." unique_id=1707348678]
+position = Vector2(1716, 985)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("29_bv0vi")

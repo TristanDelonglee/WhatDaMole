@@ -2,8 +2,6 @@
 class_name BeatData
 extends Resource
 
-enum MoleRateType {RANDOM_RANGE, POURCENTAGE}
-
 @export_category("Parameters")
 @export var _wavesNumber: int = 2
 @export var _delayBetweenWaves: float = 2
@@ -12,7 +10,7 @@ enum MoleRateType {RANDOM_RANGE, POURCENTAGE}
 @export var _moleComposition: Array[MoleRateData]
 
 @export_category("Mole rate Parameters")
-@export var _moleNumberRateType: MoleRateType:
+@export var _moleNumberRateType: SpawnEnums.MoleRateType:
 	set(value):
 		_moleNumberRateType = value
 		notify_property_list_changed()
@@ -21,11 +19,13 @@ enum MoleRateType {RANDOM_RANGE, POURCENTAGE}
 @export var _moleNumberMax: int = 1
 @export var _moleNumberRate: Array[MoleNumberRateData]
 
+@export var _beatGridGrowingType : SpawnEnums.BeatGridGrowingType = SpawnEnums.BeatGridGrowingType.NONE
+
 func _validate_property(property: Dictionary) -> void:
-	if _moleNumberRateType == MoleRateType.RANDOM_RANGE:
+	if _moleNumberRateType == SpawnEnums.MoleRateType.RANDOM_RANGE:
 		if property.name == "_moleNumberRate":
 			property.usage &= ~PROPERTY_USAGE_EDITOR
-	elif _moleNumberRateType == MoleRateType.POURCENTAGE:
+	elif _moleNumberRateType == SpawnEnums.MoleRateType.POURCENTAGE:
 		if property.name == "_moleNumberMin" or property.name == "_moleNumberMax":
 			property.usage &= ~PROPERTY_USAGE_EDITOR
 
@@ -44,7 +44,7 @@ func GetMoleNumberByRate(rate: float) -> int:
 	return 0
 
 func GetMoleNumber() -> int:
-	if (_moleNumberRateType == MoleRateType.RANDOM_RANGE):
+	if (_moleNumberRateType == SpawnEnums.MoleRateType.RANDOM_RANGE):
 		return randi_range(_moleNumberMin, _moleNumberMax)
 	else:
 		return GetMoleNumberByRate(randf_range(0, GetMoleNumberTotalRate()))
