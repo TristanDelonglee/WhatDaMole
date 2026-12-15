@@ -29,13 +29,12 @@
 [ext_resource type="PackedScene" uid="uid://dptb2vo07xq6f" path="res://Assets/FX_scenes/combo/combo_1.tscn" id="17_t2kg5"]
 [ext_resource type="PackedScene" uid="uid://ck1ns1rx03oso" path="res://Assets/FX_scenes/combo/combo_2.tscn" id="18_a15io"]
 [ext_resource type="PackedScene" uid="uid://bptmd6ib1crm1" path="res://Assets/FX_scenes/combo/combo_3.tscn" id="19_cifph"]
-[ext_resource type="Texture2D" uid="uid://budfrmixsbq0c" path="res://Assets/Sprite_enviro/trou_arriere.png" id="20_esrlf"]
 [ext_resource type="PackedScene" uid="uid://dg5d53cut452d" path="res://Assets/FX_scenes/combo/combo_4.tscn" id="20_y3uby"]
 [ext_resource type="PackedScene" uid="uid://d33gcyfob1hsl" path="res://Assets/FX_scenes/combo/combo_5.tscn" id="21_cwhrb"]
-[ext_resource type="Texture2D" uid="uid://buby5wux2nugj" path="res://Assets/Sprite_enviro/trou_avant.png" id="21_tls1d"]
 [ext_resource type="PackedScene" uid="uid://cj4ejemp8ccnp" path="res://Assets/FX_scenes/combo/combo_6.tscn" id="22_y16iv"]
 [ext_resource type="PackedScene" uid="uid://dvwmfgsl5a583" path="res://Assets/FX_scenes/combo/combo_7.tscn" id="23_hr4h2"]
 [ext_resource type="PackedScene" uid="uid://dpnocwrv8tae7" path="res://Assets/FX_scenes/combo/combo_8.tscn" id="24_w6l8k"]
+[ext_resource type="PackedScene" uid="uid://cquuy6lo6evjw" path="res://Scenes/hole.tscn" id="35_hr4h2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a15io"]
 shader = ExtResource("3_a15io")
@@ -280,15 +279,4 @@ position = Vector2(822, 667)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_jhj3k")
 
-[node name="Hole" type="Node2D" parent="." unique_id=90762596]
-
-[node name="trou_arriere" type="CanvasLayer" parent="Hole" unique_id=673789435]
-
-[node name="trou_arriere2" type="Sprite2D" parent="Hole/trou_arriere" unique_id=1666365057]
-texture = ExtResource("20_esrlf")
-
-[node name="trou_avant" type="CanvasLayer" parent="Hole" unique_id=313501368]
-layer = 3
-
-[node name="trou_avant" type="Sprite2D" parent="Hole/trou_avant" unique_id=2011949576]
-texture = ExtResource("21_tls1d")
+[node name="Hole" parent="." unique_id=340740795 instance=ExtResource("35_hr4h2")]
