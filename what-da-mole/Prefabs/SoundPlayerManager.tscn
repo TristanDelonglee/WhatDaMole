@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://ckt8s73cuk3j6"]
 
 [ext_resource type="Script" uid="uid://bxva4v6gdt21w" path="res://Scripts/Sound/SoundPlayerManager.gd" id="1_e2yny"]
+[ext_resource type="AudioStream" uid="uid://tlu0qbh166h3" path="res://Assets/Sounds/AMD/AMB_GLOBALE.ogg" id="2_i4ecb"]
 
 [node name="SoundPlayerManager" type="Node" unique_id=1094942958]
 script = ExtResource("1_e2yny")
+_ambianceSounds = ExtResource("2_i4ecb")
+_ambianceGain = -5.0
