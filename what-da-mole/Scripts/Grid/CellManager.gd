@@ -11,6 +11,7 @@ var r_moleManager: MoleManager = null
 
 func SetActive(enabled: bool) -> void:
 	_enabled = enabled
+	visible = enabled
 	if (enabled):
 		modulate = Color.WHITE
 	else:
