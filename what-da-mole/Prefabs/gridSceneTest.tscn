@@ -10,175 +10,173 @@ r_rowTab = [NodePath("Cells/Row1"), NodePath("Cells/Row2"), NodePath("Cells/Row3
 r_cellsTab = [NodePath("Cells/Row1/Cell_1_1"), NodePath("Cells/Row1/Cell_1_2"), NodePath("Cells/Row1/Cell_1_3"), NodePath("Cells/Row1/Cell_1_4"), NodePath("Cells/Row1/Cell_1_5"), NodePath("Cells/Row1/Cell_1_6"), NodePath("Cells/Row2/Cell_2_1"), NodePath("Cells/Row2/Cell_2_2"), NodePath("Cells/Row2/Cell_2_3"), NodePath("Cells/Row2/Cell_2_4"), NodePath("Cells/Row2/Cell_2_5"), NodePath("Cells/Row2/Cell_2_6"), NodePath("Cells/Row3/Cell_3_1"), NodePath("Cells/Row3/Cell_3_2"), NodePath("Cells/Row3/Cell_3_3"), NodePath("Cells/Row3/Cell_3_4"), NodePath("Cells/Row3/Cell_3_5"), NodePath("Cells/Row3/Cell_3_6"), NodePath("Cells/Row4/Cell_4_1"), NodePath("Cells/Row4/Cell_4_2"), NodePath("Cells/Row4/Cell_4_3"), NodePath("Cells/Row4/Cell_4_4"), NodePath("Cells/Row4/Cell_4_5"), NodePath("Cells/Row4/Cell_4_6"), NodePath("Cells/Row5/Cell_5_1"), NodePath("Cells/Row5/Cell_5_2"), NodePath("Cells/Row5/Cell_5_3"), NodePath("Cells/Row5/Cell_5_4"), NodePath("Cells/Row5/Cell_5_5"), NodePath("Cells/Row5/Cell_5_6"), NodePath("Cells/Row6/Cell_6_1"), NodePath("Cells/Row6/Cell_6_2"), NodePath("Cells/Row6/Cell_6_3"), NodePath("Cells/Row6/Cell_6_4"), NodePath("Cells/Row6/Cell_6_5"), NodePath("Cells/Row6/Cell_6_6")]
 _rowsNumberMax = 6
 _columnsNumberMax = 6
-_rowsNumberCurrent = 6
-_columnsNumberCurrent = 6
 _cellGap = Vector2(30, 30)
 
 [node name="Cells" type="Node2D" parent="." unique_id=1656353819]
 
-[node name="Row1" type="Node2D" parent="Cells" unique_id=200677240]
+[node name="Row1" type="Node2D" parent="Cells" unique_id=368147053]
 position = Vector2(0, -225)
 
 [node name="Cell_1_1" type="Node2D" parent="Cells/Row1" unique_id=76692537 instance=ExtResource("2_7fj7y")]
 position = Vector2(-325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_1_2" type="Node2D" parent="Cells/Row1" unique_id=6182570 instance=ExtResource("2_7fj7y")]
+[node name="Cell_1_2" type="Node2D" parent="Cells/Row1" unique_id=1441350458 instance=ExtResource("2_7fj7y")]
 position = Vector2(-195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_1_3" type="Node2D" parent="Cells/Row1" unique_id=855422631 instance=ExtResource("2_7fj7y")]
+[node name="Cell_1_3" type="Node2D" parent="Cells/Row1" unique_id=1691239674 instance=ExtResource("2_7fj7y")]
 position = Vector2(-65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_1_4" type="Node2D" parent="Cells/Row1" unique_id=2100495692 instance=ExtResource("2_7fj7y")]
+[node name="Cell_1_4" type="Node2D" parent="Cells/Row1" unique_id=1235737274 instance=ExtResource("2_7fj7y")]
 position = Vector2(65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_1_5" type="Node2D" parent="Cells/Row1" unique_id=2083352327 instance=ExtResource("2_7fj7y")]
+[node name="Cell_1_5" type="Node2D" parent="Cells/Row1" unique_id=728378105 instance=ExtResource("2_7fj7y")]
 position = Vector2(195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_1_6" type="Node2D" parent="Cells/Row1" unique_id=1558900500 instance=ExtResource("2_7fj7y")]
+[node name="Cell_1_6" type="Node2D" parent="Cells/Row1" unique_id=36230820 instance=ExtResource("2_7fj7y")]
 position = Vector2(325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Row2" type="Node2D" parent="Cells" unique_id=699528091]
+[node name="Row2" type="Node2D" parent="Cells" unique_id=2071607635]
 z_index = 10
 position = Vector2(0, -135)
 
-[node name="Cell_2_1" type="Node2D" parent="Cells/Row2" unique_id=587575121 instance=ExtResource("2_7fj7y")]
+[node name="Cell_2_1" type="Node2D" parent="Cells/Row2" unique_id=1058769856 instance=ExtResource("2_7fj7y")]
 position = Vector2(-325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_2_2" type="Node2D" parent="Cells/Row2" unique_id=898014153 instance=ExtResource("2_7fj7y")]
+[node name="Cell_2_2" type="Node2D" parent="Cells/Row2" unique_id=1839155274 instance=ExtResource("2_7fj7y")]
 position = Vector2(-195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_2_3" type="Node2D" parent="Cells/Row2" unique_id=1777282751 instance=ExtResource("2_7fj7y")]
+[node name="Cell_2_3" type="Node2D" parent="Cells/Row2" unique_id=1802401090 instance=ExtResource("2_7fj7y")]
 position = Vector2(-65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_2_4" type="Node2D" parent="Cells/Row2" unique_id=533222642 instance=ExtResource("2_7fj7y")]
+[node name="Cell_2_4" type="Node2D" parent="Cells/Row2" unique_id=682083554 instance=ExtResource("2_7fj7y")]
 position = Vector2(65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_2_5" type="Node2D" parent="Cells/Row2" unique_id=483242646 instance=ExtResource("2_7fj7y")]
+[node name="Cell_2_5" type="Node2D" parent="Cells/Row2" unique_id=1344585696 instance=ExtResource("2_7fj7y")]
 position = Vector2(195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_2_6" type="Node2D" parent="Cells/Row2" unique_id=219665558 instance=ExtResource("2_7fj7y")]
+[node name="Cell_2_6" type="Node2D" parent="Cells/Row2" unique_id=1417368578 instance=ExtResource("2_7fj7y")]
 position = Vector2(325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Row3" type="Node2D" parent="Cells" unique_id=1992064055]
+[node name="Row3" type="Node2D" parent="Cells" unique_id=1652987289]
 z_index = 20
 position = Vector2(0, -45)
 
-[node name="Cell_3_1" type="Node2D" parent="Cells/Row3" unique_id=1940199045 instance=ExtResource("2_7fj7y")]
+[node name="Cell_3_1" type="Node2D" parent="Cells/Row3" unique_id=919358795 instance=ExtResource("2_7fj7y")]
 position = Vector2(-325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_3_2" type="Node2D" parent="Cells/Row3" unique_id=1383722946 instance=ExtResource("2_7fj7y")]
+[node name="Cell_3_2" type="Node2D" parent="Cells/Row3" unique_id=1886351474 instance=ExtResource("2_7fj7y")]
 position = Vector2(-195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_3_3" type="Node2D" parent="Cells/Row3" unique_id=408771777 instance=ExtResource("2_7fj7y")]
+[node name="Cell_3_3" type="Node2D" parent="Cells/Row3" unique_id=253566370 instance=ExtResource("2_7fj7y")]
 position = Vector2(-65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_3_4" type="Node2D" parent="Cells/Row3" unique_id=1898803295 instance=ExtResource("2_7fj7y")]
+[node name="Cell_3_4" type="Node2D" parent="Cells/Row3" unique_id=1883593800 instance=ExtResource("2_7fj7y")]
 position = Vector2(65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_3_5" type="Node2D" parent="Cells/Row3" unique_id=623572618 instance=ExtResource("2_7fj7y")]
+[node name="Cell_3_5" type="Node2D" parent="Cells/Row3" unique_id=1835800198 instance=ExtResource("2_7fj7y")]
 position = Vector2(195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_3_6" type="Node2D" parent="Cells/Row3" unique_id=681046603 instance=ExtResource("2_7fj7y")]
+[node name="Cell_3_6" type="Node2D" parent="Cells/Row3" unique_id=805506224 instance=ExtResource("2_7fj7y")]
 position = Vector2(325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Row4" type="Node2D" parent="Cells" unique_id=442270934]
+[node name="Row4" type="Node2D" parent="Cells" unique_id=5053238]
 z_index = 30
 position = Vector2(0, 45)
 
-[node name="Cell_4_1" type="Node2D" parent="Cells/Row4" unique_id=633508216 instance=ExtResource("2_7fj7y")]
+[node name="Cell_4_1" type="Node2D" parent="Cells/Row4" unique_id=57778744 instance=ExtResource("2_7fj7y")]
 position = Vector2(-325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_4_2" type="Node2D" parent="Cells/Row4" unique_id=1082050665 instance=ExtResource("2_7fj7y")]
+[node name="Cell_4_2" type="Node2D" parent="Cells/Row4" unique_id=992809893 instance=ExtResource("2_7fj7y")]
 position = Vector2(-195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_4_3" type="Node2D" parent="Cells/Row4" unique_id=1076026616 instance=ExtResource("2_7fj7y")]
+[node name="Cell_4_3" type="Node2D" parent="Cells/Row4" unique_id=1699189968 instance=ExtResource("2_7fj7y")]
 position = Vector2(-65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_4_4" type="Node2D" parent="Cells/Row4" unique_id=2070046511 instance=ExtResource("2_7fj7y")]
+[node name="Cell_4_4" type="Node2D" parent="Cells/Row4" unique_id=492134613 instance=ExtResource("2_7fj7y")]
 position = Vector2(65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_4_5" type="Node2D" parent="Cells/Row4" unique_id=1786869223 instance=ExtResource("2_7fj7y")]
+[node name="Cell_4_5" type="Node2D" parent="Cells/Row4" unique_id=58176807 instance=ExtResource("2_7fj7y")]
 position = Vector2(195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_4_6" type="Node2D" parent="Cells/Row4" unique_id=1101771019 instance=ExtResource("2_7fj7y")]
+[node name="Cell_4_6" type="Node2D" parent="Cells/Row4" unique_id=1149056005 instance=ExtResource("2_7fj7y")]
 position = Vector2(325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Row5" type="Node2D" parent="Cells" unique_id=1894217210]
+[node name="Row5" type="Node2D" parent="Cells" unique_id=1511219875]
 z_index = 40
 position = Vector2(0, 135)
 
-[node name="Cell_5_1" type="Node2D" parent="Cells/Row5" unique_id=1515881425 instance=ExtResource("2_7fj7y")]
+[node name="Cell_5_1" type="Node2D" parent="Cells/Row5" unique_id=1689117776 instance=ExtResource("2_7fj7y")]
 position = Vector2(-325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_5_2" type="Node2D" parent="Cells/Row5" unique_id=637024203 instance=ExtResource("2_7fj7y")]
+[node name="Cell_5_2" type="Node2D" parent="Cells/Row5" unique_id=2020981978 instance=ExtResource("2_7fj7y")]
 position = Vector2(-195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_5_3" type="Node2D" parent="Cells/Row5" unique_id=1236815205 instance=ExtResource("2_7fj7y")]
+[node name="Cell_5_3" type="Node2D" parent="Cells/Row5" unique_id=340810472 instance=ExtResource("2_7fj7y")]
 position = Vector2(-65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_5_4" type="Node2D" parent="Cells/Row5" unique_id=328043419 instance=ExtResource("2_7fj7y")]
+[node name="Cell_5_4" type="Node2D" parent="Cells/Row5" unique_id=1897603666 instance=ExtResource("2_7fj7y")]
 position = Vector2(65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_5_5" type="Node2D" parent="Cells/Row5" unique_id=1710257546 instance=ExtResource("2_7fj7y")]
+[node name="Cell_5_5" type="Node2D" parent="Cells/Row5" unique_id=1242815468 instance=ExtResource("2_7fj7y")]
 position = Vector2(195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_5_6" type="Node2D" parent="Cells/Row5" unique_id=1631137692 instance=ExtResource("2_7fj7y")]
+[node name="Cell_5_6" type="Node2D" parent="Cells/Row5" unique_id=1540912613 instance=ExtResource("2_7fj7y")]
 position = Vector2(325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Row6" type="Node2D" parent="Cells" unique_id=394821624]
+[node name="Row6" type="Node2D" parent="Cells" unique_id=431412602]
 z_index = 50
 position = Vector2(0, 225)
 
-[node name="Cell_6_1" type="Node2D" parent="Cells/Row6" unique_id=1922739028 instance=ExtResource("2_7fj7y")]
+[node name="Cell_6_1" type="Node2D" parent="Cells/Row6" unique_id=828863543 instance=ExtResource("2_7fj7y")]
 position = Vector2(-325, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_6_2" type="Node2D" parent="Cells/Row6" unique_id=329508123 instance=ExtResource("2_7fj7y")]
+[node name="Cell_6_2" type="Node2D" parent="Cells/Row6" unique_id=1714450298 instance=ExtResource("2_7fj7y")]
 position = Vector2(-195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_6_3" type="Node2D" parent="Cells/Row6" unique_id=485832867 instance=ExtResource("2_7fj7y")]
+[node name="Cell_6_3" type="Node2D" parent="Cells/Row6" unique_id=1856741768 instance=ExtResource("2_7fj7y")]
 position = Vector2(-65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_6_4" type="Node2D" parent="Cells/Row6" unique_id=2034445169 instance=ExtResource("2_7fj7y")]
+[node name="Cell_6_4" type="Node2D" parent="Cells/Row6" unique_id=10865924 instance=ExtResource("2_7fj7y")]
 position = Vector2(65, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_6_5" type="Node2D" parent="Cells/Row6" unique_id=1253436159 instance=ExtResource("2_7fj7y")]
+[node name="Cell_6_5" type="Node2D" parent="Cells/Row6" unique_id=1230346853 instance=ExtResource("2_7fj7y")]
 position = Vector2(195, 0)
 script = ExtResource("3_yi04o")
 
-[node name="Cell_6_6" type="Node2D" parent="Cells/Row6" unique_id=1193295478 instance=ExtResource("2_7fj7y")]
+[node name="Cell_6_6" type="Node2D" parent="Cells/Row6" unique_id=1271962728 instance=ExtResource("2_7fj7y")]
 position = Vector2(325, 0)
 script = ExtResource("3_yi04o")

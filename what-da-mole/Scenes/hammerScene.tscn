@@ -50,7 +50,7 @@ radius = 16.0
 
 [node name="HammerScene" type="Node2D" unique_id=1529440538]
 script = ExtResource("1_tp1xr")
-idle_offset = Vector2(90, -50)
+idle_offset = Vector2(50, -50)
 strike_offset = Vector2(30, -25)
 idle_texture = ExtResource("2_3sm1n")
 strike_texture = ExtResource("3_obdk7")
@@ -87,4 +87,5 @@ shape = SubResource("CircleShape2D_n26dh")
 texture = ExtResource("3_toass")
 
 [node name="ShadowSprite" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=425234948]
+scale = Vector2(0.53, 0.53)
 texture = ExtResource("4_3sm1n")
