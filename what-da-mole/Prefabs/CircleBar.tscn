@@ -7,9 +7,9 @@ shader = ExtResource("1_k3tko")
 shader_parameter/progress = 1.0
 shader_parameter/ring_thickness = 0.1
 shader_parameter/ring_radius = 0.4
-shader_parameter/progress_color = Color(1, 0.5, 1, 1)
-shader_parameter/background_color = Color(0.2, 0.2, 0.2, 1)
-shader_parameter/gradient_color = Color(0.5, 0.2, 1, 1)
+shader_parameter/progress_color = Color(0.9156573, 0.5254614, 0.31792754, 1)
+shader_parameter/background_color = Color(0.32216936, 0.14003119, 0.062334433, 1)
+shader_parameter/gradient_color = Color(0.91042393, 0.8936388, 0, 1)
 shader_parameter/smoothness = 0.01
 shader_parameter/gradient_strength = 0.5
 shader_parameter/use_gradient = true
@@ -17,8 +17,7 @@ shader_parameter/rotation_offset = 0.0
 
 [node name="ColorRect" type="ColorRect" unique_id=1929670746]
 material = SubResource("ShaderMaterial_gq8w2")
-offset_left = 142.0
-offset_top = 42.0
-offset_right = 182.0
-offset_bottom = 82.0
+offset_right = 40.0
+offset_bottom = 40.0
 scale = Vector2(1, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
