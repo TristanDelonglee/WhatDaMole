@@ -203,7 +203,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-value = 34.0
+value = 64.0
 texture_under = ExtResource("10_wnrib")
 texture_progress = ExtResource("11_wg5sl")
 
@@ -214,7 +214,7 @@ offset_right = 405.5
 offset_bottom = 23.0
 scale = Vector2(4, 4)
 theme_override_colors/font_color = Color(0.14111552, 0.17704672, 0.3553672, 1)
-text = "99%"
+text = "64%"
 
 [node name="Texture2" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1266133534]
 material = SubResource("ShaderMaterial_w0j25")
@@ -249,13 +249,16 @@ offset_top = 75.905
 offset_right = 1837.335
 offset_bottom = 325.9053
 
-[node name="MerchandTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
+[node name="PlayerTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
 layout_mode = 0
+offset_left = 4.665039
 offset_top = 66.08
-offset_right = 190.0
-offset_bottom = 149.08002
-text = "50000"
+offset_right = 225.66504
+offset_bottom = 150.095
+text = "0"
 label_settings = SubResource("LabelSettings_cfpa1")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="EndLabel" type="Label" parent="Decors/Control" unique_id=1958915444]
 visible = false
@@ -339,7 +342,7 @@ _grid = NodePath("../Grid")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst")])
 
 [node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_globalTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel") instance=ExtResource("37_8iax6")]
-r_globalTicketsLabel = NodePath("../Decors/Control/MerchandTicketLabel")
+r_globalTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/Label")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 r_endLabel = NodePath("../Decors/Control/EndLabel")
