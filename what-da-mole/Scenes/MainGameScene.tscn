@@ -18,6 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://c4m3anf4g7tek" path="res://Assets/Sprite_enviro/highlight_bleu.png" id="16_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://b1ch3nugkryh6" path="res://Assets/Sprite_enviro/highlight_orange.png" id="17_r7gjv"]
 [ext_resource type="PackedScene" uid="uid://by03b3fo4gsni" path="res://Prefabs/fenetre_fx.tscn" id="18_5t7ax"]
+[ext_resource type="Texture2D" uid="uid://dgnk41pkfrk7a" path="res://Assets/sprite_peluches/IMG_4344.webp" id="27_a54ei"]
+[ext_resource type="Texture2D" uid="uid://bndkaq7g41vrx" path="res://Assets/sprite_peluches/IMG_4345.webp" id="28_1hbj2"]
+[ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="29_bv0vi"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="35_rtikl"]
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="36_u8ayb"]
 [ext_resource type="PackedScene" uid="uid://bldgr6doqhver" path="res://Prefabs/game_ui_manager.tscn" id="37_8iax6"]
@@ -272,3 +275,20 @@ r_endLabel = NodePath("../Decors/Control/EndLabel")
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(821, 734)
 MainGameScene = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320529814]
+
+[node name="Img4344" type="Sprite2D" parent="." unique_id=682331906]
+position = Vector2(1754, 723)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("27_a54ei")
+
+[node name="Img4345" type="Sprite2D" parent="." unique_id=823696218]
+position = Vector2(1814, 838)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("28_1hbj2")
+
+[node name="Img4354" type="Sprite2D" parent="." unique_id=1707348678]
+position = Vector2(1716, 985)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("29_bv0vi")
