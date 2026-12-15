@@ -183,7 +183,8 @@ func _start_strike(target_pos: Vector2) -> void:
 	if anim_player and anim_player.has_animation("hit"):
 		anim_player.stop()
 		anim_player.play("hit")
-
+	%Fenetre_fx._playfx(4, get_viewport().get_mouse_position())
+	%Fenetre_fx._smallshake()
 	SoundPlayerManager.PlaySound(_tapSound)
 
 

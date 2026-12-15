@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b5uon08bxq3i3"]
 
 [ext_resource type="Script" uid="uid://jfjquibtc4bh" path="res://Scripts/Hammer/HammerManager.gd" id="1_tp1xr"]
-[ext_resource type="Texture2D" uid="uid://b5keupt1k56rv" path="res://Assets/Hammer.png" id="2_toass"]
-[ext_resource type="Texture2D" uid="uid://cilgqeqi24o61" path="res://Assets/Shadow.png" id="3_toass"]
+[ext_resource type="Texture2D" uid="uid://brkj3kcekt2wu" path="res://Assets/Marteau.png" id="2_toass"]
+[ext_resource type="Texture2D" uid="uid://jrr4r2pqek8a" path="res://Assets/ShadowSprite.png" id="3_toass"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oqj66"]
 
