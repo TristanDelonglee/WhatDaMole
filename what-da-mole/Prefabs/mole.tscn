@@ -41,99 +41,8 @@ shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
 size = Vector2(10000, 11000)
 
-[sub_resource type="Animation" id="Animation_4v632"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance2D:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1.5)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MeshInstance2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, -0.25)]
-}
-
-[sub_resource type="Animation" id="Animation_eopuq"]
-resource_name = "death"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance2D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, -0.25), Vector2(0, 0.25)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MeshInstance2D:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1.5), Vector2(1.8, 0.5)]
-}
-
-[sub_resource type="Animation" id="Animation_x4nw8"]
-resource_name = "spawn"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance2D:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.26666668, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(1.3, 0.2), Vector2(0.75, 1.75), Vector2(1.5, 1), Vector2(1, 1.5)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MeshInstance2D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.26666668, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 0.5), Vector2(0, -1), Vector2(0, 0), Vector2(0, -0.25)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_eopuq"]
-_data = {
-&"RESET": SubResource("Animation_4v632"),
-&"death": SubResource("Animation_eopuq"),
-&"spawn": SubResource("Animation_x4nw8")
-}
-
-[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
+[node name="Mole" type="Node2D" unique_id=935970459]
 script = ExtResource("1_u6efl")
-Anim = NodePath("AnimationPlayer")
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
@@ -141,7 +50,7 @@ _desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1355600532]
-z_index = 3
+z_index = 2
 material = SubResource("ShaderMaterial_gpa3x")
 position = Vector2(0, -42)
 scale = Vector2(0.15, 0.15)
