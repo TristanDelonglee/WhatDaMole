@@ -25,7 +25,7 @@ var _healthPoints: int = 1
 func _ready() -> void:
 	_lifeCooldownCurrent = _lifeCooldown
 	_desappearCooldownCurrent = _desappearCooldown
-	Anim.play("spawn")
+	# Anim.play("spawn")
 	SoundPlayerManager.PlaySound(_appearSound)
 	pass
 
