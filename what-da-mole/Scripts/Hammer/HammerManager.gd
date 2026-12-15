@@ -8,6 +8,7 @@ extends Node
 @onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
 @onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
 @onready var shadow_sprite : Sprite2D = $Area2D/CollisionShape2D/ShadowSprite
+@onready var target_sprite2D : Sprite2D = $Area2D/CollisionShape2D/Target
 
 # Décalage du marteau par rapport au curseur au repos
 @export var idle_offset: Vector2 = Vector2(80.0, -60.0)
@@ -28,10 +29,11 @@ extends Node
 @export var base_radius: float = 16.0
 # Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0
+@export var shadow_size_percent: float = 0.1
 # Son associé à l'animation du marteau on click
 @export_category("Sounds")
 @export var _tapSound: SoundData
-@export var shadow_size_percent: float = 0.1
+
 
 enum State {FOLLOW, STRIKING, RETURNING}
 var current_state: State = State.FOLLOW
@@ -53,6 +55,8 @@ func _ready() -> void:
 	shadow_area.scale.y = shadow_target_size
 	shadow_sprite.scale.x = shadow_target_size * shadow_size_percent
 	shadow_sprite.scale.y = shadow_target_size * shadow_size_percent
+	target_sprite2D.scale.x = shadow_target_size
+	target_sprite2D.scale.y = shadow_target_size
 
 	# Mémorise automatiquement le sprite de base s'il n'est pas renseigné dans l'inspecteur
 	if hammer_sprite:
@@ -92,7 +96,7 @@ func _process(delta: float) -> void:
 			# Maintient le marteau téléporté sur la cible avec son offset visuel
 			pivot.global_position = strike_target + strike_offset
 			shadow_sprite.scale.x = max(shadow_target_size * progress, shadow_target_size * shadow_size_percent)
-			shadow_sprite.scale.y = max(shadow_target_size * progress, shadow_size_percent)
+			shadow_sprite.scale.y = max(shadow_target_size * progress, shadow_size_percent * shadow_size_percent)
 
 			if progress >= 1.0:
 				_start_return()
