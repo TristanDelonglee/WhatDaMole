@@ -38,7 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="37_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="38_8iax6"]
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="38_gb1ci"]
-[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="38_rtikl"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Scenes/hammerScene.tscn" id="38_rtikl"]
 [ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="38_u8ayb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
