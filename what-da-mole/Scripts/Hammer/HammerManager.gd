@@ -7,51 +7,61 @@ extends Node
 @onready var shadow_area: Area2D = $Area2D
 @onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
 @onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
-@onready var shadow_sprite: Sprite2D = $Area2D/CollisionShape2D/ShadowSprite
-@onready var target_sprite2D: Sprite2D = $Area2D/CollisionShape2D/Target
+@onready var shadow_sprite: Sprite2D = $Area2D/CollisionShape2D/Sprite2D
+@onready var color_rect: ColorRect = $Area2D/CollisionShape2D/Sprite2D/ColorRect
 
 # Décalage du marteau par rapport au curseur au repos
-@export var idle_offset: Vector2 = Vector2(80.0, -60.0)
+@export var idle_offset: Vector2 = Vector2(90.0, -50.0)
 # Décalage visuel du marteau au moment où il frappe sur le curseur
-@export var strike_offset: Vector2 = Vector2.ZERO
+@export var strike_offset: Vector2 = Vector2(60.0, 0.0)
 # Sprites du marteau (au repos et pendant la frappe)
 @export var idle_texture: Texture2D
 @export var strike_texture: Texture2D
 # Souplesse du suivi au repos
 @export var follow_smoothness: float = 14.0
 # Temps pendant lequel le marteau reste plaqué au sol lors de l'impact
-@export var strike_duration: float = 0.12
-# Délai minimal entre deux clics (cooldown / retour)
-@export var return_duration: float = 1.0
+@export var strike_duration: float = 0.25
+# Durée customisable de l'animation de retour du marteau (bloque le clic tant qu'elle dure)
+@export var return_duration: float = 0.5
 # Dégâts envoyés à la cible
 @export var hammer_damage: int = 1
 # Rayon de base en pixels
 @export var base_radius: float = 16.0
-# Multiplicateur de taille de la zone d'impact et de l'ombre
-@export var shadow_target_size: float = 1.0
+# Multiplicateur de taille de la zone d'impact, de l'ombre et du ColorRect
+@export var shadow_target_size: float = 1.0:
+	set(value):
+		shadow_target_size = value
+		if is_node_ready():
+			_apply_impact_size()
 @export var shadow_size_percent: float = 0.1
-# Son associé à l'animation du marteau on click
+
+# Son associé à l'animation du marteau au clic
 @export_category("Sounds")
 @export var _tapSound: SoundData
 
 enum State { FOLLOW, STRIKING, RETURNING }
 var current_state: State = State.FOLLOW
 
-var strike_start_pos: Vector2 = Vector2.ZERO
 var strike_target: Vector2 = Vector2.ZERO
 var return_start_pos: Vector2 = Vector2.ZERO
 var state_elapsed: float = 0.0
-var cooldown_timer: float = 0.0
 
 var shadow_circle: CircleShape2D
+var shadow_sprite_base_scale: Vector2 = Vector2.ONE
+var color_rect_base_scale: Vector2 = Vector2.ONE
+var color_rect_base_pos: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	# Conserve l'échelle du parent à 1 pour éviter la double mise à l'échelle des sprites enfants
 	shadow_area.scale = Vector2.ONE
 
-	# Mémorise automatiquement le sprite de base s'il n'est pas renseigné dans l'inspecteur
+	if shadow_sprite:
+		shadow_sprite_base_scale = shadow_sprite.scale
+	if color_rect:
+		color_rect_base_scale = color_rect.scale
+		color_rect_base_pos = color_rect.position
+
 	if hammer_sprite:
 		if idle_texture == null:
 			idle_texture = hammer_sprite.texture
@@ -59,7 +69,8 @@ func _ready() -> void:
 			hammer_sprite.texture = idle_texture
 
 	_setup_shadow_shape()
-	update_impact_size(shadow_target_size)
+	_apply_impact_size()
+	_set_color_rect_progress(1.0)
 
 
 func _physics_process(_delta: float) -> void:
@@ -70,37 +81,29 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	if cooldown_timer > 0.0:
-		cooldown_timer = maxf(cooldown_timer - delta, 0.0)
-
 	var mouse_pos: Vector2 = shadow_area.get_global_mouse_position()
 	var rest_pos: Vector2 = mouse_pos + idle_offset
 
-	var min_shadow_scale: float = shadow_target_size * shadow_size_percent
-	var max_shadow_scale: float = shadow_target_size
-
-	# Target reste toujours à la taille shadow_target_size
-	if target_sprite2D:
-		target_sprite2D.scale = Vector2.ONE * max_shadow_scale
+	var min_shadow_factor: float = shadow_target_size * shadow_size_percent
+	var max_shadow_factor: float = shadow_target_size
 
 	match current_state:
 		State.FOLLOW:
 			var t := 1.0 - exp(-follow_smoothness * delta)
 			pivot.global_position = pivot.global_position.lerp(rest_pos, t)
-			if shadow_sprite:
-				shadow_sprite.scale = Vector2.ONE * min_shadow_scale
+			_apply_visual_scales(min_shadow_factor)
 
 		State.STRIKING:
 			state_elapsed += delta
 			var duration := maxf(strike_duration, 0.001)
 			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
-			# Maintient le marteau téléporté sur la cible avec son offset visuel
+
+			# Maintient le marteau téléporté sur la cible avec Strike Offset
 			pivot.global_position = strike_target + strike_offset
 
-			# L'ombre grandit de (shadow_target_size * shadow_size_percent) jusqu'à shadow_target_size
-			if shadow_sprite:
-				var current_scale := lerpf(min_shadow_scale, max_shadow_scale, progress)
-				shadow_sprite.scale = Vector2.ONE * current_scale
+			# L'ombre grandit de (shadow_size_percent * shadow_target_size) vers shadow_target_size
+			var current_factor := lerpf(min_shadow_factor, max_shadow_factor, progress)
+			_apply_visual_scales(current_factor)
 
 			if progress >= 1.0:
 				_start_return()
@@ -110,18 +113,35 @@ func _process(delta: float) -> void:
 			var duration := maxf(return_duration, 0.001)
 			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
 
+			# Ramène progressivement le marteau vers (curseur + idle_offset)
 			pivot.global_position = return_start_pos.lerp(rest_pos, progress)
 
-			# L'ombre rétrécit de shadow_target_size jusqu'à (shadow_target_size * shadow_size_percent)
-			if shadow_sprite:
-				var current_scale := lerpf(max_shadow_scale, min_shadow_scale, progress)
-				shadow_sprite.scale = Vector2.ONE * current_scale
+			# L'ombre rétrécit de shadow_target_size vers (shadow_target_size * shadow_size_percent)
+			var current_factor := lerpf(max_shadow_factor, min_shadow_factor, progress)
+			_apply_visual_scales(current_factor)
+
+			# Fait évoluer le paramètre "progress" du ShaderMaterial de 0 à 1
+			_set_color_rect_progress(progress)
 
 			if progress >= 1.0:
-				# Revient sur le sprite de base une fois le cooldown/retour terminé
+				_set_color_rect_progress(1.0)
+				if anim_player:
+					anim_player.speed_scale = 1.0
 				if hammer_sprite and idle_texture:
 					hammer_sprite.texture = idle_texture
 				current_state = State.FOLLOW
+
+
+# Applique la taille de l'ombre tout en maintenant le ColorRect enfant à la taille shadow_target_size
+func _apply_visual_scales(current_shadow_factor: float) -> void:
+	if shadow_sprite:
+		shadow_sprite.scale = shadow_sprite_base_scale * current_shadow_factor
+
+	if color_rect:
+		var safe_factor := maxf(current_shadow_factor, 0.0001)
+		var compensation := shadow_target_size / safe_factor
+		color_rect.scale = color_rect_base_scale * compensation
+		color_rect.position = color_rect_base_pos * compensation
 
 
 # Prépare ou récupère la forme circulaire de shadow_area
@@ -144,56 +164,81 @@ func _setup_shadow_shape() -> void:
 	shape_node.shape = shadow_circle
 
 
-# Modifie dynamiquement la taille du cercle d'impact et des sprites associés
+# Point d'entrée public pour modifier dynamiquement la taille de la zone d'impact
 func update_impact_size(new_size: float) -> void:
 	shadow_target_size = new_size
 
+
+# Applique le rayon physique et les échelles visuelles sans réassigner shadow_target_size
+func _apply_impact_size() -> void:
 	if shadow_circle == null:
 		_setup_shadow_shape()
 	shadow_circle.radius = base_radius * shadow_target_size
 
-	if target_sprite2D:
-		target_sprite2D.scale = Vector2.ONE * shadow_target_size
-	if shadow_sprite and current_state == State.FOLLOW:
-		shadow_sprite.scale = Vector2.ONE * (shadow_target_size * shadow_size_percent)
+	if current_state == State.FOLLOW:
+		_apply_visual_scales(shadow_target_size * shadow_size_percent)
+	else:
+		_apply_visual_scales(shadow_target_size)
 
 
-# Intercepte les clics
+# Met à jour le paramètre "progress" du ShaderMaterial du ColorRect
+func _set_color_rect_progress(value: float) -> void:
+	if color_rect and color_rect.material is ShaderMaterial:
+		(color_rect.material as ShaderMaterial).set_shader_parameter("progress", value)
+
+
+# Bloque tout nouveau clic tant que le marteau n'a pas fini son retour (State.FOLLOW)
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if cooldown_timer <= 0.0 and current_state != State.RETURNING and current_state != State.STRIKING:
+		if current_state == State.FOLLOW:
 			_start_strike(shadow_area.get_global_mouse_position())
 
 
-# Démarre la frappe, téléporte le marteau et détecte immédiatement les taupes
+# Démarre la frappe instantanée au curseur
 func _start_strike(target_pos: Vector2) -> void:
-	strike_start_pos = pivot.global_position
 	strike_target = target_pos
 	pivot.global_position = target_pos + strike_offset
 	shadow_area.global_position = target_pos
+
 	state_elapsed = 0.0
-	cooldown_timer = maxf(return_duration, 0.0)
 	current_state = State.STRIKING
 
+	# Initialise l'ombre à sa taille réduite et le shader du ColorRect à 0
+	_apply_visual_scales(shadow_target_size * shadow_size_percent)
+	_set_color_rect_progress(0.0)
+
+	# Change le sprite de Idle Texture en Strike Texture
 	if hammer_sprite and strike_texture:
 		hammer_sprite.texture = strike_texture
 
+	# Détecte et avertit toutes les taupes présentes dans l'Area2D sous la racine
 	_notify_targets_at(target_pos)
 
 	if anim_player and anim_player.has_animation("hit"):
+		anim_player.speed_scale = 1.0
 		anim_player.stop()
 		anim_player.play("hit")
+
 	%Fenetre_fx._playfx(4, get_viewport().get_mouse_position())
 	%Fenetre_fx._smallshake()
 	SoundPlayerManager.PlaySound(_tapSound)
 
 
+# Démarre le retour progressif vers (curseur + idle_offset) sur return_duration
 func _start_return() -> void:
 	return_start_pos = pivot.global_position
 	state_elapsed = 0.0
 	current_state = State.RETURNING
 
+	# Synchronise une éventuelle animation "return" de l'AnimationPlayer avec return_duration
+	if anim_player and anim_player.has_animation("return"):
+		var duration := maxf(return_duration, 0.001)
+		var anim_length := anim_player.get_animation("return").length
+		anim_player.speed_scale = anim_length / duration
+		anim_player.play("return")
 
+
+# Détecte toutes les taupes présentes dans shadow_area ($Area2D)
 func _notify_targets_at(center_pos: Vector2) -> void:
 	if shadow_circle == null:
 		_setup_shadow_shape()
