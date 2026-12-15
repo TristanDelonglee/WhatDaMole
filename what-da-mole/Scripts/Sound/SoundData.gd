@@ -14,6 +14,7 @@ extends Resource
 @export_range(-80.0, 24.0, 0.5, "dB") var _gainDb: float = 0.0
 
 @export_category("Test")
+@warning_ignore("UNUSED_PRIVATE_CLASS_VARIABLE")
 @export_tool_button("Play random", "AudioStreamPlayer") var _playTestButton: Callable = _play_test_sound
 func _play_test_sound() -> void:
 	if _sounds.is_empty():

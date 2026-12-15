@@ -1,384 +1,278 @@
 [gd_scene format=3 uid="uid://qnbg4kugfava"]
 
 [ext_resource type="Script" uid="uid://dayghgllwrgem" path="res://Scripts/Grid/GridManager.gd" id="1_ypkm3"]
-[ext_resource type="Script" uid="uid://npjdsj2gwk5f" path="res://Scripts/Grid/CellManager.gd" id="2_7fj7y"]
-
-[sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
+[ext_resource type="PackedScene" uid="uid://cf0tsdhqkmi50" path="res://Prefabs/Cell.tscn" id="2_7fj7y"]
+[ext_resource type="Script" uid="uid://npjdsj2gwk5f" path="res://Scripts/Grid/CellManager.gd" id="3_yi04o"]
 
 [node name="Grid" type="Node2D" unique_id=14147166 node_paths=PackedStringArray("r_rowTab", "r_cellsTab")]
 script = ExtResource("1_ypkm3")
-r_rowTab = [NodePath("Cells/Row1/CellMesh1"), NodePath("Cells/Row1/CellMesh2"), NodePath("Cells/Row1/CellMesh3"), NodePath("Cells/Row1/CellMesh4"), NodePath("Cells/Row1/CellMesh5"), NodePath("Cells/Row1/CellMesh6"), NodePath("Cells/Row1/CellMesh7"), NodePath("Cells/Row2/CellMesh1"), NodePath("Cells/Row2/CellMesh2"), NodePath("Cells/Row2/CellMesh3"), NodePath("Cells/Row2/CellMesh4"), NodePath("Cells/Row2/CellMesh5"), NodePath("Cells/Row2/CellMesh6"), NodePath("Cells/Row2/CellMesh7"), NodePath("Cells/Row3/CellMesh1"), NodePath("Cells/Row3/CellMesh2"), NodePath("Cells/Row3/CellMesh3"), NodePath("Cells/Row3/CellMesh4"), NodePath("Cells/Row3/CellMesh5"), NodePath("Cells/Row3/CellMesh6"), NodePath("Cells/Row3/CellMesh7"), NodePath("Cells/Row4/CellMesh1"), NodePath("Cells/Row4/CellMesh2"), NodePath("Cells/Row4/CellMesh3"), NodePath("Cells/Row4/CellMesh4"), NodePath("Cells/Row4/CellMesh5"), NodePath("Cells/Row4/CellMesh6"), NodePath("Cells/Row4/CellMesh7"), NodePath("Cells/Row5/CellMesh1"), NodePath("Cells/Row5/CellMesh2"), NodePath("Cells/Row5/CellMesh3"), NodePath("Cells/Row5/CellMesh4"), NodePath("Cells/Row5/CellMesh5"), NodePath("Cells/Row5/CellMesh6"), NodePath("Cells/Row5/CellMesh7"), NodePath("Cells/Row6/CellMesh1"), NodePath("Cells/Row6/CellMesh2"), NodePath("Cells/Row6/CellMesh3"), NodePath("Cells/Row6/CellMesh4"), NodePath("Cells/Row6/CellMesh5"), NodePath("Cells/Row6/CellMesh6"), NodePath("Cells/Row6/CellMesh7"), NodePath("Cells/Row7/CellMesh1"), NodePath("Cells/Row7/CellMesh2"), NodePath("Cells/Row7/CellMesh3"), NodePath("Cells/Row7/CellMesh4"), NodePath("Cells/Row7/CellMesh5"), NodePath("Cells/Row7/CellMesh6"), NodePath("Cells/Row7/CellMesh7")]
-r_cellsTab = [NodePath("Cells/Row1/CellMesh1"), NodePath("Cells/Row1/CellMesh2"), NodePath("Cells/Row1/CellMesh3"), NodePath("Cells/Row1/CellMesh4"), NodePath("Cells/Row1/CellMesh5"), NodePath("Cells/Row1/CellMesh6"), NodePath("Cells/Row1/CellMesh7"), NodePath("Cells/Row2/CellMesh1"), NodePath("Cells/Row2/CellMesh2"), NodePath("Cells/Row2/CellMesh3"), NodePath("Cells/Row2/CellMesh4"), NodePath("Cells/Row2/CellMesh5"), NodePath("Cells/Row2/CellMesh6"), NodePath("Cells/Row2/CellMesh7"), NodePath("Cells/Row3/CellMesh1"), NodePath("Cells/Row3/CellMesh2"), NodePath("Cells/Row3/CellMesh3"), NodePath("Cells/Row3/CellMesh4"), NodePath("Cells/Row3/CellMesh5"), NodePath("Cells/Row3/CellMesh6"), NodePath("Cells/Row3/CellMesh7"), NodePath("Cells/Row4/CellMesh1"), NodePath("Cells/Row4/CellMesh2"), NodePath("Cells/Row4/CellMesh3"), NodePath("Cells/Row4/CellMesh4"), NodePath("Cells/Row4/CellMesh5"), NodePath("Cells/Row4/CellMesh6"), NodePath("Cells/Row4/CellMesh7"), NodePath("Cells/Row5/CellMesh1"), NodePath("Cells/Row5/CellMesh2"), NodePath("Cells/Row5/CellMesh3"), NodePath("Cells/Row5/CellMesh4"), NodePath("Cells/Row5/CellMesh5"), NodePath("Cells/Row5/CellMesh6"), NodePath("Cells/Row5/CellMesh7"), NodePath("Cells/Row6/CellMesh1"), NodePath("Cells/Row6/CellMesh2"), NodePath("Cells/Row6/CellMesh3"), NodePath("Cells/Row6/CellMesh4"), NodePath("Cells/Row6/CellMesh5"), NodePath("Cells/Row6/CellMesh6"), NodePath("Cells/Row6/CellMesh7"), NodePath("Cells/Row7/CellMesh1"), NodePath("Cells/Row7/CellMesh2"), NodePath("Cells/Row7/CellMesh3"), NodePath("Cells/Row7/CellMesh4"), NodePath("Cells/Row7/CellMesh5"), NodePath("Cells/Row7/CellMesh6"), NodePath("Cells/Row7/CellMesh7")]
+r_rowTab = [NodePath("Cells/Row1"), NodePath("Cells/Row2"), NodePath("Cells/Row3"), NodePath("Cells/Row4"), NodePath("Cells/Row5"), NodePath("Cells/Row6")]
+r_cellsTab = [NodePath("Cells/Row1/Cell_1_1"), NodePath("Cells/Row1/Cell_1_2"), NodePath("Cells/Row1/Cell_1_3"), NodePath("Cells/Row1/Cell_1_4"), NodePath("Cells/Row1/Cell_1_5"), NodePath("Cells/Row1/Cell_1_6"), NodePath("Cells/Row1/Cell_1_7"), NodePath("Cells/Row1/Cell_1_8"), NodePath("Cells/Row1/Cell_1_9"), NodePath("Cells/Row1/Cell_1_10"), NodePath("Cells/Row2/Cell_2_1"), NodePath("Cells/Row2/Cell_2_2"), NodePath("Cells/Row2/Cell_2_3"), NodePath("Cells/Row2/Cell_2_4"), NodePath("Cells/Row2/Cell_2_5"), NodePath("Cells/Row2/Cell_2_6"), NodePath("Cells/Row2/Cell_2_7"), NodePath("Cells/Row2/Cell_2_8"), NodePath("Cells/Row2/Cell_2_9"), NodePath("Cells/Row2/Cell_2_10"), NodePath("Cells/Row3/Cell_3_1"), NodePath("Cells/Row3/Cell_3_2"), NodePath("Cells/Row3/Cell_3_3"), NodePath("Cells/Row3/Cell_3_4"), NodePath("Cells/Row3/Cell_3_5"), NodePath("Cells/Row3/Cell_3_6"), NodePath("Cells/Row3/Cell_3_7"), NodePath("Cells/Row3/Cell_3_8"), NodePath("Cells/Row3/Cell_3_9"), NodePath("Cells/Row3/Cell_3_10"), NodePath("Cells/Row4/Cell_4_1"), NodePath("Cells/Row4/Cell_4_2"), NodePath("Cells/Row4/Cell_4_3"), NodePath("Cells/Row4/Cell_4_4"), NodePath("Cells/Row4/Cell_4_5"), NodePath("Cells/Row4/Cell_4_6"), NodePath("Cells/Row4/Cell_4_7"), NodePath("Cells/Row4/Cell_4_8"), NodePath("Cells/Row4/Cell_4_9"), NodePath("Cells/Row4/Cell_4_10"), NodePath("Cells/Row5/Cell_5_1"), NodePath("Cells/Row5/Cell_5_2"), NodePath("Cells/Row5/Cell_5_3"), NodePath("Cells/Row5/Cell_5_4"), NodePath("Cells/Row5/Cell_5_5"), NodePath("Cells/Row5/Cell_5_6"), NodePath("Cells/Row5/Cell_5_7"), NodePath("Cells/Row5/Cell_5_8"), NodePath("Cells/Row5/Cell_5_9"), NodePath("Cells/Row5/Cell_5_10"), NodePath("Cells/Row6/Cell_6_1"), NodePath("Cells/Row6/Cell_6_2"), NodePath("Cells/Row6/Cell_6_3"), NodePath("Cells/Row6/Cell_6_4"), NodePath("Cells/Row6/Cell_6_5"), NodePath("Cells/Row6/Cell_6_6"), NodePath("Cells/Row6/Cell_6_7"), NodePath("Cells/Row6/Cell_6_8"), NodePath("Cells/Row6/Cell_6_9"), NodePath("Cells/Row6/Cell_6_10")]
+_rowsNumberMax = 6
+_columnsNumberMax = 10
+_cellGap = Vector2(30, 30)
 
 [node name="Cells" type="Node2D" parent="." unique_id=1656353819]
-position = Vector2(-801, -501)
 
-[node name="Row1" type="Node2D" parent="Cells" unique_id=846791842]
+[node name="Row1" type="Node2D" parent="Cells" unique_id=667442070]
+position = Vector2(0, -225)
+
+[node name="Cell_1_1" type="Node2D" parent="Cells/Row1" unique_id=76692537 instance=ExtResource("2_7fj7y")]
+position = Vector2(-585, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_2" type="Node2D" parent="Cells/Row1" unique_id=1192481444 instance=ExtResource("2_7fj7y")]
+position = Vector2(-455, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_3" type="Node2D" parent="Cells/Row1" unique_id=1517141386 instance=ExtResource("2_7fj7y")]
+position = Vector2(-325, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_4" type="Node2D" parent="Cells/Row1" unique_id=898148629 instance=ExtResource("2_7fj7y")]
+position = Vector2(-195, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_5" type="Node2D" parent="Cells/Row1" unique_id=370730469 instance=ExtResource("2_7fj7y")]
+position = Vector2(-65, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_6" type="Node2D" parent="Cells/Row1" unique_id=361333773 instance=ExtResource("2_7fj7y")]
+position = Vector2(65, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_7" type="Node2D" parent="Cells/Row1" unique_id=356457511 instance=ExtResource("2_7fj7y")]
+position = Vector2(195, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_8" type="Node2D" parent="Cells/Row1" unique_id=985931485 instance=ExtResource("2_7fj7y")]
+position = Vector2(325, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_9" type="Node2D" parent="Cells/Row1" unique_id=1280783322 instance=ExtResource("2_7fj7y")]
+position = Vector2(455, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_1_10" type="Node2D" parent="Cells/Row1" unique_id=1907500139 instance=ExtResource("2_7fj7y")]
+position = Vector2(585, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Row2" type="Node2D" parent="Cells" unique_id=2019243464]
 z_index = 10
+position = Vector2(0, -135)
 
-[node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row1" unique_id=1999232099]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(500, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_2_1" type="Node2D" parent="Cells/Row2" unique_id=1947117823 instance=ExtResource("2_7fj7y")]
+position = Vector2(-585, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh2" type="MeshInstance2D" parent="Cells/Row1" unique_id=1235035683]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(600, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_2_2" type="Node2D" parent="Cells/Row2" unique_id=139168967 instance=ExtResource("2_7fj7y")]
+position = Vector2(-455, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh3" type="MeshInstance2D" parent="Cells/Row1" unique_id=436872010]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(700, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_2_3" type="Node2D" parent="Cells/Row2" unique_id=1829952800 instance=ExtResource("2_7fj7y")]
+position = Vector2(-325, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh4" type="MeshInstance2D" parent="Cells/Row1" unique_id=560330036]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(800, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_2_4" type="Node2D" parent="Cells/Row2" unique_id=1763905806 instance=ExtResource("2_7fj7y")]
+position = Vector2(-195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh5" type="MeshInstance2D" parent="Cells/Row1" unique_id=493485066]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(900, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_2_5" type="Node2D" parent="Cells/Row2" unique_id=184920706 instance=ExtResource("2_7fj7y")]
+position = Vector2(-65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh6" type="MeshInstance2D" parent="Cells/Row1" unique_id=30846159]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1000, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_2_6" type="Node2D" parent="Cells/Row2" unique_id=199699470 instance=ExtResource("2_7fj7y")]
+position = Vector2(65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh7" type="MeshInstance2D" parent="Cells/Row1" unique_id=893534027]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1100, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_2_7" type="Node2D" parent="Cells/Row2" unique_id=1216949262 instance=ExtResource("2_7fj7y")]
+position = Vector2(195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="Row2" type="Node2D" parent="Cells" unique_id=1215174737]
+[node name="Cell_2_8" type="Node2D" parent="Cells/Row2" unique_id=565467686 instance=ExtResource("2_7fj7y")]
+position = Vector2(325, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_2_9" type="Node2D" parent="Cells/Row2" unique_id=103919558 instance=ExtResource("2_7fj7y")]
+position = Vector2(455, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_2_10" type="Node2D" parent="Cells/Row2" unique_id=688997262 instance=ExtResource("2_7fj7y")]
+position = Vector2(585, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Row3" type="Node2D" parent="Cells" unique_id=2121423186]
 z_index = 20
-position = Vector2(0, 100)
+position = Vector2(0, -45)
 
-[node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row2" unique_id=1100652407]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(500, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_3_1" type="Node2D" parent="Cells/Row3" unique_id=400370374 instance=ExtResource("2_7fj7y")]
+position = Vector2(-585, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh2" type="MeshInstance2D" parent="Cells/Row2" unique_id=1039249090]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(600, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_3_2" type="Node2D" parent="Cells/Row3" unique_id=1683424576 instance=ExtResource("2_7fj7y")]
+position = Vector2(-455, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh3" type="MeshInstance2D" parent="Cells/Row2" unique_id=428357996]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(700, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_3_3" type="Node2D" parent="Cells/Row3" unique_id=1596596104 instance=ExtResource("2_7fj7y")]
+position = Vector2(-325, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh4" type="MeshInstance2D" parent="Cells/Row2" unique_id=805421716]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(800, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_3_4" type="Node2D" parent="Cells/Row3" unique_id=2054114714 instance=ExtResource("2_7fj7y")]
+position = Vector2(-195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh5" type="MeshInstance2D" parent="Cells/Row2" unique_id=1761355255]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(900, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_3_5" type="Node2D" parent="Cells/Row3" unique_id=1298983688 instance=ExtResource("2_7fj7y")]
+position = Vector2(-65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh6" type="MeshInstance2D" parent="Cells/Row2" unique_id=1026788933]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1000, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_3_6" type="Node2D" parent="Cells/Row3" unique_id=1173572314 instance=ExtResource("2_7fj7y")]
+position = Vector2(65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh7" type="MeshInstance2D" parent="Cells/Row2" unique_id=866831797]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1100, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_3_7" type="Node2D" parent="Cells/Row3" unique_id=1556413614 instance=ExtResource("2_7fj7y")]
+position = Vector2(195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="Row3" type="Node2D" parent="Cells" unique_id=851100740]
+[node name="Cell_3_8" type="Node2D" parent="Cells/Row3" unique_id=855509333 instance=ExtResource("2_7fj7y")]
+position = Vector2(325, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_3_9" type="Node2D" parent="Cells/Row3" unique_id=948625546 instance=ExtResource("2_7fj7y")]
+position = Vector2(455, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_3_10" type="Node2D" parent="Cells/Row3" unique_id=629814061 instance=ExtResource("2_7fj7y")]
+position = Vector2(585, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Row4" type="Node2D" parent="Cells" unique_id=1756885407]
 z_index = 30
-position = Vector2(0, 200)
+position = Vector2(0, 45)
 
-[node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row3" unique_id=1679422771]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(500, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_4_1" type="Node2D" parent="Cells/Row4" unique_id=458681467 instance=ExtResource("2_7fj7y")]
+position = Vector2(-585, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh2" type="MeshInstance2D" parent="Cells/Row3" unique_id=1465536727]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(600, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_4_2" type="Node2D" parent="Cells/Row4" unique_id=863227503 instance=ExtResource("2_7fj7y")]
+position = Vector2(-455, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh3" type="MeshInstance2D" parent="Cells/Row3" unique_id=872048122]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(700, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_4_3" type="Node2D" parent="Cells/Row4" unique_id=733820996 instance=ExtResource("2_7fj7y")]
+position = Vector2(-325, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh4" type="MeshInstance2D" parent="Cells/Row3" unique_id=1897263109]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(800, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_4_4" type="Node2D" parent="Cells/Row4" unique_id=2099114665 instance=ExtResource("2_7fj7y")]
+position = Vector2(-195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh5" type="MeshInstance2D" parent="Cells/Row3" unique_id=581413331]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(900, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_4_5" type="Node2D" parent="Cells/Row4" unique_id=983993140 instance=ExtResource("2_7fj7y")]
+position = Vector2(-65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh6" type="MeshInstance2D" parent="Cells/Row3" unique_id=609912547]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1000, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_4_6" type="Node2D" parent="Cells/Row4" unique_id=32198489 instance=ExtResource("2_7fj7y")]
+position = Vector2(65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh7" type="MeshInstance2D" parent="Cells/Row3" unique_id=748852809]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1100, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_4_7" type="Node2D" parent="Cells/Row4" unique_id=208831808 instance=ExtResource("2_7fj7y")]
+position = Vector2(195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="Row4" type="Node2D" parent="Cells" unique_id=1172309050]
+[node name="Cell_4_8" type="Node2D" parent="Cells/Row4" unique_id=2051238445 instance=ExtResource("2_7fj7y")]
+position = Vector2(325, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_4_9" type="Node2D" parent="Cells/Row4" unique_id=1379048481 instance=ExtResource("2_7fj7y")]
+position = Vector2(455, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_4_10" type="Node2D" parent="Cells/Row4" unique_id=9433561 instance=ExtResource("2_7fj7y")]
+position = Vector2(585, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Row5" type="Node2D" parent="Cells" unique_id=970578936]
 z_index = 40
-position = Vector2(0, 300)
+position = Vector2(0, 135)
 
-[node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row4" unique_id=558080158]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(500, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_5_1" type="Node2D" parent="Cells/Row5" unique_id=839727841 instance=ExtResource("2_7fj7y")]
+position = Vector2(-585, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh2" type="MeshInstance2D" parent="Cells/Row4" unique_id=1425626875]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(600, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_5_2" type="Node2D" parent="Cells/Row5" unique_id=1393278409 instance=ExtResource("2_7fj7y")]
+position = Vector2(-455, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh3" type="MeshInstance2D" parent="Cells/Row4" unique_id=1379870212]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(700, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_5_3" type="Node2D" parent="Cells/Row5" unique_id=594889148 instance=ExtResource("2_7fj7y")]
+position = Vector2(-325, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh4" type="MeshInstance2D" parent="Cells/Row4" unique_id=717504421]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(800, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_5_4" type="Node2D" parent="Cells/Row5" unique_id=182130074 instance=ExtResource("2_7fj7y")]
+position = Vector2(-195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh5" type="MeshInstance2D" parent="Cells/Row4" unique_id=574786777]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(900, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_5_5" type="Node2D" parent="Cells/Row5" unique_id=518864763 instance=ExtResource("2_7fj7y")]
+position = Vector2(-65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh6" type="MeshInstance2D" parent="Cells/Row4" unique_id=904308516]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(1000, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_5_6" type="Node2D" parent="Cells/Row5" unique_id=60273592 instance=ExtResource("2_7fj7y")]
+position = Vector2(65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh7" type="MeshInstance2D" parent="Cells/Row4" unique_id=1614743614]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(1100, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_5_7" type="Node2D" parent="Cells/Row5" unique_id=990929625 instance=ExtResource("2_7fj7y")]
+position = Vector2(195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="Row5" type="Node2D" parent="Cells" unique_id=1684201989]
+[node name="Cell_5_8" type="Node2D" parent="Cells/Row5" unique_id=1768562704 instance=ExtResource("2_7fj7y")]
+position = Vector2(325, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_5_9" type="Node2D" parent="Cells/Row5" unique_id=1446799119 instance=ExtResource("2_7fj7y")]
+position = Vector2(455, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Cell_5_10" type="Node2D" parent="Cells/Row5" unique_id=322594342 instance=ExtResource("2_7fj7y")]
+position = Vector2(585, 0)
+script = ExtResource("3_yi04o")
+
+[node name="Row6" type="Node2D" parent="Cells" unique_id=2105868035]
 z_index = 50
-position = Vector2(0, 400)
+position = Vector2(0, 225)
 
-[node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row5" unique_id=1061318147]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(500, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_1" type="Node2D" parent="Cells/Row6" unique_id=1594034847 instance=ExtResource("2_7fj7y")]
+position = Vector2(-585, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh2" type="MeshInstance2D" parent="Cells/Row5" unique_id=749069478]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(600, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_2" type="Node2D" parent="Cells/Row6" unique_id=1921735853 instance=ExtResource("2_7fj7y")]
+position = Vector2(-455, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh3" type="MeshInstance2D" parent="Cells/Row5" unique_id=1725075562]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(700, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_3" type="Node2D" parent="Cells/Row6" unique_id=711607107 instance=ExtResource("2_7fj7y")]
+position = Vector2(-325, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh4" type="MeshInstance2D" parent="Cells/Row5" unique_id=1424137753]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(800, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_4" type="Node2D" parent="Cells/Row6" unique_id=140655111 instance=ExtResource("2_7fj7y")]
+position = Vector2(-195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh5" type="MeshInstance2D" parent="Cells/Row5" unique_id=1522261540]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(900, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_5" type="Node2D" parent="Cells/Row6" unique_id=276366249 instance=ExtResource("2_7fj7y")]
+position = Vector2(-65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh6" type="MeshInstance2D" parent="Cells/Row5" unique_id=580245647]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1000, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_6" type="Node2D" parent="Cells/Row6" unique_id=218348568 instance=ExtResource("2_7fj7y")]
+position = Vector2(65, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh7" type="MeshInstance2D" parent="Cells/Row5" unique_id=213112550]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1100, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_7" type="Node2D" parent="Cells/Row6" unique_id=873875705 instance=ExtResource("2_7fj7y")]
+position = Vector2(195, 0)
+script = ExtResource("3_yi04o")
 
-[node name="Row6" type="Node2D" parent="Cells" unique_id=1198141421]
-z_index = 60
-position = Vector2(0, 500)
+[node name="Cell_6_8" type="Node2D" parent="Cells/Row6" unique_id=244577744 instance=ExtResource("2_7fj7y")]
+position = Vector2(325, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row6" unique_id=244564038]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(500, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_9" type="Node2D" parent="Cells/Row6" unique_id=478154993 instance=ExtResource("2_7fj7y")]
+position = Vector2(455, 0)
+script = ExtResource("3_yi04o")
 
-[node name="CellMesh2" type="MeshInstance2D" parent="Cells/Row6" unique_id=1151411929]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(600, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh3" type="MeshInstance2D" parent="Cells/Row6" unique_id=2018538466]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(700, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh4" type="MeshInstance2D" parent="Cells/Row6" unique_id=20535842]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(800, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh5" type="MeshInstance2D" parent="Cells/Row6" unique_id=106219557]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(900, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh6" type="MeshInstance2D" parent="Cells/Row6" unique_id=718114366]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1000, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh7" type="MeshInstance2D" parent="Cells/Row6" unique_id=1319952691]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1100, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="Row7" type="Node2D" parent="Cells" unique_id=1263980070]
-z_index = 70
-position = Vector2(0, 600)
-
-[node name="CellMesh1" type="MeshInstance2D" parent="Cells/Row7" unique_id=1784180280]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(500, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh2" type="MeshInstance2D" parent="Cells/Row7" unique_id=1806070153]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(600, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh3" type="MeshInstance2D" parent="Cells/Row7" unique_id=1616678314]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(700, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh4" type="MeshInstance2D" parent="Cells/Row7" unique_id=1509182194]
-modulate = Color(0.5254902, 1, 1, 1)
-position = Vector2(800, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh5" type="MeshInstance2D" parent="Cells/Row7" unique_id=1829855101]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(900, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh6" type="MeshInstance2D" parent="Cells/Row7" unique_id=1730356287]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1000, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
-
-[node name="CellMesh7" type="MeshInstance2D" parent="Cells/Row7" unique_id=931794599]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1100, 200)
-scale = Vector2(70, 70)
-mesh = SubResource("QuadMesh_g4v7s")
-script = ExtResource("2_7fj7y")
+[node name="Cell_6_10" type="Node2D" parent="Cells/Row6" unique_id=1531900089 instance=ExtResource("2_7fj7y")]
+position = Vector2(585, 0)
+script = ExtResource("3_yi04o")
