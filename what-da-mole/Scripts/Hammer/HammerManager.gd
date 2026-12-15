@@ -2,18 +2,25 @@ extends Node
 
 # Récupère les noeuds de la scène
 @onready var pivot: Node2D = $Pivot
+@onready var hammer_sprite: Sprite2D = $Pivot/Sprite2D
 @onready var hit_area: Area2D = $Pivot/Area2D
 @onready var shadow_area: Area2D = $Area2D
 @onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
 @onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
+@onready var shadow_sprite : Sprite2D = $Area2D/CollisionShape2D/ShadowSprite
 
 # Décalage du marteau par rapport au curseur au repos
 @export var idle_offset: Vector2 = Vector2(80.0, -60.0)
+# Décalage visuel du marteau au moment où il frappe sur le curseur
+@export var strike_offset: Vector2 = Vector2.ZERO
+# Sprites du marteau (au repos et pendant la frappe)
+@export var idle_texture: Texture2D
+@export var strike_texture: Texture2D
 # Souplesse du suivi au repos
 @export var follow_smoothness: float = 14.0
-# Temps pour atteindre la cible, quelle que soit la distance
+# Temps pendant lequel le marteau reste plaqué au sol lors de l'impact
 @export var strike_duration: float = 0.12
-# Délai minimal entre deux clics
+# Délai minimal entre deux clics (cooldown / retour)
 @export var return_duration: float = 1.0
 # Dégâts envoyés à la cible
 @export var hammer_damage: int = 1
@@ -21,6 +28,7 @@ extends Node
 @export var base_radius: float = 16.0
 # Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0
+@export var shadow_size_percent: float = 0.1
 
 enum State { FOLLOW, STRIKING, RETURNING }
 var current_state: State = State.FOLLOW
@@ -32,14 +40,24 @@ var state_elapsed: float = 0.0
 var cooldown_timer: float = 0.0
 
 var shadow_circle: CircleShape2D
-var shadow_sprite: Node2D = null
-var shadow_sprite_base_scale: Vector2 = Vector2.ONE
+var target_sprite: Node2D = null
+var target_sprite_base_scale: Vector2 = Vector2.ONE
 
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	shadow_area.scale.x = shadow_target_size
 	shadow_area.scale.y = shadow_target_size
+	shadow_sprite.scale.x = shadow_target_size * shadow_size_percent
+	shadow_sprite.scale.y = shadow_target_size * shadow_size_percent
+
+	# Mémorise automatiquement le sprite de base s'il n'est pas renseigné dans l'inspecteur
+	if hammer_sprite:
+		if idle_texture == null:
+			idle_texture = hammer_sprite.texture
+		else:
+			hammer_sprite.texture = idle_texture
+
 	_setup_shadow_shape()
 	_setup_shadow_visual()
 	update_impact_size(shadow_target_size)
@@ -68,8 +86,10 @@ func _process(delta: float) -> void:
 			state_elapsed += delta
 			var duration := maxf(strike_duration, 0.001)
 			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
-
-			pivot.global_position = strike_start_pos.lerp(strike_target, progress)
+			# Maintient le marteau téléporté sur la cible avec son offset visuel
+			pivot.global_position = strike_target + strike_offset
+			shadow_sprite.scale.x = max(shadow_target_size * progress, shadow_target_size * shadow_size_percent)
+			shadow_sprite.scale.y = max(shadow_target_size * progress, shadow_size_percent)
 
 			if progress >= 1.0:
 				_start_return()
@@ -80,8 +100,13 @@ func _process(delta: float) -> void:
 			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
 
 			pivot.global_position = return_start_pos.lerp(rest_pos, progress)
+			shadow_sprite.scale.x = max(shadow_target_size * 1-progress, shadow_target_size * shadow_size_percent)
+			shadow_sprite.scale.y = max(shadow_target_size * 1-progress, shadow_target_size * shadow_size_percent)
 
 			if progress >= 1.0:
+				# Revient sur le sprite de base une fois le cooldown/retour terminé
+				if hammer_sprite and idle_texture:
+					hammer_sprite.texture = idle_texture
 				current_state = State.FOLLOW
 
 
@@ -109,8 +134,8 @@ func _setup_shadow_shape() -> void:
 func _setup_shadow_visual() -> void:
 	for child in shadow_area.get_children():
 		if child is Node2D and not (child is CollisionShape2D):
-			shadow_sprite = child
-			shadow_sprite_base_scale = shadow_sprite.scale
+			target_sprite = child
+			target_sprite_base_scale = target_sprite.scale
 			break
 
 
@@ -122,27 +147,31 @@ func update_impact_size(new_size: float) -> void:
 		_setup_shadow_shape()
 	shadow_circle.radius = base_radius * shadow_target_size
 
-	if shadow_sprite == null:
+	if target_sprite == null:
 		_setup_shadow_visual()
-	if shadow_sprite != null:
-		shadow_sprite.scale = shadow_sprite_base_scale * shadow_target_size
+	if target_sprite != null:
+		target_sprite.scale = target_sprite_base_scale * shadow_target_size
 
 
 # Intercepte les clics
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if cooldown_timer <= 0.0 and current_state != State.STRIKING:
+		if cooldown_timer <= 0.0 and current_state != State.RETURNING and current_state != State.STRIKING:
 			_start_strike(shadow_area.get_global_mouse_position())
 
 
-# Démarre la frappe et détecte immédiatement les taupes dans shadow_area
+# Démarre la frappe, téléporte le marteau et détecte immédiatement les taupes
 func _start_strike(target_pos: Vector2) -> void:
 	strike_start_pos = pivot.global_position
 	strike_target = target_pos
+	pivot.global_position = target_pos + strike_offset
 	shadow_area.global_position = target_pos
 	state_elapsed = 0.0
 	cooldown_timer = maxf(return_duration, 0.0)
 	current_state = State.STRIKING
+
+	if hammer_sprite and strike_texture:
+		hammer_sprite.texture = strike_texture
 
 	_notify_targets_at(target_pos)
 
@@ -160,7 +189,6 @@ func _start_return() -> void:
 	current_state = State.RETURNING
 
 
-# Interroge directement le moteur physique 2D sur toute la zone circulaire de shadow_area
 func _notify_targets_at(center_pos: Vector2) -> void:
 	if shadow_circle == null:
 		_setup_shadow_shape()
