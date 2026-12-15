@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://bldgr6doqhver" path="res://Prefabs/game_ui_manager.tscn" id="37_8iax6"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="37_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="38_8iax6"]
+[ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="38_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="38_rtikl"]
 [ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="38_u8ayb"]
 
@@ -105,16 +106,30 @@ shader_parameter/magnitude = Vector2(0.01, 0.01)
 script = ExtResource("36_u8ayb")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
+[sub_resource type="Resource" id="Resource_u8ayb"]
+script = ExtResource("38_gb1ci")
+_rate = 5.0
+metadata/_custom_type_script = "uid://c0payxn2218lk"
+
+[sub_resource type="Resource" id="Resource_gb1ci"]
+script = ExtResource("38_gb1ci")
+_moleNumber = 3
+_rate = 0.25
+metadata/_custom_type_script = "uid://c0payxn2218lk"
+
+[sub_resource type="Resource" id="Resource_t753w"]
+script = ExtResource("38_gb1ci")
+_moleNumber = 9
+_rate = 0.25
+metadata/_custom_type_script = "uid://c0payxn2218lk"
+
 [sub_resource type="Resource" id="Resource_1dyst"]
 script = ExtResource("35_rtikl")
-_wavesNumber = null
-_delayBetweenWaves = null
-_moleTime = null
-_healthMole = null
+_delayBetweenWaves = 3.0
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_mxo32")])
-_moleNumberRateType = null
-_moleNumberMin = null
-_moleNumberMax = null
+_moleNumberRateType = 1
+_moleNumberMax = 3
+_moleNumberRate = Array[ExtResource("38_gb1ci")]([SubResource("Resource_u8ayb"), SubResource("Resource_gb1ci"), SubResource("Resource_t753w")])
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [node name="MainGameScene" type="Node2D" unique_id=865383631]

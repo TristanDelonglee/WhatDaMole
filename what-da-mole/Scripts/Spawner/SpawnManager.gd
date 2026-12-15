@@ -37,9 +37,13 @@ func ProcessSpawn(delta: float):
 
 func ProcessWave():
 	var cellToSpawn: CellManager = null
-	for n in _beatList[_beatIndexCurrent]._moleNumber:
+	var moleNumber: int = _beatList[_beatIndexCurrent].GetMoleNumber()
+	for n in moleNumber:
 		print("spawn mole")
 		cellToSpawn = _grid.GetRandomEmptyCellCoord()
+		if cellToSpawn == null:
+			push_error("SpawnManager: cellToSpawn == null")
+			break
 		
 		var mole = GetRandomMole().instantiate()
 		mole.SetZIndex(cellToSpawn.z_index + _moleZindex) # Mole zindex setup during instantiation
@@ -50,7 +54,7 @@ func ProcessWave():
 	if (_remainWave <= 0):
 		_beatIndexCurrent += 1
 		# if more than last beat then endgame (win)
-		if (_beatIndexCurrent >= _beatList.size() - 1):
+		if (_beatIndexCurrent >= _beatList.size()):
 			_spawnEnabled = false
 			return
 	ResetCooldown()
