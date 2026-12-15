@@ -4,7 +4,7 @@ enum TimerTypes {REMAINING, ELAPSED}
 
 @export_category("References")
 @export var r_timerLabel: Label
-@export var r_globalTicketsLabel: Label
+@export var r_playerTicketsLabel: Label
 @export var r_playerPourcentageTicketsLabel: Label
 @export var r_playerPourcentageTicketsProgressBar: TextureProgressBar
 @export var r_endLabel: Label
@@ -13,14 +13,14 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var _timerType: TimerTypes
 
 func _ready() -> void:
-	if (r_globalTicketsLabel):
-		r_globalTicketsLabel.text = str(GameManager.GetGlobalTickets())
+	if (r_playerTicketsLabel):
+		r_playerTicketsLabel.text = str(GameManager._playerTickets)
 	if (r_playerPourcentageTicketsLabel && r_playerPourcentageTicketsProgressBar):
 		r_playerPourcentageTicketsLabel.text = str(100) + "%"
 		r_playerPourcentageTicketsProgressBar.value = 100
 	
 	GameManager.e_ticketUpdate.connect(_on_game_manager_e_ticket_update)
-	GameManager.e_endGame.connect(_on_game_manager_e_end_game)
+	GameManager.e_endGame.connect(EndGame)
 	pass
 
 func _process(delta: float) -> void:
@@ -36,19 +36,20 @@ func ProcessTimer():
 		r_timerLabel.text = str(snapped(GameManager._gameDurationCurrent, 0.001))
 	pass
 
-# events
-func _on_game_manager_e_ticket_update() -> void:
-	if (r_globalTicketsLabel):
-		r_globalTicketsLabel.text = str(GameManager._playerTickets)
-	if (r_playerPourcentageTicketsLabel):
-		@warning_ignore("integer_division")
-		var ticketPourcentageCompletion: float = (float((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 10))
-		r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
-		r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
-	pass
-
-func _on_game_manager_e_end_game() -> void:
+func EndGame() -> void:
 	# r_timerLabel.text = "end"
 	r_endLabel.visible = true
 	print("End game")
 	pass
+
+# events
+func _on_game_manager_e_ticket_update() -> void:
+	if (r_playerTicketsLabel):
+		r_playerTicketsLabel.text = str(GameManager._playerTickets)
+	if (r_playerPourcentageTicketsLabel):
+		@warning_ignore("integer_division")
+		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 10)
+		r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
+		r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
+	pass
+

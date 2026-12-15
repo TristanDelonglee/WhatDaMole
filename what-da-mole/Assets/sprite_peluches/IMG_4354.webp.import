@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://boa1s66tsp5m8"
-path="res://.godot/imported/target.png-fb899371cac90129c9aaee3feeb0f389.ctex"
+uid="uid://dt31bs5qvjcvi"
+path="res://.godot/imported/IMG_4354.webp-05766e17be6cb6478edc756426729022.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/target.png"
-dest_files=["res://.godot/imported/target.png-fb899371cac90129c9aaee3feeb0f389.ctex"]
+source_file="res://Assets/sprite_peluches/IMG_4354.webp"
+dest_files=["res://.godot/imported/IMG_4354.webp-05766e17be6cb6478edc756426729022.ctex"]
 
 [params]
 

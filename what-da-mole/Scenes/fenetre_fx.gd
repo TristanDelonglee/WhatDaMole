@@ -1,6 +1,7 @@
 extends Control
 
 @export var fx_array : Array[PackedScene]
+@export var screen_shake : ColorRect
 signal wrongtaupe
 
 func _ready() -> void:
@@ -21,5 +22,27 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == 1:
 			if event.pressed:
-				_playfx(0, get_viewport().get_mouse_position())
+				#_playfx(4, get_viewport().get_mouse_position())
+				#_smallshake()
+				pass
+	pass
+
+
+func _smallshake():
+	var tween = get_tree().create_tween()
+	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.1, 0.05)
+	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.0, 0.15)
+	pass
+
+func _mediumshake():
+	var tween = get_tree().create_tween()
+	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.1, 0.5)
+	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.0, 0.7)
+	pass
+	
+
+func _bigshake():
+	var tween = get_tree().create_tween()
+	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.5, 0.5)
+	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.0, 0.5)
 	pass

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b5uon08bxq3i3"]
 
 [ext_resource type="Script" uid="uid://jfjquibtc4bh" path="res://Scripts/Hammer/HammerManager.gd" id="1_tp1xr"]
-[ext_resource type="Texture2D" uid="uid://b5keupt1k56rv" path="res://Assets/Hammer.png" id="2_toass"]
-[ext_resource type="Texture2D" uid="uid://cilgqeqi24o61" path="res://Assets/Shadow.png" id="3_toass"]
+[ext_resource type="Texture2D" uid="uid://brkj3kcekt2wu" path="res://Assets/Marteau.png" id="2_toass"]
+[ext_resource type="Texture2D" uid="uid://dlkcea1dnrr7j" path="res://Assets/Marteau2.png" id="3_kouor"]
+[ext_resource type="Texture2D" uid="uid://4iowsg25vybl" path="res://Assets/ShadowSprite.png" id="3_toass"]
+[ext_resource type="PackedScene" uid="uid://3x17aqby167m" path="res://Prefabs/CircleBar.tscn" id="4_gwnge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oqj66"]
 
@@ -48,16 +50,16 @@ radius = 16.0
 
 [node name="HammerScene" type="Node2D" unique_id=1529440538]
 script = ExtResource("1_tp1xr")
-idle_offset = Vector2(90, -50)
-strike_duration = 0.25
-return_duration = 0.5
+idle_texture = ExtResource("2_toass")
+strike_texture = ExtResource("3_kouor")
+shadow_target_size = 3.0
+shadow_size_percent = 1.0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
 
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1355089078]
-z_index = 100
-rotation = -0.7853982
-scale = Vector2(0.1, 0.1)
+z_index = 1000
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_toass")
 
 [node name="Area2D" type="Area2D" parent="Pivot" unique_id=1459382726]
@@ -74,8 +76,15 @@ libraries/ = SubResource("AnimationLibrary_toass")
 [node name="Area2D" type="Area2D" parent="." unique_id=1866437712]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=250575795]
-z_index = 100
 shape = SubResource("CircleShape2D_n26dh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=2043668982]
+scale = Vector2(0.034, 0.034)
 texture = ExtResource("3_toass")
+
+[node name="ColorRect" parent="Area2D/CollisionShape2D/Sprite2D" unique_id=1929670746 instance=ExtResource("4_gwnge")]
+offset_top = -117.64706
+offset_right = 42.780746
+offset_bottom = -70.588234
+scale = Vector2(27.5, 13.75)
+mouse_filter = 2

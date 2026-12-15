@@ -49,8 +49,10 @@ func TicketGain(ticketAmount: int):
 	pass
 
 func EndGame():
-	# SoundPlayerManager.PlaySound(_victorySound)
-	# SoundPlayerManager.PlaySound(_defeatSound)
+	if(_ticketNumberCurrent <= 0):
+		SoundPlayerManager.PlaySound(_victorySound)
+	else:
+		SoundPlayerManager.PlaySound(_defeatSound)
 	e_endGame.emit()
 	pass
 
