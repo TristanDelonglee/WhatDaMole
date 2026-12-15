@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BeatData" format=3 uid="uid://c30o5tohvi507"]
+
+[ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="1_spyxn"]
+[ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="2_oeono"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="2_pvqdu"]
+[ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="3_pvqdu"]
+
+[sub_resource type="Resource" id="Resource_gb1ci"]
+script = ExtResource("1_spyxn")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[resource]
+script = ExtResource("3_pvqdu")
+_wavesNumber = 1
+_delayBetweenWaves = 5.0
+_moleTime = 0.0
+_moleComposition = Array[ExtResource("1_spyxn")]([SubResource("Resource_gb1ci")])
+_moleNumberMin = 0
+_moleNumberMax = 0
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"

@@ -40,6 +40,7 @@
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="38_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Scenes/hammerScene.tscn" id="38_rtikl"]
 [ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="38_u8ayb"]
+[ext_resource type="Resource" uid="uid://c30o5tohvi507" path="res://Data/Playtest_1/Pause_beat.tres" id="39_gb1ci"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
 shader = ExtResource("5_u8ayb")
@@ -130,6 +131,74 @@ _wavesNumber = 3
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_gb1ci")])
 _moleNumberMin = 2
 _moleNumberMax = 3
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_wg5sl"]
+script = ExtResource("36_u8ayb")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_oeono"]
+script = ExtResource("35_rtikl")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_wg5sl")])
+_moleNumberMin = 2
+_moleNumberMax = 3
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_0qxbg"]
+script = ExtResource("36_u8ayb")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_pvqdu"]
+script = ExtResource("35_rtikl")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_0qxbg")])
+_moleNumberMin = 3
+_moleNumberMax = 4
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_6rud6"]
+script = ExtResource("36_u8ayb")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_f8a0b"]
+script = ExtResource("35_rtikl")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_6rud6")])
+_moleNumberMin = 4
+_moleNumberMax = 6
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_1ulx3"]
+script = ExtResource("36_u8ayb")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_064k7"]
+script = ExtResource("35_rtikl")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_1ulx3")])
+_moleNumberMin = 5
+_moleNumberMax = 7
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_wnrib"]
+script = ExtResource("36_u8ayb")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_w68w4"]
+script = ExtResource("35_rtikl")
+_wavesNumber = 5
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_wnrib")])
+_moleNumberMin = 10
+_moleNumberMax = 15
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [node name="MainGameScene" type="Node2D" unique_id=865383631]
@@ -339,7 +408,7 @@ shadow_size_percent = 0.25
 
 [node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid") instance=ExtResource("38_u8ayb")]
 _grid = NodePath("../Grid")
-_beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w")])
+_beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), ExtResource("39_gb1ci"), SubResource("Resource_oeono"), ExtResource("39_gb1ci"), SubResource("Resource_pvqdu"), ExtResource("39_gb1ci"), SubResource("Resource_f8a0b"), ExtResource("39_gb1ci"), SubResource("Resource_064k7"), ExtResource("39_gb1ci"), SubResource("Resource_w68w4")])
 _spawnEnabled = true
 
 [node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel") instance=ExtResource("37_8iax6")]
