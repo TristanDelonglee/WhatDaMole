@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="2_pvqdu"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="3_pvqdu"]
 
-[sub_resource type="Resource" id="Resource_gb1ci"]
+[sub_resource type="Resource" id="Resource_1hbj2"]
 script = ExtResource("1_spyxn")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
@@ -14,7 +14,8 @@ script = ExtResource("3_pvqdu")
 _wavesNumber = 1
 _delayBetweenWaves = 5.0
 _moleTime = 0.0
-_moleComposition = Array[ExtResource("1_spyxn")]([SubResource("Resource_gb1ci")])
+_moleComposition = Array[ExtResource("1_spyxn")]([SubResource("Resource_1hbj2")])
 _moleNumberMin = 0
 _moleNumberMax = 0
+_beatGridGrowingType = 3
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
