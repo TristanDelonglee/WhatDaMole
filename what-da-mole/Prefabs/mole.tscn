@@ -139,6 +139,7 @@ _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
 _desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
+_ticketNumber = null
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1355600532]
 z_index = 2
