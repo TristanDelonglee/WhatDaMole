@@ -60,7 +60,7 @@ func ProcessDesappear(delta: float):
 
 func Die():
 	Anim.play("death")
-	%Fenetre_fx._face_hit()
+	get_parent().get_parent().get_parent().get_parent().get_node("%Fenetre_fx")._face_hit()
 	self.modulate = Color(669958)
 	GameManager.TicketGain(_ticketNumber)
 	SoundPlayerManager.PlaySound(_dieSound)
