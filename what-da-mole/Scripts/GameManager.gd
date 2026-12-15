@@ -2,7 +2,7 @@ extends Node
 
 
 @export_category("Game Parameters")
-@export var _GAME_DURATION: float = 1800
+@export var _GAME_DURATION: float = 400
 
 @export_category("Game Statistiques")
 @export var _TICKET_NUMBER: int = 50000
@@ -25,11 +25,14 @@ signal e_ticketUpdate
 signal e_endGame
 
 func _init() -> void:
-	_playerTickets = 0
+	pass
 
+func ready() -> void :
+	_playerTickets = 0
 	_ticketNumberCurrent = _TICKET_NUMBER
 	_gameDurationCurrent = _GAME_DURATION
 	pass
+
 
 func _process(delta: float) -> void:
 	_gameDurationCurrent -= delta
