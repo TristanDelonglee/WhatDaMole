@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://3x17aqby167m"]
+
+[ext_resource type="Shader" uid="uid://bko4pyfo42115" path="res://Scenes/circlebar.gdshader" id="1_k3tko"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gq8w2"]
+shader = ExtResource("1_k3tko")
+shader_parameter/progress = 1.0
+shader_parameter/ring_thickness = 0.1
+shader_parameter/ring_radius = 0.4
+shader_parameter/progress_color = Color(1, 0.5, 1, 1)
+shader_parameter/background_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/gradient_color = Color(0.5, 0.2, 1, 1)
+shader_parameter/smoothness = 0.01
+shader_parameter/gradient_strength = 0.5
+shader_parameter/use_gradient = true
+shader_parameter/rotation_offset = 0.0
+
+[node name="ColorRect" type="ColorRect" unique_id=1929670746]
+material = SubResource("ShaderMaterial_gq8w2")
+offset_left = 142.0
+offset_top = 42.0
+offset_right = 182.0
+offset_bottom = 82.0
+scale = Vector2(1, 0.5)
