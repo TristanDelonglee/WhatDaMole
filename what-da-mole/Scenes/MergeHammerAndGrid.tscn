@@ -32,6 +32,7 @@ position = Vector2(990, 513)
 script = ExtResource("2_kpswo")
 _GRID = NodePath("../Grid")
 _spawnCooldown = 0.5
+_spawnNumber = 2
 _spawnEnabled = true
 
 [node name="GameUIManager" type="Node" parent="." unique_id=1630359799 node_paths=PackedStringArray("r_timerLabel", "r_globalTicketsLabel", "r_playerTicketsLabel")]
