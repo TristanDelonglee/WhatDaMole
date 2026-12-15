@@ -16,8 +16,8 @@ func _ready() -> void:
 	if (r_globalTicketsLabel):
 		r_globalTicketsLabel.text = str(GameManager.GetGlobalTickets())
 	if (r_playerPourcentageTicketsLabel && r_playerPourcentageTicketsProgressBar):
-		r_playerPourcentageTicketsLabel.text = str(0) + "%"
-		r_playerPourcentageTicketsProgressBar.value = 0
+		r_playerPourcentageTicketsLabel.text = str(100) + "%"
+		r_playerPourcentageTicketsProgressBar.value = 100
 	
 	GameManager.e_ticketUpdate.connect(_on_game_manager_e_ticket_update)
 	GameManager.e_endGame.connect(_on_game_manager_e_end_game)
@@ -39,10 +39,10 @@ func ProcessTimer():
 # events
 func _on_game_manager_e_ticket_update() -> void:
 	if (r_globalTicketsLabel):
-		r_globalTicketsLabel.text = str(GameManager.GetGlobalTickets())
+		r_globalTicketsLabel.text = str(GameManager._playerTickets)
 	if (r_playerPourcentageTicketsLabel):
 		@warning_ignore("integer_division")
-		var ticketPourcentageCompletion: float = (float(GameManager._playerTickets) / float(GameManager._TICKET_NUMBER)) * 100
+		var ticketPourcentageCompletion: float = (float((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 10))
 		r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
 		r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
 	pass
