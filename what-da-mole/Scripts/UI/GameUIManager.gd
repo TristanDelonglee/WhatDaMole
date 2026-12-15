@@ -7,6 +7,7 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var r_globalTicketsLabel: Label
 @export var r_playerPourcentageTicketsLabel: Label
 @export var r_playerPourcentageTicketsProgressBar: TextureProgressBar
+@export var r_endLabel: Label
 
 @export_category("UI Parameters")
 @export var _timerType: TimerTypes
@@ -47,5 +48,7 @@ func _on_game_manager_e_ticket_update() -> void:
 	pass
 
 func _on_game_manager_e_end_game() -> void:
-	r_timerLabel.text = "end"
+	# r_timerLabel.text = "end"
+	r_endLabel.visible = true
+	print("End game")
 	pass
