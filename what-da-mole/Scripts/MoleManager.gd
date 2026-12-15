@@ -1,6 +1,9 @@
 extends Node2D
 class_name MoleManager
 
+@export_category("Child node")
+@export var Anim: AnimationPlayer
+
 @export_category("Sounds")
 @export var _appearSound: SoundData
 @export var _desappearSound: SoundData
@@ -9,7 +12,7 @@ class_name MoleManager
 
 @export_category("Mole Parameters")
 @export_range(0.5, 5, 0.1) var _lifeCooldown: float = 1.0
-@export_range(0.1, 1, 0.05) var _desappearCooldown: float = 0.3
+@export_range(0.1, 1, 0.05) var _desappearCooldown: float = 0.1
 @export var _positionOffset: Vector2 = Vector2(0, -1)
 @export var _ticketNumber: int = 1
 
@@ -21,6 +24,7 @@ var _lifeCooldownStarted: bool = false
 func _ready() -> void:
 	_lifeCooldownCurrent = _lifeCooldown
 	_desappearCooldownCurrent = _desappearCooldown
+	Anim.play("spawn")
 	SoundPlayerManager.PlaySound(_appearSound)
 	pass
 
@@ -45,6 +49,7 @@ func ProcessDesappear(delta: float):
 
 	if(_desappearCooldownCurrent < 0):
 		SoundPlayerManager.PlaySound(_dieSound)
+		Anim.plat("death")
 		self.queue_free()
 	pass
 

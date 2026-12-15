@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://bf4yo2myssxid" path="res://Scripts/MoleManager.gd" id="1_u6efl"]
 [ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="2_4aqsr"]
 [ext_resource type="AudioStream" uid="uid://cken8esyvr6hx" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS.wav" id="2_4v632"]
-[ext_resource type="Texture2D" uid="uid://byavxycy6jcni" path="res://Assets/mole.jpg" id="2_gxdv5"]
 [ext_resource type="AudioStream" uid="uid://um8nl06k61jv" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_1.wav" id="2_sxbte"]
 [ext_resource type="AudioStream" uid="uid://bo00sg4r62end" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_2.wav" id="3_4v632"]
 [ext_resource type="AudioStream" uid="uid://6w4qhv3vk2ns" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_3.wav" id="4_x4nw8"]
 [ext_resource type="AudioStream" uid="uid://dahh7a82pfyru" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_4.wav" id="5_eopuq"]
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
+[ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="9_4v632"]
 
 [sub_resource type="Resource" id="Resource_3nbxp"]
 script = ExtResource("2_4aqsr")
@@ -29,8 +29,99 @@ metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
 size = Vector2(9.895, 10)
 
-[node name="Mole" type="Node2D" unique_id=935970459]
+[sub_resource type="Animation" id="Animation_4v632"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -0.25)]
+}
+
+[sub_resource type="Animation" id="Animation_eopuq"]
+resource_name = "death"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -0.25), Vector2(0, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1.5), Vector2(1.8, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_x4nw8"]
+resource_name = "spawn"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.26666668, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.3, 0.2), Vector2(0.75, 1.75), Vector2(1.5, 1), Vector2(1, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.26666668, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0.5), Vector2(0, -1), Vector2(0, 0), Vector2(0, -0.25)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eopuq"]
+_data = {
+&"RESET": SubResource("Animation_4v632"),
+&"death": SubResource("Animation_eopuq"),
+&"spawn": SubResource("Animation_x4nw8")
+}
+
+[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
 script = ExtResource("1_u6efl")
+Anim = NodePath("AnimationPlayer")
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
@@ -42,7 +133,7 @@ position = Vector2(0, -0.25)
 rotation = 3.1415927
 scale = Vector2(1, 1.5)
 mesh = SubResource("QuadMesh_6rrw4")
-texture = ExtResource("2_gxdv5")
+texture = ExtResource("9_4v632")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="MeshInstance2D" unique_id=193070032]
 position = Vector2(0, 0.5)
@@ -52,5 +143,8 @@ input_pickable = true
 position = Vector2(0, -0.5)
 scale = Vector2(0.1, 0.10000001)
 shape = SubResource("RectangleShape2D_5djgr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=309058983]
+libraries/ = SubResource("AnimationLibrary_eopuq")
 
 [connection signal="input_event" from="MeshInstance2D/StaticBody2D" to="." method="_on_static_body_2d_input_event"]
