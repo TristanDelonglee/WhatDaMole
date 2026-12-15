@@ -288,13 +288,10 @@ return_duration = 0.0
 [node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_GRID") instance=ExtResource("38_u8ayb")]
 _GRID = NodePath("../Grid")
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_globalTicketsLabel") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_globalTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar") instance=ExtResource("37_8iax6")]
 r_globalTicketsLabel = NodePath("../Decors/Control/MerchandTicketLabel")
+r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/Label")
+r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 
-[node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("r_rowTab", "r_cellsTab") instance=ExtResource("38_8iax6")]
+[node name="Grid" parent="." unique_id=14147166 instance=ExtResource("38_8iax6")]
 position = Vector2(821, 734)
-r_rowTab = [NodePath("Cells/Row1"), NodePath("Cells/Row2"), NodePath("Cells/Row3"), NodePath("Cells/Row4"), NodePath("Cells/Row5"), NodePath("Cells/Row6"), null]
-r_cellsTab = [NodePath("Cells/Row1/Cell_1_1"), NodePath("Cells/Row1/Cell_1_2"), NodePath("Cells/Row1/Cell_1_3"), NodePath("Cells/Row1/Cell_1_4"), NodePath("Cells/Row1/Cell_1_5"), NodePath("Cells/Row1/Cell_1_6"), NodePath("Cells/Row1/Cell_1_7"), NodePath("Cells/Row2/Cell_2_1"), NodePath("Cells/Row2/Cell_2_2"), NodePath("Cells/Row2/Cell_2_3"), NodePath("Cells/Row2/Cell_2_4"), NodePath("Cells/Row2/Cell_2_5"), NodePath("Cells/Row2/Cell_2_6"), NodePath("Cells/Row2/Cell_2_7"), NodePath("Cells/Row3/Cell_3_1"), NodePath("Cells/Row3/Cell_3_2"), NodePath("Cells/Row3/Cell_3_3"), NodePath("Cells/Row3/Cell_3_4"), NodePath("Cells/Row3/Cell_3_5"), NodePath("Cells/Row3/Cell_3_6"), NodePath("Cells/Row3/Cell_3_7"), NodePath("Cells/Row4/Cell_4_1"), NodePath("Cells/Row4/Cell_4_2"), NodePath("Cells/Row4/Cell_4_3"), NodePath("Cells/Row4/Cell_4_4"), NodePath("Cells/Row4/Cell_4_5"), NodePath("Cells/Row4/Cell_4_6"), NodePath("Cells/Row4/Cell_4_7"), NodePath("Cells/Row5/Cell_5_1"), NodePath("Cells/Row5/Cell_5_2"), NodePath("Cells/Row5/Cell_5_3"), NodePath("Cells/Row5/Cell_5_4"), NodePath("Cells/Row5/Cell_5_5"), NodePath("Cells/Row5/Cell_5_6"), NodePath("Cells/Row5/Cell_5_7"), NodePath("Cells/Row6/Cell_6_1"), NodePath("Cells/Row6/Cell_6_2"), NodePath("Cells/Row6/Cell_6_3"), NodePath("Cells/Row6/Cell_6_4"), NodePath("Cells/Row6/Cell_6_5"), NodePath("Cells/Row6/Cell_6_6"), NodePath("Cells/Row6/Cell_6_7"), null, null, null, null, null, null, null]
-_rowsNumberMax = 7
-_columnsNumberMax = 7
-_cellGap = Vector2(0, 0)
