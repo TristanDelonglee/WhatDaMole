@@ -17,6 +17,7 @@ var _isDead: bool = false
 var _desappearCooldownCurrent: float
 var _lifeCooldownCurrent: float
 var _lifeCooldownStarted: bool = false
+var _healthPoints: int = 1
 
 func _ready() -> void:
 	_lifeCooldownCurrent = _lifeCooldown
@@ -56,6 +57,11 @@ func Die():
 
 func StartCooldown():
 	_lifeCooldownStarted = true
+	pass
+
+func SetupStats(time: float, health: int):
+	_lifeCooldown = time
+	_healthPoints = health
 	pass
 
 # Getter / Setter

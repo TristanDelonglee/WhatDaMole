@@ -32,8 +32,12 @@ var _generateGridButton = GenerateGrid
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if not Engine.is_editor_hint():
+		for cell in r_cellsTab:
+			if not cell.e_moleRemoved.is_connected(_on_cell_mole_removed):
+				cell.e_moleRemoved.connect(_on_cell_mole_removed)
 		UpdateEnabledCells()
 	pass
+
 
 func IncreaseGridSize(column: bool, row: bool) -> void:
 	if (column && _columnsNumberCurrent < _columnsNumberMax):
@@ -46,10 +50,13 @@ func IncreaseGridSize(column: bool, row: bool) -> void:
 
 # Return cell to be use by spawner to create Mole in it
 func GetRandomEmptyCellCoord() -> CellManager:
-	var enabledCellsTabSize = r_enabledCellsTab.size()
-	var random: int = r_randomGenerator.randi_range(0, enabledCellsTabSize - 1)
+	if r_enabledCellsTab.is_empty():
+		return null
 
-	return r_enabledCellsTab[random]
+	var random: int = r_randomGenerator.randi_range(0, r_enabledCellsTab.size() - 1)
+	var spawnCell: CellManager = r_enabledCellsTab[random]
+	r_enabledCellsTab.remove_at(random)
+	return spawnCell
 
 func UpdateEnabledCells() -> void:
 	r_enabledCellsTab.clear()
@@ -80,7 +87,7 @@ func UpdateEnabledCells() -> void:
 		var cell := r_cellsTab[index]
 		cell.SetActive(isActive)
 
-		if isActive:
+		if isActive and not cell.HasMole():
 			r_enabledCellsTab.append(cell)
 	pass
 
@@ -164,3 +171,7 @@ func _on_increase_all_button_button_down() -> void:
 	IncreaseGridSize(true, true)
 	print("IncreaseGridSize both")
 	pass
+
+func _on_cell_mole_removed(cell: CellManager) -> void:
+	if not r_enabledCellsTab.has(cell):
+		r_enabledCellsTab.append(cell)
