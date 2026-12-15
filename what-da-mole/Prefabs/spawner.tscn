@@ -1,8 +1,42 @@
 [gd_scene format=3 uid="uid://be8nrnt7rhy7j"]
 
 [ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/Spawner/SpawnManager.gd" id="1_ib8e4"]
+[ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="2_kmeaq"]
+[ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="3_i7cdh"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="4_fasam"]
+[ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="5_xvt05"]
 
-[node name="Spawner" type="Node" unique_id=755214594]
+[sub_resource type="Resource" id="Resource_gb1ci"]
+script = ExtResource("3_i7cdh")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_aqfs2"]
+script = ExtResource("5_xvt05")
+_rate = 0.5
+metadata/_custom_type_script = "uid://c0payxn2218lk"
+
+[sub_resource type="Resource" id="Resource_7jrwu"]
+script = ExtResource("5_xvt05")
+_moleNumber = 3
+_rate = 0.25
+metadata/_custom_type_script = "uid://c0payxn2218lk"
+
+[sub_resource type="Resource" id="Resource_ira6x"]
+script = ExtResource("5_xvt05")
+_moleNumber = 8
+_rate = 0.25
+metadata/_custom_type_script = "uid://c0payxn2218lk"
+
+[sub_resource type="Resource" id="Resource_u8ayb"]
+script = ExtResource("2_kmeaq")
+_delayBetweenWaves = 3.0
+_moleComposition = Array[ExtResource("3_i7cdh")]([SubResource("Resource_gb1ci")])
+_moleNumberRateType = 1
+_moleNumberMax = 3
+_moleNumberRate = Array[ExtResource("5_xvt05")]([SubResource("Resource_aqfs2"), SubResource("Resource_7jrwu"), SubResource("Resource_ira6x")])
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[node name="Spawner" type="Node" unique_id=502847682 node_paths=PackedStringArray("_grid")]
 script = ExtResource("1_ib8e4")
-_spawnCooldown = 0.5
-_spawnEnabled = true
+_grid = NodePath("")
+_beatList = Array[ExtResource("2_kmeaq")]([SubResource("Resource_u8ayb")])
