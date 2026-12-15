@@ -2,6 +2,10 @@
 extends Node2D
 class_name GridManager
 
+@export_category("Nodes")
+@export var MainGameScene : Node2D
+
+
 @export_category("References")
 @export var r_rowTab: Array[Node2D] = []
 @export var r_cellsTab: Array[CellManager]

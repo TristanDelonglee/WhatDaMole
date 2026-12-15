@@ -21,5 +21,5 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == 1:
 			if event.pressed:
-				_playfx(0, get_viewport().get_mouse_position())
+				_playfx(4, get_viewport().get_mouse_position())
 	pass
