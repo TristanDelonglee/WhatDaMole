@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://b5uon08bxq3i3"]
 
 [ext_resource type="Script" uid="uid://jfjquibtc4bh" path="res://Scripts/Hammer/HammerManager.gd" id="1_tp1xr"]
-[ext_resource type="Texture2D" uid="uid://b5keupt1k56rv" path="res://Assets/Hammer.png" id="2_toass"]
-[ext_resource type="Texture2D" uid="uid://cilgqeqi24o61" path="res://Assets/Shadow.png" id="3_toass"]
+[ext_resource type="Texture2D" uid="uid://brkj3kcekt2wu" path="res://Assets/Marteau.png" id="2_toass"]
+[ext_resource type="Texture2D" uid="uid://jrr4r2pqek8a" path="res://Assets/ShadowSprite.png" id="3_toass"]
+[ext_resource type="PackedScene" uid="uid://3x17aqby167m" path="res://Prefabs/CircleBar.tscn" id="4_gwnge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oqj66"]
 
@@ -79,3 +80,9 @@ shape = SubResource("CircleShape2D_n26dh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=2043668982]
 texture = ExtResource("3_toass")
+
+[node name="ColorRect" parent="Area2D/CollisionShape2D/Sprite2D" unique_id=1929670746 instance=ExtResource("4_gwnge")]
+offset_left = -19.0
+offset_top = -9.0
+offset_right = 21.0
+offset_bottom = 31.0
