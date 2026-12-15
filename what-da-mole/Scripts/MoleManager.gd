@@ -50,7 +50,7 @@ func ProcessDesappear(delta: float):
 
 	if (_desappearCooldownCurrent < 0):
 		SoundPlayerManager.PlaySound(_dieSound)
-		Anim.play("death")
+		Anim.play("death")e
 		self.queue_free()
 	pass
 
