@@ -41,8 +41,99 @@ shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
 size = Vector2(10000, 11000)
 
-[node name="Mole" type="Node2D" unique_id=935970459]
+[sub_resource type="Animation" id="Animation_imh38"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Alien:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -42)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Alien:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.15, 0.15)]
+}
+
+[sub_resource type="Animation" id="Animation_eopuq"]
+resource_name = "death"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Alien:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -42), Vector2(0, -15.125)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Alien:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.15, 0.15), Vector2(0.5, 0.05)]
+}
+
+[sub_resource type="Animation" id="Animation_x4nw8"]
+resource_name = "spawn"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Alien:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20014301, 0.2417682, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -7), Vector2(0, -78.215), Vector2(0, -23.875), Vector2(0, -42)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Alien:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.20014301, 0.2417682, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.03), Vector2(0.08, 0.25), Vector2(0.2, 0.08), Vector2(0.15, 0.15)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eopuq"]
+_data = {
+&"RESET": SubResource("Animation_imh38"),
+&"death": SubResource("Animation_eopuq"),
+&"spawn": SubResource("Animation_x4nw8")
+}
+
+[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
 script = ExtResource("1_u6efl")
+Anim = NodePath("AnimationPlayer")
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
@@ -64,5 +155,8 @@ input_pickable = true
 position = Vector2(-11.111103, 96.29645)
 scale = Vector2(0.100000046, 0.10000005)
 shape = SubResource("RectangleShape2D_5djgr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=5351202]
+libraries/ = SubResource("AnimationLibrary_eopuq")
 
 [connection signal="input_event" from="Alien/StaticBody2D" to="." method="_on_static_body_2d_input_event"]
