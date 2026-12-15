@@ -54,7 +54,6 @@ func ProcessDesappear(delta: float):
 	self.modulate = Color(1, 1, 1, _desappearCooldownCurrent / _desappearCooldown)
 
 	if (_desappearCooldownCurrent < 0):
-		SoundPlayerManager.PlaySound(_dieSound)
 		Anim.play("death")
 		self.queue_free()
 	pass
@@ -64,6 +63,7 @@ func Die():
 	%Fenetre_fx._face_hit()
 	self.modulate = Color(669958)
 	GameManager.TicketGain(_ticketNumber)
+	SoundPlayerManager.PlaySound(_dieSound)
 	_isDead = true
 	pass
 
