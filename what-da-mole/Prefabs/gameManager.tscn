@@ -1,8 +1,31 @@
 [gd_scene format=3 uid="uid://bo3ciey2gjv61"]
 
 [ext_resource type="Script" uid="uid://c011gxqn4ij72" path="res://Scripts/GameManager.gd" id="1_1smtt"]
+[ext_resource type="AudioStream" uid="uid://dmoqnh5abl2mo" path="res://Assets/Sounds/UI/UI_TICKET_GAIN_1.wav" id="2_5apnv"]
+[ext_resource type="AudioStream" uid="uid://blxk60n0onjy7" path="res://Assets/Sounds/UI/UI_TICKET_GAIN_2.wav" id="3_xv8xk"]
+[ext_resource type="AudioStream" uid="uid://dfeiummkfdyt8" path="res://Assets/Sounds/UI/UI_TICKET_GAIN_3.wav" id="4_w3k11"]
+[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="5_v0eob"]
+[ext_resource type="AudioStream" uid="uid://dlb6ahcynqrac" path="res://Assets/Sounds/UI/UI_VICTORY.wav" id="6_eabef"]
+[ext_resource type="AudioStream" uid="uid://pcet3jrrp0tp" path="res://Assets/Sounds/UI/UI_DEFEAT.wav" id="7_ux4wm"]
 
-[node name="GameManager" type="Node" unique_id=1314821280 node_paths=PackedStringArray("_GRID", "_SPAWNER")]
+[sub_resource type="Resource" id="Resource_7lioe"]
+script = ExtResource("5_v0eob")
+_sounds = Array[AudioStream]([ExtResource("2_5apnv"), ExtResource("3_xv8xk"), ExtResource("4_w3k11")])
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[sub_resource type="Resource" id="Resource_y7h2o"]
+script = ExtResource("5_v0eob")
+_sounds = Array[AudioStream]([ExtResource("6_eabef")])
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[sub_resource type="Resource" id="Resource_yv17f"]
+script = ExtResource("5_v0eob")
+_sounds = Array[AudioStream]([ExtResource("7_ux4wm")])
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[node name="GameManager" type="Node" unique_id=1314821280]
 script = ExtResource("1_1smtt")
-_GRID = NodePath("")
-_SPAWNER = NodePath("")
+_TICKET_NUMBER = 5000
+_ticketGainSound = SubResource("Resource_7lioe")
+_victorySound = SubResource("Resource_y7h2o")
+_defeatSound = SubResource("Resource_yv17f")
