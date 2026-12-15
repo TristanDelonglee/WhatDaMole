@@ -50,6 +50,7 @@ func ProcessWave():
 		mole.SetupStats(_beatList[_beatIndexCurrent]._moleTime, _beatList[_beatIndexCurrent]._healthMole)
 		cellToSpawn.SetMole(mole)
 
+	print("beat index" + str(_beatIndexCurrent))
 	_remainWave -= 1
 	if (_remainWave <= 0):
 		_beatIndexCurrent += 1
@@ -57,6 +58,8 @@ func ProcessWave():
 		if (_beatIndexCurrent >= _beatList.size()):
 			_spawnEnabled = false
 			return
+		_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
+		
 	ResetCooldown()
 	pass
 
