@@ -1,8 +1,11 @@
 extends Control
 
 @export var fx_array : Array[PackedScene]
+@export var faces : Array[CompressedTexture2D]
 @export var screen_shake : ColorRect
+@export var shop_face : Sprite2D
 signal wrongtaupe
+
 
 func _ready() -> void:
 
@@ -45,4 +48,12 @@ func _bigshake():
 	var tween = get_tree().create_tween()
 	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.5, 0.5)
 	tween.tween_property(screen_shake.material, 'shader_parameter/ShakeStrength', 0.0, 0.5)
+	pass
+
+func _face_hit():
+	
+	shop_face.texture = faces[1]
+	var tween = get_tree().create_tween()
+	tween.tween_property(shop_face, 'texture', faces[0], 0.7)
+	
 	pass

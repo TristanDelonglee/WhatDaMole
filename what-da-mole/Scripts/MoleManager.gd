@@ -61,6 +61,7 @@ func ProcessDesappear(delta: float):
 
 func Die():
 	Anim.play("death")
+	%Fenetre_fx._face_hit()
 	self.modulate = Color(669958)
 	GameManager.TicketGain(_ticketNumber)
 	_isDead = true
