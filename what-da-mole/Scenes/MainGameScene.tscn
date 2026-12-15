@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://yh18w4mqkysr" path="res://Assets/Sprite_enviro/IMG_4303.webp" id="1_cfpa1"]
 [ext_resource type="Texture2D" uid="uid://3j6ar66qq43l" path="res://Assets/Sprite_enviro/placeholder_shop-bocal.png" id="2_oev7u"]
+[ext_resource type="Texture2D" uid="uid://cklapol4401od" path="res://Assets/Sprite_enviro/BG_bocal.png" id="3_bv0vi"]
 [ext_resource type="Texture2D" uid="uid://1wtbyoctksbb" path="res://Assets/Sprite_enviro/combojauge.png" id="3_udpgo"]
 [ext_resource type="Script" uid="uid://c7dkq5q2cuarg" path="res://Scripts/Pi/visage_ovni.gd" id="4_rtikl"]
+[ext_resource type="Texture2D" uid="uid://d06n7pejgisf5" path="res://Assets/Sprite_enviro/tas_ticket.png" id="4_yc23p"]
 [ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Assets/shaders/Panning.gdshader" id="5_u8ayb"]
 [ext_resource type="Texture2D" uid="uid://dyb2sx2hn5hi8" path="res://Assets/Sprite_enviro/texture_visage_ovni.png" id="6_gb1ci"]
 [ext_resource type="Texture2D" uid="uid://b3tlt8wprvcur" path="res://Assets/Sprite_enviro/texture_visage_ovni_light.png" id="7_mxo32"]
@@ -129,6 +131,24 @@ texture = ExtResource("1_cfpa1")
 visible = false
 position = Vector2(1766, 602)
 texture = ExtResource("2_oev7u")
+
+[node name="Bocal_bg" type="Sprite2D" parent="Decors" unique_id=1295024408]
+self_modulate = Color(1, 1, 1, 0.59607846)
+position = Vector2(1707, 218)
+texture = ExtResource("3_bv0vi")
+
+[node name="Bocal_bg3" type="Sprite2D" parent="Decors/Bocal_bg" unique_id=1907748043]
+clip_children = 1
+texture = ExtResource("3_bv0vi")
+
+[node name="Ticket_tas" type="Sprite2D" parent="Decors/Bocal_bg/Bocal_bg3" unique_id=810548190]
+position = Vector2(6, 285)
+texture = ExtResource("4_yc23p")
+
+[node name="Bocal_bg2" type="Sprite2D" parent="Decors" unique_id=1514213586]
+self_modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(1707, 218)
+texture = ExtResource("3_bv0vi")
 
 [node name="jaugecomboBG" type="Sprite2D" parent="Decors" unique_id=853742107]
 position = Vector2(747, 660)
@@ -266,11 +286,14 @@ offset_right = 1837.335
 offset_bottom = 325.9053
 
 [node name="PlayerTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
+modulate = Color(1, 0.7921569, 0.34901962, 0.6862745)
 layout_mode = 0
-offset_left = 4.665039
-offset_top = 66.08
-offset_right = 225.66504
-offset_bottom = 150.095
+offset_left = -46.33496
+offset_top = -5.904999
+offset_right = 174.66504
+offset_bottom = 78.11
+theme_override_colors/font_color = Color(1, 0.69803923, 0.40784314, 1)
+theme_override_fonts/font = ExtResource("12_udpgo")
 text = "0"
 label_settings = SubResource("LabelSettings_cfpa1")
 horizontal_alignment = 1
@@ -302,11 +325,12 @@ _grid = NodePath("../Grid")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w")])
 _spawnEnabled = true
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket") instance=ExtResource("37_8iax6")]
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/Label")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 r_endLabel = NodePath("../Decors/Control/EndLabel")
+tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(779, 736)

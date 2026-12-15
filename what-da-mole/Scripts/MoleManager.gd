@@ -60,6 +60,7 @@ func ProcessDesappear(delta: float):
 
 func Die():
 	Anim.play("death")
+	get_parent().get_parent().get_parent().get_parent().get_node("%Fenetre_fx")._playfx(13, self.global_position)
 	get_parent().get_parent().get_parent().get_parent().get_node("%Fenetre_fx")._face_hit()
 	self.modulate = Color(669958)
 	GameManager.TicketGain(_ticketNumber)
