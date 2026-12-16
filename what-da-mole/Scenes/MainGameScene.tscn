@@ -316,7 +316,7 @@ _spawner = NodePath("../../../Spawner")
 [node name="ShopSlot1" parent="Decors/Shop" unique_id=880955580 instance=ExtResource("28_slot")]
 position = Vector2(1665, 621)
 input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("32_grid"), ExtResource("32_grid"), ExtResource("32_grid")])
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("30_dmg"), ExtResource("32_grid"), ExtResource("32_grid")])
 _labelOffset = Vector2(97.55, 0)
 _colisionOffset = Vector2(7.315, 6.475)
 mirror_sprite_label = true

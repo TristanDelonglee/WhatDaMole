@@ -26,4 +26,5 @@ script = ExtResource("4_qotf7")
 _displayName = "Hammer Upgrade"
 _description = "Upgrade hammer."
 _icon = ExtResource("3_i7sci")
+_price = 2
 _effects = Array[ExtResource("1_3m183")]([SubResource("Resource_damage"), SubResource("Resource_oev7u"), SubResource("Resource_8iax6")])
