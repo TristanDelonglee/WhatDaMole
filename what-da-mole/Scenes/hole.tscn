@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cquuy6lo6evjw"]
+
+[ext_resource type="Texture2D" uid="uid://budfrmixsbq0c" path="res://Assets/Sprite_enviro/trou_arriere.png" id="1_i6jlm"]
+[ext_resource type="Texture2D" uid="uid://buby5wux2nugj" path="res://Assets/Sprite_enviro/trou_avant.png" id="2_ra8eo"]
+
+[node name="Hole" type="Node2D" unique_id=340740795]
+
+[node name="trou_arriere2" type="Sprite2D" parent="." unique_id=371934775]
+z_index = 1
+texture = ExtResource("1_i6jlm")
+
+[node name="trou_avant2" type="Sprite2D" parent="." unique_id=951945112]
+z_index = 4
+texture = ExtResource("2_ra8eo")

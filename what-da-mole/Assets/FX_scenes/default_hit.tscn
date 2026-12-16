@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bw5ardoyx1gwk"]
 
-[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scenes/Particle_parents.gd" id="1_rqybd"]
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="1_rqybd"]
 [ext_resource type="PackedScene" uid="uid://461wjhxjamk" path="res://Assets/FX_scenes/poussiere.tscn" id="2_v4byu"]
 [ext_resource type="Texture2D" uid="uid://d0pg3objvi4tx" path="res://Assets/FX_Texture/FX_Texture_taupe/Star.png" id="3_2xjqh"]
 
@@ -42,12 +42,15 @@ turbulence_enabled = true
 turbulence_noise_strength = 10.23
 
 [node name="Default_hit" type="Node2D" unique_id=1393542520 node_paths=PackedStringArray("emitters")]
+z_index = 5
 script = ExtResource("1_rqybd")
 emitters = [NodePath("Poussiere"), NodePath("Poussiere2")]
 
 [node name="Poussiere" parent="." unique_id=768686855 instance=ExtResource("2_v4byu")]
+z_index = 10
 
 [node name="Poussiere2" type="GPUParticles2D" parent="." unique_id=484350761]
+z_index = 10
 material = SubResource("CanvasItemMaterial_107xw")
 emitting = false
 amount = 3
