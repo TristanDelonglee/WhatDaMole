@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="1_2u588"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="2_gt5si"]
 [ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="2_nnoyf"]
+[ext_resource type="Texture2D" uid="uid://bndkaq7g41vrx" path="res://Assets/sprite_peluches/IMG_4345.webp" id="3_hb3yb"]
 
 [sub_resource type="Resource" id="Resource_mxo32"]
 script = ExtResource("2_nnoyf")
@@ -14,6 +15,7 @@ metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 script = ExtResource("2_gt5si")
 _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
+_icon = ExtResource("3_hb3yb")
 _price = 700
 _effects = Array[ExtResource("1_2u588")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
