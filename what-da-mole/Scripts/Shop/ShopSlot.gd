@@ -29,6 +29,11 @@ signal e_slotClicked(slot: ShopSlot)
 		_colisionOffset = value
 		if (_collisionShape):
 			_collisionShape.position = _colisionOffset
+@export var _colisionScaleOffset: Vector2 = Vector2(0, 0):
+	set(value):
+		_colisionScaleOffset = value
+		if (_collisionShape):
+			_collisionShape.scale = _colisionScaleOffset
 
 @export var mirror_sprite_label: bool = false:
 	set(value):
