@@ -260,8 +260,47 @@ text = "64%"
 
 [node name="Texture2" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1266133534]
 material = SubResource("ShaderMaterial_w0j25")
-position = Vector2(7, 2)
+position = Vector2(-5.5088196, 2)
+scale = Vector2(1.0284615, 1)
 texture = ExtResource("12_0qxbg")
+
+[node name="Shop" type="Node2D" parent="Decors" unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager")]
+z_index = 50
+script = ExtResource("27_1hbj2")
+_slots = [null, null]
+_eventManager = NodePath("ShopEventManager")
+
+[node name="ShopEventManager" type="Node" parent="Decors/Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
+script = ExtResource("27_event")
+_hammer = NodePath("../../../HammerScene")
+_grid = NodePath("../../../Grid")
+_spawner = NodePath("../../../Spawner")
+
+[node name="ShopSlot1" parent="Decors/Shop" unique_id=880955580 instance=ExtResource("28_slot")]
+position = Vector2(1665, 621)
+input_pickable = true
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("32_grid"), ExtResource("32_grid"), ExtResource("32_grid")])
+_labelOffset = Vector2(97.55, 0)
+_colisionOffset = Vector2(7.315, 6.475)
+mirror_sprite_label = true
+_label_content_Offset = Vector2(-57.1, -56.355)
+
+[node name="ShopSlot2" parent="Decors/Shop" unique_id=748898348 instance=ExtResource("28_slot")]
+position = Vector2(1834, 805)
+input_pickable = true
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), ExtResource("30_dmg"), ExtResource("32_grid")])
+_labelOffset = Vector2(-163.515, 0)
+_colisionOffset = Vector2(-11.635, -2.3)
+_label_content_Offset = Vector2(-94.4, -56.965)
+
+[node name="ShopSlot3" parent="Decors/Shop" unique_id=187761044 instance=ExtResource("28_slot")]
+position = Vector2(1666, 978)
+input_pickable = true
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), ExtResource("33_spawn"), ExtResource("30_dmg")])
+_labelOffset = Vector2(88.59, 0)
+_colisionOffset = Vector2(-1.15, 1.305)
+mirror_sprite_label = true
+_label_content_Offset = Vector2(-44.565, -54.775)
 
 [node name="Machine" type="Sprite2D" parent="Decors" unique_id=1552261132]
 position = Vector2(966, 552)
@@ -317,10 +356,11 @@ offset_bottom = 69.095
 text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
 
-[node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face") instance=ExtResource("18_5t7ax")]
+[node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop") instance=ExtResource("18_5t7ax")]
 unique_name_in_owner = true
 faces = Array[CompressedTexture2D]([ExtResource("8_t753w"), ExtResource("20_a54ei"), ExtResource("21_1hbj2"), ExtResource("22_1hbj2")])
 shop_face = NodePath("../Decors/VisageOvni/Visage")
+shop = NodePath("../Decors/Shop")
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("38_rtikl")]
 z_index = 4096
@@ -345,36 +385,3 @@ position = Vector2(779, 736)
 MainGameScene = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320529814]
-
-[node name="Shop" type="Node2D" parent="." unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager")]
-z_index = 50
-script = ExtResource("27_1hbj2")
-_slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
-_eventManager = NodePath("ShopEventManager")
-
-[node name="ShopEventManager" type="Node" parent="Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
-script = ExtResource("27_event")
-_hammer = NodePath("../../HammerScene")
-_grid = NodePath("../../Grid")
-_spawner = NodePath("../../Spawner")
-
-[node name="ShopSlot1" parent="Shop" unique_id=880955580 instance=ExtResource("28_slot")]
-position = Vector2(1716, 600)
-input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("32_grid"), ExtResource("32_grid"), ExtResource("32_grid")])
-_labelOffset = Vector2(101.655, 7.105)
-_colisionOffset = Vector2(7.315, 6.475)
-
-[node name="ShopSlot2" parent="Shop" unique_id=748898348 instance=ExtResource("28_slot")]
-position = Vector2(1817, 789)
-input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), ExtResource("30_dmg"), ExtResource("32_grid")])
-_labelOffset = Vector2(-105.115, 0)
-_colisionOffset = Vector2(-11.635, -2.3)
-
-[node name="ShopSlot3" parent="Shop" unique_id=187761044 instance=ExtResource("28_slot")]
-position = Vector2(1716, 985)
-input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), ExtResource("33_spawn"), ExtResource("30_dmg")])
-_labelOffset = Vector2(93.29, 4.84)
-_colisionOffset = Vector2(-1.15, 1.305)
