@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://jfjquibtc4bh" path="res://Scripts/Hammer/HammerManager.gd" id="1_tp1xr"]
 [ext_resource type="Texture2D" uid="uid://brkj3kcekt2wu" path="res://Assets/Marteau.png" id="2_3sm1n"]
 [ext_resource type="Texture2D" uid="uid://dlkcea1dnrr7j" path="res://Assets/Marteau2.png" id="3_obdk7"]
-[ext_resource type="Texture2D" path="res://Assets/target.png" id="3_toass"]
+[ext_resource type="Texture2D" uid="uid://4iowsg25vybl" path="res://Assets/ShadowSprite.png" id="3_toass"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oqj66"]
 
@@ -51,10 +51,16 @@ radius = 16.0
 scale = Vector2(2.5, 2.5)
 script = ExtResource("1_tp1xr")
 idle_offset = Vector2(50, -50)
+strike_offset = null
 idle_texture = ExtResource("2_3sm1n")
 strike_texture = ExtResource("3_obdk7")
+follow_smoothness = null
 strike_duration = 0.1
+return_duration = null
+hammer_damage = null
 base_radius = 1.0
+shadow_target_size = null
+shadow_size_percent = null
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
 

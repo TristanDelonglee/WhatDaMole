@@ -9,7 +9,7 @@ class_name HammerManager
 @onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
 @onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
 @onready var shadow_sprite: Sprite2D = $Area2D/CollisionShape2D/Sprite2D
-@onready var color_rect: ColorRect = $Area2D/CollisionShape2D/Sprite2D/ColorRect
+@export var color_rect : ColorRect
 
 # Décalage du marteau par rapport au curseur au repos
 @export var idle_offset: Vector2 = Vector2(90.0, -50.0)
