@@ -49,10 +49,10 @@
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="38_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="38_rtikl"]
 [ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="38_u8ayb"]
+[ext_resource type="AudioStream" uid="uid://b2hq5uklhvq88" path="res://Assets/Sounds/SFX/Hammer/SFX_HAMMER_TAP_3.wav" id="39_6rud6"]
 [ext_resource type="Resource" uid="uid://bmwt5tse8tv0b" path="res://Data/Beat/Beat_Pause_Croissance.tres" id="41_wnrib"]
 [ext_resource type="Resource" uid="uid://bhrhfvqeblmq6" path="res://Data/Beat/Beat_spawn_gentil.tres" id="42_wg5sl"]
 [ext_resource type="Resource" uid="uid://sgjp8bv111oa" path="res://Data/Beat/Beat_Pause.tres" id="43_0qxbg"]
-[ext_resource type="AudioStream" uid="uid://b2hq5uklhvq88" path="res://Assets/Sounds/SFX/Hammer/SFX_HAMMER_TAP_3.wav" id="39_6rud6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
 shader = ExtResource("5_u8ayb")
@@ -100,78 +100,79 @@ _data = {
 &"idle": SubResource("Animation_cwhrb")
 }
 
+[sub_resource type="Resource" id="Resource_3m183"]
+script = ExtResource("19_wnrib")
+_sounds = Array[AudioStream]([ExtResource("17_t753w"), ExtResource("18_1ulx3")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[sub_resource type="Resource" id="Resource_gs06k"]
+script = ExtResource("19_wnrib")
+_sounds = Array[AudioStream]([ExtResource("20_wg5sl")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
 [sub_resource type="Resource" id="Resource_oev7u"]
 script = ExtResource("22_t753w")
 _stat = 7
 metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 
-[sub_resource type="Resource" id="Resource_1ulx3"]
+[sub_resource type="Resource" id="Resource_w0j25"]
 script = ExtResource("29_itemdata")
 _displayName = "Fortune's plush"
 _description = "Gain 1 more ticket per Mole"
 _icon = ExtResource("27_a54ei")
-_price = 15
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_wnrib"]
-script = ExtResource("29_itemdata")
-_displayName = "Fortune's plush"
-_description = "Gain 1 more ticket per Mole"
-_icon = ExtResource("27_a54ei")
-_price = 50
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_wg5sl"]
-script = ExtResource("29_itemdata")
-_displayName = "Fortune's plush"
-_description = "Gain 1 more ticket per Mole"
-_icon = ExtResource("27_a54ei")
-_price = 100
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_0qxbg"]
-script = ExtResource("29_itemdata")
-_displayName = "Fortune's plush"
-_description = "Gain 1 more ticket per Mole"
-_icon = ExtResource("27_a54ei")
-_price = 200
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_6rud6"]
-script = ExtResource("29_itemdata")
-_displayName = "Fortune's plush"
-_description = "Gain 1 more ticket per Mole"
-_icon = ExtResource("27_a54ei")
-_price = 400
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_ouvry"]
-script = ExtResource("29_itemdata")
-_displayName = "Fortune's plush"
-_description = "Gain 1 more ticket per Mole"
-_icon = ExtResource("27_a54ei")
-_price = 800
+_price = 60
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
 
-[sub_resource type="Resource" id="Resource_ubgc4"]
+[sub_resource type="Resource" id="Resource_lithi"]
 script = ExtResource("29_itemdata")
 _displayName = "Fortune's plush"
 _description = "Gain 1 more ticket per Mole"
 _icon = ExtResource("27_a54ei")
-_price = 1600
+_price = 120
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
 
-[sub_resource type="Resource" id="Resource_0rdo3"]
+[sub_resource type="Resource" id="Resource_0cyhq"]
 script = ExtResource("29_itemdata")
 _displayName = "Fortune's plush"
 _description = "Gain 1 more ticket per Mole"
 _icon = ExtResource("27_a54ei")
-_price = 3200
+_price = 240
+_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
+
+[sub_resource type="Resource" id="Resource_3jye6"]
+script = ExtResource("29_itemdata")
+_displayName = "Fortune's plush"
+_description = "Gain 1 more ticket per Mole"
+_icon = ExtResource("27_a54ei")
+_price = 480
+_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
+
+[sub_resource type="Resource" id="Resource_88hxu"]
+script = ExtResource("29_itemdata")
+_displayName = "Fortune's plush"
+_description = "Gain 1 more ticket per Mole"
+_icon = ExtResource("27_a54ei")
+_price = 960
+_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
+
+[sub_resource type="Resource" id="Resource_kgsdy"]
+script = ExtResource("29_itemdata")
+_displayName = "Fortune's plush"
+_description = "Gain 1 more ticket per Mole"
+_icon = ExtResource("27_a54ei")
+_price = 2000
+_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
+
+[sub_resource type="Resource" id="Resource_pah7u"]
+script = ExtResource("29_itemdata")
+_displayName = "Fortune's plush"
+_description = "Gain 1 more ticket per Mole"
+_icon = ExtResource("27_a54ei")
+_price = 4000
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_oev7u")])
 
 [sub_resource type="Resource" id="Resource_r7gjv"]
@@ -203,10 +204,8 @@ _price = 30
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_8iax6")])
 
 [sub_resource type="Resource" id="Resource_mxo32"]
-script = ExtResource("22_t753w")
-_stat = 6
-_value = 0.15
-metadata/_custom_type_script = "uid://c8fbensp4rb4o"
+script = ExtResource("36_u8ayb")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_4by2a"]
 script = ExtResource("29_itemdata")
@@ -348,19 +347,6 @@ _description = "Increase the area of effect of your hammer"
 _icon = ExtResource("29_bv0vi")
 _price = 360
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_r7gjv")])
-[sub_resource type="Resource" id="Resource_3m183"]
-script = ExtResource("19_wnrib")
-_sounds = Array[AudioStream]([ExtResource("17_t753w"), ExtResource("18_1ulx3")])
-_pitchMin = 0.7999999999999999
-_pitchMax = 1.2
-metadata/_custom_type_script = "uid://crkb20pt3ltdy"
-
-[sub_resource type="Resource" id="Resource_gs06k"]
-script = ExtResource("19_wnrib")
-_sounds = Array[AudioStream]([ExtResource("20_wg5sl")])
-_pitchMin = 0.7999999999999999
-_pitchMax = 1.2
-metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="LabelSettings" id="LabelSettings_cfpa1"]
 font_size = 60
@@ -370,7 +356,6 @@ font_size = 80
 outline_size = 22
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="Resource" id="Resource_w0j25"]
 [sub_resource type="Resource" id="Resource_1ulx3"]
 script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("37_wg5sl"), ExtResource("38_0qxbg"), ExtResource("39_6rud6")])
@@ -379,7 +364,7 @@ _pitchMax = 1.2
 _gainDb = -2.0
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
-[sub_resource type="Resource" id="Resource_mxo32"]
+[sub_resource type="Resource" id="Resource_5apnv"]
 script = ExtResource("36_u8ayb")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
@@ -391,11 +376,10 @@ metadata/_custom_type_script = "uid://c0payxn2218lk"
 [sub_resource type="Resource" id="Resource_1dyst"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 3
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_w0j25")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_5apnv")])
 _moleNumberRateType = 1
 _moleNumberMax = 3
 _moleNumberRate = Array[ExtResource("38_gb1ci")]([SubResource("Resource_u8ayb")])
-_beatGridGrowingType = 0
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_gb1ci"]
@@ -406,10 +390,8 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 script = ExtResource("35_rtikl")
 _wavesNumber = 10
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_gb1ci")])
-_moleNumberRateType = null
 _moleNumberMin = 2
 _moleNumberMax = 3
-_beatGridGrowingType = 0
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_mduyb"]
@@ -711,9 +693,9 @@ _grid = NodePath("../../../Grid")
 _spawner = NodePath("../../../Spawner")
 
 [node name="ShopSlot1" parent="Decors/Shop" unique_id=880955580 instance=ExtResource("28_slot")]
+visible = false
 position = Vector2(1665, 621)
-input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), SubResource("Resource_1ulx3"), SubResource("Resource_wnrib"), SubResource("Resource_wg5sl"), SubResource("Resource_0qxbg"), SubResource("Resource_6rud6"), SubResource("Resource_ouvry"), SubResource("Resource_ubgc4"), SubResource("Resource_0rdo3")])
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), SubResource("Resource_w0j25"), SubResource("Resource_lithi"), SubResource("Resource_0cyhq"), SubResource("Resource_3jye6"), SubResource("Resource_88hxu"), SubResource("Resource_kgsdy"), SubResource("Resource_pah7u")])
 _labelOffset = Vector2(97.55, 0)
 _colisionOffset = Vector2(7.315, 6.475)
 mirror_sprite_label = true
