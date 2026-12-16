@@ -361,7 +361,6 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_u8ayb"]
 script = ExtResource("38_gb1ci")
-_rate = 100.0
 metadata/_custom_type_script = "uid://c0payxn2218lk"
 
 [sub_resource type="Resource" id="Resource_1dyst"]
@@ -374,14 +373,14 @@ _moleNumberMax = 3
 _moleNumberRate = Array[ExtResource("38_gb1ci")]([SubResource("Resource_u8ayb")])
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
-[sub_resource type="Resource" id="Resource_gb1ci"]
+[sub_resource type="Resource" id="Resource_qp7i2"]
 script = ExtResource("36_u8ayb")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_t753w"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 10
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_gb1ci")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_qp7i2")])
 _moleNumberMin = 2
 _moleNumberMax = 3
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
@@ -393,7 +392,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_x5f0u"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 1
-_delayBetweenWaves = 6.0
+_delayBetweenWaves = 10.0
 _moleTime = 1.0
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_mduyb")])
 _moleNumberMin = 0
