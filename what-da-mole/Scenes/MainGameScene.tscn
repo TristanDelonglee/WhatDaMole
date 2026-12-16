@@ -465,10 +465,15 @@ _moleNumberMin = 3
 _moleNumberMax = 5
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
+[sub_resource type="Resource" id="Resource_n7mh4"]
+script = ExtResource("36_u8ayb")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
 [sub_resource type="Resource" id="Resource_mm4bl"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 20
 _moleTime = 1.75
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_n7mh4")])
 _moleNumberMin = 4
 _moleNumberMax = 6
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
