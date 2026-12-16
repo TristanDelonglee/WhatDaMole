@@ -3,9 +3,10 @@ extends Node
 
 @export_category("Game Parameters")
 @export var _GAME_DURATION: float = 1800
+var mouse_sensitivity: float = 1.0
 
 @export_category("Game Statistiques")
-@export var _TICKET_NUMBER: int = 50000
+@export var _TICKET_NUMBER: int 
 @export var _playerTickets: int
 
 @export_category("Game References")

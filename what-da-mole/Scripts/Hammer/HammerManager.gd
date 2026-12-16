@@ -54,14 +54,20 @@ var shadow_sprite_base_scale: Vector2 = Vector2.ONE
 var color_rect_base_scale: Vector2 = Vector2.ONE
 var color_rect_base_pos: Vector2 = Vector2.ZERO
 
+# Position virtuelle du curseur à l'écran (pilotée par GameManager.mouse_sensitivity)
+var virtual_mouse_screen_pos: Vector2 = Vector2.ZERO
+var is_warping_mouse: bool = false
 
 func _ready() -> void:
+	virtual_mouse_screen_pos = get_viewport().get_mouse_position()
+	# Masque le curseur système sans le piéger dans la fenêtre
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	shadow_area.scale = Vector2.ONE
 
 	if shadow_sprite:
 		shadow_sprite_base_scale = shadow_sprite.scale
 	if color_rect:
+		color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		color_rect_base_scale = color_rect.scale
 		color_rect_base_pos = color_rect.position
 
@@ -76,15 +82,43 @@ func _ready() -> void:
 	_set_color_rect_progress(1.0)
 
 
+func _exit_tree() -> void:
+	# Réaffiche le curseur système si on quitte la scène de jeu (ex. : retour au menu)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+# Met à jour la position du curseur et synchronise le curseur système pour les boutons UI
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		if is_warping_mouse:
+			is_warping_mouse = false
+			return
+
+		var sensitivity: float = GameManager.mouse_sensitivity if "mouse_sensitivity" in GameManager else 1.0
+		if is_equal_approx(sensitivity, 1.0):
+			virtual_mouse_screen_pos = event.position
+			return
+
+		var viewport_size := get_viewport().get_visible_rect().size
+		virtual_mouse_screen_pos = (virtual_mouse_screen_pos + event.relative * sensitivity).clamp(Vector2.ZERO, viewport_size)
+		is_warping_mouse = true
+		Input.warp_mouse(virtual_mouse_screen_pos)
+
+
+# Convertit la position du curseur virtuel en coordonnées du monde 2D
+func _get_virtual_mouse_world_pos() -> Vector2:
+	return shadow_area.get_canvas_transform().affine_inverse() * virtual_mouse_screen_pos
+
+
 func _physics_process(_delta: float) -> void:
 	if current_state == State.STRIKING:
 		shadow_area.global_position = strike_target
 	else:
-		shadow_area.global_position = shadow_area.get_global_mouse_position()
+		shadow_area.global_position = _get_virtual_mouse_world_pos()
 
 
 func _process(delta: float) -> void:
-	var mouse_pos: Vector2 = shadow_area.get_global_mouse_position()
+	var mouse_pos: Vector2 = _get_virtual_mouse_world_pos()
 	var rest_pos: Vector2 = mouse_pos + idle_offset
 
 	var min_shadow_factor: float = shadow_target_size * shadow_size_percent
@@ -170,6 +204,7 @@ func _setup_shadow_shape() -> void:
 # Modifie dynamiquement la taille de la zone d'impact
 func update_impact_size(new_size: float) -> void:
 	shadow_target_size = new_size
+
 
 # Applique le rayon physique et les échelles visuelles sans réassigner shadow_target_size
 func _apply_impact_size() -> void:
@@ -261,7 +296,7 @@ func _start_strike(target_pos: Vector2) -> void:
 		anim_player.stop()
 		anim_player.play("hit")
 
-	%Fenetre_fx._playfx(4, get_viewport().get_mouse_position())
+	%Fenetre_fx._playfx(4, virtual_mouse_screen_pos)
 	%Fenetre_fx._smallshake()
 	if (_tapSound != null):
 		SoundPlayerManager.PlaySound(_tapSound)
@@ -327,6 +362,7 @@ func _find_mole_target(node: Node) -> Node:
 			return current
 		current = current.get_parent()
 	return null
+
 
 # Shop
 func IncreaseDamage(amount: int) -> void:
