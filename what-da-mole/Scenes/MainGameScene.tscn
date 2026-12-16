@@ -687,7 +687,8 @@ position = Vector2(1665, 621)
 input_pickable = true
 _itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), SubResource("Resource_w0j25"), SubResource("Resource_lithi"), SubResource("Resource_0cyhq"), SubResource("Resource_3jye6"), SubResource("Resource_88hxu"), SubResource("Resource_kgsdy"), SubResource("Resource_pah7u")])
 _labelOffset = Vector2(97.55, 0)
-_colisionOffset = Vector2(7.315, 6.475)
+_colisionOffset = Vector2(86.31, -4.66)
+_colisionScaleOffset = Vector2(0.9, 1.635)
 mirror_sprite_label = true
 _label_content_Offset = Vector2(-57.1, -56.355)
 
@@ -696,7 +697,8 @@ position = Vector2(1834, 805)
 input_pickable = true
 _itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_lqyj6"), SubResource("Resource_xbyje"), SubResource("Resource_4by2a"), SubResource("Resource_ietpb"), SubResource("Resource_3ibse"), SubResource("Resource_wmavg"), SubResource("Resource_81fse"), SubResource("Resource_ihr0m"), SubResource("Resource_vuj6o"), SubResource("Resource_dnbxr")])
 _labelOffset = Vector2(-163.515, 0)
-_colisionOffset = Vector2(-11.635, -2.3)
+_colisionOffset = Vector2(-86, -0.58)
+_colisionScaleOffset = Vector2(0.955, 1.325)
 _label_content_Offset = Vector2(-94.4, -56.965)
 
 [node name="ShopSlot3" parent="Decors/Shop" unique_id=187761044 instance=ExtResource("28_slot")]
@@ -704,7 +706,8 @@ position = Vector2(1666, 978)
 input_pickable = true
 _itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_smy5w"), SubResource("Resource_6pp8o"), SubResource("Resource_dpb0l"), SubResource("Resource_ucurr"), SubResource("Resource_gqhe7"), SubResource("Resource_oifnl"), SubResource("Resource_847gb"), SubResource("Resource_sj22o"), SubResource("Resource_jsp78"), ExtResource("25_mxo32"), ExtResource("25_mxo32")])
 _labelOffset = Vector2(88.59, 0)
-_colisionOffset = Vector2(-1.15, 1.305)
+_colisionOffset = Vector2(86.31, -4.66)
+_colisionScaleOffset = Vector2(0.9, 1.635)
 mirror_sprite_label = true
 _label_content_Offset = Vector2(-44.565, -54.775)
 
