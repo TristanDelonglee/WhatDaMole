@@ -11,6 +11,8 @@ signal e_slotClicked(slot: ShopSlot)
 @export var _priceLabel: Label
 @export var _sprite_label: Sprite2D
 @export var _label_content: Control
+@export var display: Node2D
+@export var fx_achat: PackedScene
 
 
 @export_category("Shop Parameters")
@@ -54,7 +56,7 @@ func _ready() -> void:
 		_collisionShape = get_node_or_null("CollisionShape2D") as CollisionShape2D
 
 	if (_sprite != null):
-		_baseScale = _sprite.scale
+		_baseScale = Vector2(1,1)
 
 	if (_priceTag):
 		_priceTag.visible = false
@@ -84,6 +86,10 @@ func GetCurrentItem() -> ShopItemData:
 
 func Advance() -> void:
 	_currentIndex += 1
+	var instance = fx_achat.instantiate()
+	instance.emitting = true
+	instance.position = global_position
+	get_parent().add_child(instance)
 	RefreshDisplay()
 	pass
 
@@ -93,6 +99,7 @@ func SetAffordable(canAfford: bool) -> void:
 	pass
 
 func RefreshDisplay() -> void:
+
 	var item := GetCurrentItem()
 	var hasItem := item != null
 
@@ -109,14 +116,20 @@ func RefreshDisplay() -> void:
 
 	if (_sprite != null):
 		_sprite.texture = item._icon if hasItem else null
-
+	display.scale = Vector2(0,0)
+	var tween = get_tree().create_tween()
+	tween.tween_property(display, "scale", Vector2(1.2,1.2), 0.3)
+	tween.tween_property(display, "scale", Vector2(1,1), 0.1)
 	_update_modulate()
 	pass
 
 func _update_modulate() -> void:
 	if (_sprite == null):
 		return
-	_sprite.modulate = Color.WHITE if _isAffordable else _unaffordableModulate
+	_sprite.self_modulate = Color.WHITE if _isAffordable else _unaffordableModulate
+	for n in _label_content.get_child(0).get_children():
+		modulate = Color.WHITE if _isAffordable else _unaffordableModulate
+		pass
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shapeIdx: int) -> void:
 	if (!HasItem()):
@@ -125,14 +138,15 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shapeIdx: int) -> void
 	if (event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && event.pressed):
 		get_viewport().set_input_as_handled()
 		e_slotClicked.emit(self)
+
 	pass
 
 func _on_mouse_entered() -> void:
 	if (_sprite != null && HasItem()):
-		_sprite.scale = _baseScale * _hoverScale
+		scale = _baseScale * _hoverScale
 	pass
 
 func _on_mouse_exited() -> void:
 	if (_sprite != null):
-		_sprite.scale = _baseScale
+		scale = _baseScale
 	pass
