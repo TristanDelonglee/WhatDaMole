@@ -294,6 +294,7 @@ _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_r7gjv")])
 script = ExtResource("29_itemdata")
 _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
+_icon = ExtResource("28_1hbj2")
 _price = 250
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
@@ -483,6 +484,7 @@ _moleTime = 2.5
 _moleNumberMin = 9
 _moleNumberMax = 12
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
 [sub_resource type="Animation" id="Animation_gb1ci"]
 length = 0.001
 tracks/0/type = "value"
@@ -672,6 +674,7 @@ _grid = NodePath("../../../Grid")
 _spawner = NodePath("../../../Spawner")
 
 [node name="ShopSlot1" parent="Decors/Shop" unique_id=880955580 instance=ExtResource("28_slot")]
+visible = true
 position = Vector2(1665, 621)
 input_pickable = true
 _itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), SubResource("Resource_1ulx3"), SubResource("Resource_wnrib"), SubResource("Resource_wg5sl"), SubResource("Resource_0qxbg"), SubResource("Resource_6rud6"), SubResource("Resource_ouvry"), SubResource("Resource_ubgc4"), SubResource("Resource_0rdo3")])
@@ -681,6 +684,7 @@ mirror_sprite_label = true
 _label_content_Offset = Vector2(-57.1, -56.355)
 
 [node name="ShopSlot2" parent="Decors/Shop" unique_id=748898348 instance=ExtResource("28_slot")]
+visible = true
 position = Vector2(1834, 805)
 input_pickable = true
 _itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_lqyj6"), SubResource("Resource_xbyje"), SubResource("Resource_4by2a"), SubResource("Resource_ietpb"), SubResource("Resource_3ibse"), SubResource("Resource_wmavg"), SubResource("Resource_81fse"), SubResource("Resource_ihr0m"), SubResource("Resource_vuj6o"), SubResource("Resource_dnbxr")])
@@ -689,6 +693,7 @@ _colisionOffset = Vector2(-11.635, -2.3)
 _label_content_Offset = Vector2(-94.4, -56.965)
 
 [node name="ShopSlot3" parent="Decors/Shop" unique_id=187761044 instance=ExtResource("28_slot")]
+visible = true
 position = Vector2(1666, 978)
 input_pickable = true
 _itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_smy5w"), SubResource("Resource_6pp8o"), SubResource("Resource_dpb0l"), SubResource("Resource_ucurr"), SubResource("Resource_gqhe7"), SubResource("Resource_oifnl"), SubResource("Resource_847gb"), SubResource("Resource_sj22o"), SubResource("Resource_jsp78"), ExtResource("25_mxo32"), ExtResource("25_mxo32")])
