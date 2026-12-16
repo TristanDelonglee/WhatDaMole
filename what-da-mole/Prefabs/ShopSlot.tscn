@@ -21,6 +21,7 @@ _sprite_label = NodePath("Display/PriceTag/LabelSprite")
 _label_content = NodePath("Display/PriceTag/LabelSprite/MarginContainer")
 display = NodePath("Display")
 fx_achat = ExtResource("2_2ltgf")
+_colisionScaleOffset = null
 
 [node name="Display" type="Node2D" parent="." unique_id=954777536]
 
@@ -70,7 +71,6 @@ expand_mode = 2
 stretch_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1399649200]
-position = Vector2(123, 5.5)
 shape = SubResource("RectangleShape2D_gmtu2")
 disabled = true
 
