@@ -18,9 +18,13 @@
 [ext_resource type="Texture2D" uid="uid://c4m3anf4g7tek" path="res://Assets/Sprite_enviro/highlight_bleu.png" id="16_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://b1ch3nugkryh6" path="res://Assets/Sprite_enviro/highlight_orange.png" id="17_r7gjv"]
 [ext_resource type="PackedScene" uid="uid://by03b3fo4gsni" path="res://Prefabs/fenetre_fx.tscn" id="18_5t7ax"]
-[ext_resource type="Texture2D" uid="uid://dgnk41pkfrk7a" path="res://Assets/sprite_peluches/IMG_4344.webp" id="27_a54ei"]
-[ext_resource type="Texture2D" uid="uid://bndkaq7g41vrx" path="res://Assets/sprite_peluches/IMG_4345.webp" id="28_1hbj2"]
-[ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="29_bv0vi"]
+[ext_resource type="Script" uid="uid://dqvspkiicxwus" path="res://Scripts/Shop/ShopManager.gd" id="27_1hbj2"]
+[ext_resource type="Script" uid="uid://c3sy3676lcjm5" path="res://Scripts/Shop/ShopEventManager.gd" id="27_event"]
+[ext_resource type="PackedScene" uid="uid://dq7ukfaei7rhw" path="res://Prefabs/ShopSlot.tscn" id="28_slot"]
+[ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="29_itemdata"]
+[ext_resource type="Resource" uid="uid://dps1nxjnko00t" path="res://Data/Shop/Items/Hammer.tres" id="30_dmg"]
+[ext_resource type="Resource" uid="uid://tgytayc8pmft" path="res://Data/Shop/Items/GridGrowth.tres" id="32_grid"]
+[ext_resource type="Resource" uid="uid://bjlh085usf3yd" path="res://Data/Shop/Items/MoreTickets.tres" id="33_spawn"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="35_rtikl"]
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="36_u8ayb"]
 [ext_resource type="PackedScene" uid="uid://bldgr6doqhver" path="res://Prefabs/game_ui_manager.tscn" id="37_8iax6"]
@@ -279,17 +283,31 @@ MainGameScene = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320529814]
 
-[node name="Img4344" type="Sprite2D" parent="." unique_id=682331906]
-position = Vector2(1754, 723)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("27_a54ei")
+[node name="Shop" type="Node2D" parent="." unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager")]
+script = ExtResource("27_1hbj2")
+_slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
+_eventManager = NodePath("ShopEventManager")
 
-[node name="Img4345" type="Sprite2D" parent="." unique_id=823696218]
-position = Vector2(1814, 838)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("28_1hbj2")
+[node name="ShopEventManager" type="Node" parent="Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
+script = ExtResource("27_event")
+_hammer = NodePath("../../HammerScene")
+_grid = NodePath("../../Grid")
+_spawner = NodePath("../../Spawner")
 
-[node name="Img4354" type="Sprite2D" parent="." unique_id=1707348678]
+[node name="ShopSlot1" parent="Shop" unique_id=880955580 instance=ExtResource("28_slot")]
+position = Vector2(1736, 679)
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("32_grid"), ExtResource("32_grid"), ExtResource("32_grid")])
+_labelOffset = Vector2(101.655, 7.105)
+_colisionOffset = Vector2(7.315, 6.475)
+
+[node name="ShopSlot2" parent="Shop" unique_id=748898348 instance=ExtResource("28_slot")]
+position = Vector2(1821, 821)
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), ExtResource("30_dmg"), ExtResource("32_grid")])
+_labelOffset = Vector2(-105.115, 0)
+_colisionOffset = Vector2(-11.635, -2.3)
+
+[node name="ShopSlot3" parent="Shop" unique_id=187761044 instance=ExtResource("28_slot")]
 position = Vector2(1716, 985)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("29_bv0vi")
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), ExtResource("33_spawn"), ExtResource("30_dmg")])
+_labelOffset = Vector2(93.29, 4.84)
+_colisionOffset = Vector2(-1.15, 1.305)

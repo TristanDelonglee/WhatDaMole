@@ -6,7 +6,7 @@ class_name MoleManager
 #@export var canva: CanvasLayer
 
 @export_category(("fx"))
-@export var fx_array : Array[PackedScene]
+@export var fx_array: Array[PackedScene]
 
 @export_category("Sounds")
 @export var _appearSound: SoundData
@@ -18,20 +18,22 @@ class_name MoleManager
 @export_range(0.5, 5, 0.1) var _lifeCooldown: float = 1.0
 @export_range(0.1, 1, 0.05) var _desappearCooldown: float = 0.1
 @export var _positionOffset: Vector2 = Vector2(0, -1)
-@export var _ticketNumber: int = 1
+@export var _ticketNumberBase: int = 1
 
 var _isDead: bool = false
 var _desappearCooldownCurrent: float
 var _lifeCooldownCurrent: float
 var _lifeCooldownStarted: bool = false
 var _healthPoints: int = 1
+var _ticketGain: int
 
 func _ready() -> void:
 	_lifeCooldownCurrent = _lifeCooldown
 	_desappearCooldownCurrent = _desappearCooldown
 	_playfx(0, self.global_position)
 	Anim.play("spawn")
-	SoundPlayerManager.PlaySound(_appearSound)
+	if (_appearSound != null):
+		SoundPlayerManager.PlaySound(_appearSound)
 	pass
 
 func _process(delta: float) -> void:
@@ -45,7 +47,8 @@ func ProcessCooldown(delta: float):
 	_lifeCooldownCurrent -= delta
 
 	if (_lifeCooldownCurrent < 0):
-		SoundPlayerManager.PlaySound(_desappearSound)
+		if (_desappearSound != null):
+			SoundPlayerManager.PlaySound(_desappearSound)
 		self.queue_free()
 	pass
 
@@ -58,11 +61,27 @@ func ProcessDesappear(delta: float):
 		self.queue_free()
 	pass
 
+func TakeDamage(damage: int) -> void:
+	if (_isDead):
+		return
+
+	_healthPoints -= maxi(damage, 1)
+	if (_healthPoints <= 0):
+		Die()
+	else:
+		if (_hitSound != null):
+			SoundPlayerManager.PlaySound(_hitSound)
+	pass
+
 func Die():
+	if (_isDead):
+		return
+
 	Anim.play("death")
 	self.modulate = Color(669958)
-	GameManager.TicketGain(_ticketNumber)
-	SoundPlayerManager.PlaySound(_dieSound)
+	GameManager.TicketGain(_ticketGain)
+	if (_dieSound != null):
+		SoundPlayerManager.PlaySound(_dieSound)
 	_isDead = true
 	pass
 
@@ -70,9 +89,10 @@ func StartCooldown():
 	_lifeCooldownStarted = true
 	pass
 
-func SetupStats(time: float, health: int):
+func SetupStats(time: float, health: int, tickets: int):
 	_lifeCooldown = time
 	_healthPoints = health
+	_ticketGain = _ticketNumberBase + tickets
 	pass
 
 # Getter / Setter
@@ -83,8 +103,7 @@ func SetZIndex(z: int):
 	self.z_index = z
 	pass
 	
-func _playfx(nmbr:int, corr : Vector2):
-	
+func _playfx(nmbr: int, corr: Vector2):
 	var instance = fx_array[nmbr].instantiate()
 	instance.position = corr
 	if "emitting" in instance:
@@ -92,10 +111,3 @@ func _playfx(nmbr:int, corr : Vector2):
 		
 	add_child(instance)
 	pass
-# Events
-# func _on_static_body_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-# 	if event.is_action_pressed("HammerBeat"):
-# 		get_viewport().set_input_as_handled()
-# 		SoundPlayerManager.PlaySound(_hitSound)
-# 		Die()
-# 	pass

@@ -1,15 +1,15 @@
 extends Control
 
-@export var fx_array : Array[PackedScene]
-@export var screen_shake : ColorRect
+@export var fx_array: Array[PackedScene]
+@export var screen_shake: ColorRect
+
+@warning_ignore("UNUSED_SIGNAL")
 signal wrongtaupe
 
 func _ready() -> void:
-
 	pass
 
-func _playfx(nmbr:int, corr : Vector2):
-	
+func _playfx(nmbr: int, corr: Vector2):
 	var instance = fx_array[nmbr].instantiate()
 	instance.position = corr
 	if "emitting" in instance:

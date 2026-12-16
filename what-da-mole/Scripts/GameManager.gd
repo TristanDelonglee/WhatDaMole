@@ -24,7 +24,7 @@ var _gameDurationCurrent: float = 500
 signal e_ticketUpdate
 signal e_endGame
 
-func _init() -> void:
+func _ready() -> void:
 	_playerTickets = 0
 
 	_ticketNumberCurrent = _TICKET_NUMBER
@@ -38,7 +38,8 @@ func _process(delta: float) -> void:
 	pass
 
 func TicketGain(ticketAmount: int):
-	SoundPlayerManager.PlaySound(_ticketGainSound)
+	if (_ticketGainSound != null):
+		SoundPlayerManager.PlaySound(_ticketGainSound)
 	_playerTickets += ticketAmount
 	_ticketNumberCurrent -= ticketAmount
 
@@ -48,11 +49,24 @@ func TicketGain(ticketAmount: int):
 		EndGame()
 	pass
 
+func CanAfford(ticketAmount: int) -> bool:
+	return ticketAmount >= 0 && _playerTickets >= ticketAmount
+
+func TrySpendTickets(ticketAmount: int) -> bool:
+	if (!CanAfford(ticketAmount)):
+		return false
+
+	_playerTickets -= ticketAmount
+	e_ticketUpdate.emit()
+	return true
+
 func EndGame():
-	if(_ticketNumberCurrent <= 0):
-		SoundPlayerManager.PlaySound(_victorySound)
+	if (_ticketNumberCurrent <= 0):
+		if (_victorySound != null):
+			SoundPlayerManager.PlaySound(_victorySound)
 	else:
-		SoundPlayerManager.PlaySound(_defeatSound)
+		if (_defeatSound != null):
+			SoundPlayerManager.PlaySound(_defeatSound)
 	e_endGame.emit()
 	pass
 
