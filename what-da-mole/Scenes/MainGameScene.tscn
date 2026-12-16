@@ -111,6 +111,7 @@ _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_mxo32")
 _moleNumberRateType = 1
 _moleNumberMax = 3
 _moleNumberRate = Array[ExtResource("38_gb1ci")]([SubResource("Resource_u8ayb")])
+_beatGridGrowingType = 0
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_gb1ci"]
@@ -121,8 +122,10 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 script = ExtResource("35_rtikl")
 _wavesNumber = 15
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_gb1ci")])
+_moleNumberRateType = null
 _moleNumberMin = 2
 _moleNumberMax = 3
+_beatGridGrowingType = 0
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [node name="MainGameScene" type="Node2D" unique_id=865383631]

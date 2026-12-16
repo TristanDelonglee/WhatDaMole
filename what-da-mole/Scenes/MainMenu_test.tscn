@@ -262,4 +262,6 @@ texture_hover = ExtResource("4_6b6a7")
 libraries/ = SubResource("AnimationLibrary_r8cbo")
 
 [connection signal="pressed" from="Control2/Button_play" to="." method="_on_button_play_pressed"]
+[connection signal="pressed" from="Control2/Button_option" to="." method="_on_button_option_pressed"]
 [connection signal="pressed" from="Control2/Button_quit" to="." method="_on_button_quit_pressed"]
+[connection signal="pressed" from="Control2/Button_Credits" to="." method="_on_button_credits_pressed"]
