@@ -267,7 +267,7 @@ texture = ExtResource("12_0qxbg")
 [node name="Shop" type="Node2D" parent="Decors" unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager")]
 z_index = 50
 script = ExtResource("27_1hbj2")
-_slots = [null, null]
+_slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
 _eventManager = NodePath("ShopEventManager")
 
 [node name="ShopEventManager" type="Node" parent="Decors/Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]

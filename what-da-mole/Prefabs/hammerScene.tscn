@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://brkj3kcekt2wu" path="res://Assets/Marteau.png" id="2_toass"]
 [ext_resource type="Texture2D" uid="uid://dlkcea1dnrr7j" path="res://Assets/Marteau2.png" id="3_kouor"]
 [ext_resource type="Texture2D" uid="uid://4iowsg25vybl" path="res://Assets/ShadowSprite.png" id="3_toass"]
-[ext_resource type="PackedScene" uid="uid://3x17aqby167m" path="res://Prefabs/CircleBar.tscn" id="4_gwnge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n26dh"]
+radius = 16.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oqj66"]
 
@@ -45,9 +47,6 @@ _data = {
 &"hit": SubResource("Animation_n26dh")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_n26dh"]
-radius = 16.0
-
 [node name="HammerScene" type="Node2D" unique_id=1529440538]
 script = ExtResource("1_tp1xr")
 idle_texture = ExtResource("2_toass")
@@ -55,10 +54,21 @@ strike_texture = ExtResource("3_kouor")
 shadow_target_size = 3.0
 shadow_size_percent = 1.0
 
+[node name="Area2D" type="Area2D" parent="." unique_id=1866437712]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=250575795]
+shape = SubResource("CircleShape2D_n26dh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=2043668982]
+modulate = Color(1, 1, 1, 0.4745098)
+scale = Vector2(0.034, 0.034)
+texture = ExtResource("3_toass")
+
 [node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
 
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1355089078]
 z_index = 1000
+position = Vector2(47, -36)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_toass")
 
@@ -72,19 +82,3 @@ debug_color = Color(13.541463, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_toass")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Pivot" unique_id=1125711320]
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1866437712]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=250575795]
-shape = SubResource("CircleShape2D_n26dh")
-
-[node name="Sprite2D" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=2043668982]
-scale = Vector2(0.034, 0.034)
-texture = ExtResource("3_toass")
-
-[node name="ColorRect" parent="Area2D/CollisionShape2D/Sprite2D" unique_id=1929670746 instance=ExtResource("4_gwnge")]
-offset_top = -117.64706
-offset_right = 42.780746
-offset_bottom = -70.588234
-scale = Vector2(27.5, 13.75)
-mouse_filter = 2
