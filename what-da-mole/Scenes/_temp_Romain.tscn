@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://by4xcnd5inr63"]
+
+[ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="1_d3mtd"]
+[ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="2_admdk"]
+[ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="3_m6eab"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="4_nqltn"]
+[ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="5_7i7m1"]
+[ext_resource type="Resource" path="res://Data/Playtest_1/Pause_beat.tres" id="6_83lyg"]
+
+[sub_resource type="Resource" id="Resource_mxo32"]
+script = ExtResource("3_m6eab")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_u8ayb"]
+script = ExtResource("5_7i7m1")
+_rate = 100.0
+metadata/_custom_type_script = "uid://c0payxn2218lk"
+
+[sub_resource type="Resource" id="Resource_1dyst"]
+script = ExtResource("2_admdk")
+_moleTime = 1.0
+_moleComposition = Array[ExtResource("3_m6eab")]([SubResource("Resource_mxo32")])
+_moleNumberRateType = 1
+_moleNumberMax = 3
+_moleNumberRate = Array[ExtResource("5_7i7m1")]([SubResource("Resource_u8ayb")])
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_gb1ci"]
+script = ExtResource("3_m6eab")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_t753w"]
+script = ExtResource("2_admdk")
+_wavesNumber = 3
+_moleComposition = Array[ExtResource("3_m6eab")]([SubResource("Resource_gb1ci")])
+_moleNumberMin = 2
+_moleNumberMax = 3
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_wg5sl"]
+script = ExtResource("3_m6eab")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_oeono"]
+script = ExtResource("2_admdk")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("3_m6eab")]([SubResource("Resource_wg5sl")])
+_moleNumberMin = 2
+_moleNumberMax = 3
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_0qxbg"]
+script = ExtResource("3_m6eab")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_pvqdu"]
+script = ExtResource("2_admdk")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("3_m6eab")]([SubResource("Resource_0qxbg")])
+_moleNumberMin = 3
+_moleNumberMax = 4
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_6rud6"]
+script = ExtResource("3_m6eab")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_f8a0b"]
+script = ExtResource("2_admdk")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("3_m6eab")]([SubResource("Resource_6rud6")])
+_moleNumberMin = 4
+_moleNumberMax = 6
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_1ulx3"]
+script = ExtResource("3_m6eab")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_064k7"]
+script = ExtResource("2_admdk")
+_wavesNumber = 20
+_delayBetweenWaves = 1.75
+_moleTime = 1.5
+_moleComposition = Array[ExtResource("3_m6eab")]([SubResource("Resource_1ulx3")])
+_moleNumberMin = 5
+_moleNumberMax = 7
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_wnrib"]
+script = ExtResource("3_m6eab")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_w68w4"]
+script = ExtResource("2_admdk")
+_wavesNumber = 5
+_moleComposition = Array[ExtResource("3_m6eab")]([SubResource("Resource_wnrib")])
+_moleNumberMin = 10
+_moleNumberMax = 15
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[node name="TempRomain" type="Node2D" unique_id=686319124]
+
+[node name="Spawner" parent="." unique_id=502847682 instance=ExtResource("1_d3mtd")]
+_beatList = Array[ExtResource("2_admdk")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), ExtResource("6_83lyg"), SubResource("Resource_oeono"), ExtResource("6_83lyg"), SubResource("Resource_pvqdu"), ExtResource("6_83lyg"), SubResource("Resource_f8a0b"), ExtResource("6_83lyg"), SubResource("Resource_064k7"), ExtResource("6_83lyg"), SubResource("Resource_w68w4")])
+_spawnEnabled = true

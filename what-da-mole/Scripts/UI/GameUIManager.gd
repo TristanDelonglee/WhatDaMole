@@ -50,7 +50,7 @@ func _on_game_manager_e_ticket_update() -> void:
 		r_playerTicketsLabel.text = str(GameManager._playerTickets)
 	if (r_playerPourcentageTicketsLabel):
 		@warning_ignore("NARROWING_CONVERSION")
-		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 10)
+		var ticketPourcentageCompletion: int = ((1 - (GameManager._playerTickets) / float(GameManager._TICKET_NUMBER)) * 100)
 		r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
 		r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
 		var tween = get_tree().create_tween()

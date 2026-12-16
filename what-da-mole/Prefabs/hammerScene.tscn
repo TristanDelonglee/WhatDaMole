@@ -69,8 +69,8 @@ texture = ExtResource("3_toass")
 
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1355089078]
 z_index = 1000
-position = Vector2(47, -36)
 z_as_relative = false
+position = Vector2(47, -36)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_toass")
 
