@@ -9,6 +9,9 @@ signal e_slotClicked(slot: ShopSlot)
 @export var _collisionShape: CollisionShape2D
 @export var _priceTag: Node2D
 @export var _priceLabel: Label
+@export var _sprite_label: Sprite2D
+@export var _label_content: Control
+
 
 @export_category("Shop Parameters")
 @export var _itemQueue: Array[ShopItemData] = []
@@ -24,6 +27,19 @@ signal e_slotClicked(slot: ShopSlot)
 		_colisionOffset = value
 		if (_collisionShape):
 			_collisionShape.position = _colisionOffset
+
+@export var mirror_sprite_label: bool = false:
+	set(value):
+		mirror_sprite_label = value
+		if (_sprite_label):
+			_sprite_label.flip_h = mirror_sprite_label
+		
+@export var _label_content_Offset: Vector2 = Vector2(0, 0):
+	set(value):
+		_label_content_Offset = value
+		if (_label_content):
+			_label_content.position = _label_content_Offset
+
 @export var _hoverScale: float = 1.1
 @export var _unaffordableModulate: Color = Color(0.45, 0.45, 0.45, 1.0)
 
@@ -42,7 +58,8 @@ func _ready() -> void:
 
 	if (_priceTag):
 		_priceTag.visible = false
-
+		_sprite_label.flip_h = mirror_sprite_label
+	
 	if (!input_event.is_connected(_on_input_event)):
 		input_event.connect(_on_input_event)
 	if (!mouse_entered.is_connected(_on_mouse_entered)):
