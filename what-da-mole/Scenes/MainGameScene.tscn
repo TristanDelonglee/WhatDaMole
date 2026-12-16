@@ -651,16 +651,20 @@ value = 64.0
 texture_under = ExtResource("10_wnrib")
 texture_progress = ExtResource("11_wg5sl")
 
-[node name="jeanjacques" type="Label" parent="Decors/Ecran_ticket/Control" unique_id=112332369]
+[node name="CenterContainer" type="CenterContainer" parent="Decors/Ecran_ticket/Control" unique_id=1688882999]
 layout_mode = 0
-offset_left = 313.0256
-offset_top = 17.5
-offset_right = 353.0256
-offset_bottom = 40.5
+offset_left = -70.49121
+offset_right = 758.317
+offset_bottom = 104.5
+
+[node name="jeanjacques" type="Label" parent="Decors/Ecran_ticket/Control/CenterContainer" unique_id=112332369]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.14111552, 0.17704672, 0.3553672, 1)
 theme_override_fonts/font = ExtResource("12_udpgo")
 theme_override_font_sizes/font_size = 64
 text = "64%"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Texture2" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1266133534]
 material = SubResource("ShaderMaterial_w0j25")
@@ -801,7 +805,7 @@ _spawnEnabled = true
 
 [node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner") instance=ExtResource("37_8iax6")]
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
-r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/jeanjacques")
+r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 r_endLabel = NodePath("../Decors/Control/EndLabel")
 tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")

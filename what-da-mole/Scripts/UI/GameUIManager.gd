@@ -42,7 +42,7 @@ func _updatestate(a):
 	if a == "game" :
 		_on_game_manager_e_ticket_update()
 	if a == "shop" :
-		r_playerPourcentageTicketsLabel.text = "SHOPPING TIME"
+		r_playerPourcentageTicketsLabel.text = "BREAK TIME ZZZ"
 		pass
 	pass
 
@@ -120,7 +120,7 @@ func _on_game_manager_e_ticket_update() -> void:
 		@warning_ignore("NARROWING_CONVERSION")
 		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 100)
 		if state == "game" :
-			r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
+			r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /800 ticket remaining"
 			r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	#print(tasticket.position.y)

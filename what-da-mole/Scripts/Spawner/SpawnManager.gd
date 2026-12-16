@@ -49,6 +49,7 @@ func ProcessSpawn(delta: float):
 	pass
 
 func ProcessWave():
+	
 	if _beatList[_beatIndexCurrent]._moleNumberMax == 0 :
 		wavenature.emit("shop")
 		pass
