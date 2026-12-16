@@ -5,11 +5,16 @@ extends Control
 @export var screen_shake: ColorRect
 @export var shop_face: Sprite2D
 @export var shop: Node2D
+@export var anim: AnimationPlayer
 @warning_ignore("UNUSED_SIGNAL")
 signal wrongtaupe
 
 
 func _ready() -> void:
+	
+	anim.play("ouverture")
+	
+	
 	for n in shop._slots:
 		n.e_slotClicked.connect(_face_sold)
 		pass
