@@ -16,5 +16,5 @@ script = ExtResource("4_513fn")
 _displayName = "Fortune's plush"
 _description = "Increase tickets gained per mole."
 _icon = ExtResource("3_iv3hq")
-_price = 15
+_price = 2
 _effects = Array[ExtResource("1_ipgye")]([SubResource("Resource_oev7u")])

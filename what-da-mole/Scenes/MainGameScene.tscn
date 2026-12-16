@@ -125,6 +125,43 @@ _moleNumberMin = 2
 _moleNumberMax = 3
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
+[sub_resource type="Animation" id="Animation_gb1ci"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fenetre_fx/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rtikl"]
+resource_name = "ouverture"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fenetre_fx/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u8ayb"]
+_data = {
+&"RESET": SubResource("Animation_gb1ci"),
+&"ouverture": SubResource("Animation_rtikl")
+}
+
 [node name="MainGameScene" type="Node2D" unique_id=865383631]
 
 [node name="Decors" type="Node2D" parent="." unique_id=1707372586]
@@ -279,7 +316,7 @@ _spawner = NodePath("../../../Spawner")
 [node name="ShopSlot1" parent="Decors/Shop" unique_id=880955580 instance=ExtResource("28_slot")]
 position = Vector2(1665, 621)
 input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("32_grid"), ExtResource("32_grid"), ExtResource("32_grid")])
+_itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("30_dmg"), ExtResource("32_grid"), ExtResource("32_grid")])
 _labelOffset = Vector2(97.55, 0)
 _colisionOffset = Vector2(7.315, 6.475)
 mirror_sprite_label = true
@@ -356,11 +393,26 @@ offset_bottom = 69.095
 text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
 
-[node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop") instance=ExtResource("18_5t7ax")]
+[node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop", "anim", "fade_screen") instance=ExtResource("18_5t7ax")]
 unique_name_in_owner = true
+offset_right = 1920.0
+offset_bottom = 1080.0
 faces = Array[CompressedTexture2D]([ExtResource("8_t753w"), ExtResource("20_a54ei"), ExtResource("21_1hbj2"), ExtResource("22_1hbj2")])
 shop_face = NodePath("../Decors/VisageOvni/Visage")
 shop = NodePath("../Decors/Shop")
+anim = NodePath("../AnimationPlayer")
+fade_screen = NodePath("ColorRect")
+
+[node name="ColorRect" type="ColorRect" parent="Fenetre_fx" unique_id=1667861216]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("38_rtikl")]
 z_index = 4096
@@ -385,3 +437,6 @@ position = Vector2(779, 736)
 MainGameScene = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320529814]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=544891357]
+libraries/ = SubResource("AnimationLibrary_u8ayb")
