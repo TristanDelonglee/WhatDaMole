@@ -53,7 +53,8 @@ func ProcessCooldown(delta: float):
 			GameManager.PenalizeComboEscape()
 		if (_desappearSound != null):
 			SoundPlayerManager.PlaySound(_desappearSound)
-		self.queue_free()
+		Anim.play_backwards("spawn_2")
+		#self.queue_free()
 
 
 func ProcessDesappear(delta: float):
@@ -61,8 +62,8 @@ func ProcessDesappear(delta: float):
 	self.modulate = Color(1, 1, 1, _desappearCooldownCurrent / _desappearCooldown)
 
 	if (_desappearCooldownCurrent < 0):
-		Anim.play("death")
-		self.queue_free()
+		Anim.play_backwards("spawn_2")
+		#self.queue_free()
 
 
 func TakeDamage(damage: int) -> void:
