@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 [resource]
 script = ExtResource("4_513fn")
 _displayName = "Fortune's plush"
-_description = "Increase tickets gained per mole."
+_description = "Gain 1 more ticket per Mole"
 _icon = ExtResource("3_iv3hq")
 _price = 15
 _effects = Array[ExtResource("1_ipgye")]([SubResource("Resource_oev7u")])
