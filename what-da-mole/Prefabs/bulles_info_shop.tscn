@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c5h4ut7upyl2s" path="res://pixil-frame-0 (6).png" id="1_hfpht"]
 [ext_resource type="Texture2D" uid="uid://8v6wvib5r71y" path="res://pixil-frame-0 (15).png" id="2_w70f0"]
-[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Minecraft.ttf" id="3_4xja0"]
+[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Assets/Fonts/Minecraft.ttf" id="3_4xja0"]
 
 [node name="BullesInfoShop" type="MarginContainer" unique_id=2008196388]
 offset_right = 1881.0

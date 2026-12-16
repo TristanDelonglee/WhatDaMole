@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvynbivm7alam"]
 
 [ext_resource type="Texture2D" uid="uid://c2ou8e8gvxxqb" path="res://pixil-frame-0 (14).png" id="2_8y6v8"]
-[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Minecraft.ttf" id="3_rvah5"]
+[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Assets/Fonts/Minecraft.ttf" id="3_rvah5"]
 [ext_resource type="Texture2D" uid="uid://42pjovymm712" path="res://pixil-frame-0 (12).png" id="4_3syu7"]
 [ext_resource type="Texture2D" uid="uid://c5h4ut7upyl2s" path="res://pixil-frame-0 (6).png" id="4_7mla0"]
 [ext_resource type="Texture2D" uid="uid://8v6wvib5r71y" path="res://pixil-frame-0 (15).png" id="5_857fx"]

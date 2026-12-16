@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bhlynk7lpekn7"
-path="res://.godot/imported/Pixelta.ttf-ce097a437497c779d0650359379c8cd9.fontdata"
+uid="uid://yk5taa3kf88w"
+path="res://.godot/imported/SIXTY.TTF-dcfcd1a06926a1d7eb6b8ec5c89127f0.fontdata"
 
 [deps]
 
-source_file="res://Pixelta.ttf"
-dest_files=["res://.godot/imported/Pixelta.ttf-ce097a437497c779d0650359379c8cd9.fontdata"]
+source_file="res://Assets/Fonts/SIXTY.TTF"
+dest_files=["res://.godot/imported/SIXTY.TTF-dcfcd1a06926a1d7eb6b8ec5c89127f0.fontdata"]
 
 [params]
 

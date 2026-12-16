@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://42pjovymm712" path="res://pixil-frame-0 (12).png" id="1_a35sn"]
 [ext_resource type="Texture2D" uid="uid://c2ou8e8gvxxqb" path="res://pixil-frame-0 (14).png" id="2_ix65a"]
-[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Minecraft.ttf" id="3_kcxdp"]
+[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Assets/Fonts/Minecraft.ttf" id="3_kcxdp"]
 
 [node name="BulleDialoguePnj" type="MarginContainer" unique_id=239429720]
 offset_left = 354.0
