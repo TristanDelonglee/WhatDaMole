@@ -15,11 +15,15 @@ func _ready() -> void:
 		pass
 	pass
 
-func _playfx(nmbr: int, corr: Vector2):
+func _playfx(nmbr: int, corr: Vector2, a=1):
 	var instance = fx_array[nmbr].instantiate()
 	instance.position = corr
 	if "emitting" in instance:
 		instance.emitting = true
+	if nmbr == 13 :
+		instance.set("amount", a)
+		print(instance.amount)
+		pass
 		
 	add_child(instance)
 	pass

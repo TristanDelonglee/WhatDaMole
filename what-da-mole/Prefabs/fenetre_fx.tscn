@@ -97,6 +97,6 @@ position = Vector2(-14, -644)
 visible = false
 position = Vector2(-14, -636)
 
-[node name="Ticket" parent="." unique_id=774871620 instance=ExtResource("16_f81lo")]
+[node name="Ticket" parent="." unique_id=774871620 node_paths=PackedStringArray("emitters") instance=ExtResource("16_f81lo")]
 visible = false
-emitting = false
+emitters = []
