@@ -2,6 +2,106 @@
 
 [ext_resource type="Script" uid="uid://cufojfgng23ka" path="res://Scripts/UI/Settings.gd" id="1_qqnya"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="2_hg628"]
+[ext_resource type="Texture2D" uid="uid://b7rj2cc68obj6" path="res://Assets_Option/PlaceHolder_Fond_Options.png" id="3_bdxpv"]
+[ext_resource type="Texture2D" uid="uid://dweu4r772tgrc" path="res://Assets_Option/Icone_Son.png" id="4_jpdgi"]
+[ext_resource type="Texture2D" uid="uid://ykci0uniwps" path="res://Assets_Option/Slider_Vide_Bleu.png" id="5_6f4k2"]
+[ext_resource type="Texture2D" uid="uid://7uijl5udj8jw" path="res://Assets_Option/Options_Son_Hover.png" id="5_yfx2d"]
+[ext_resource type="Texture2D" uid="uid://35nskrh6j6ed" path="res://Assets_Option/Slider_Rempli_Bleu.png" id="6_bdxpv"]
+[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Assets/Fonts/Minecraft.ttf" id="7_ksf6h"]
+[ext_resource type="Texture2D" uid="uid://b6einlfrmq1eg" path="res://Assets_Option/Slider_Vide_Rose.png" id="8_34to5"]
+[ext_resource type="Texture2D" uid="uid://bsdlr3mcpm0w7" path="res://Assets_Option/Icone_Alien.png" id="8_viydq"]
+[ext_resource type="Texture2D" uid="uid://d3l65mtx44c2a" path="res://Assets_Option/Slider_Rempli_Rose.png" id="9_21smx"]
+[ext_resource type="Texture2D" uid="uid://bdnck6ar2fhof" path="res://Assets_Option/Options_Alien_Hover.png" id="10_g1sm3"]
+[ext_resource type="Texture2D" uid="uid://1adhemk1xd55" path="res://Assets_Option/Jaune_Jauge_Vide.png" id="10_jpdgi"]
+[ext_resource type="Texture2D" uid="uid://cep515bior407" path="res://Assets_Option/Icone_Marteau.png" id="11_1k6i7"]
+[ext_resource type="Texture2D" uid="uid://doe3u3g73vxvt" path="res://Assets_Option/Jaune_Jauge_Rempli.png" id="11_mrk6e"]
+[ext_resource type="Texture2D" uid="uid://myx1cox6c06b" path="res://Assets_Option/Slider_Vide_Vert.png" id="12_oa66i"]
+[ext_resource type="Texture2D" uid="uid://holueh2jwoja" path="res://Assets_Option/Options_Marteau_Hover.png" id="13_k0hbd"]
+[ext_resource type="Texture2D" uid="uid://ko1fpv2n0srr" path="res://Assets_Option/Slider_Rempli_Vert.png" id="13_viydq"]
+[ext_resource type="Texture2D" uid="uid://bttjivghog0pw" path="res://Assets_Option/Icone_Etoile.png" id="14_yfx2d"]
+[ext_resource type="Texture2D" uid="uid://dmopc7ydqxfre" path="res://Assets_Option/Options_Etoile_Hover.png" id="15_1k6i7"]
+[ext_resource type="Texture2D" uid="uid://dbfp66y26ojor" path="res://Assets_Option/Icone_Fleche.png" id="17_cdyqt"]
+[ext_resource type="Texture2D" uid="uid://bvjfr82disbt3" path="res://Assets_Option/Slider_Vide_Violet.png" id="18_oa66i"]
+[ext_resource type="Texture2D" uid="uid://du0o3gj8awgu1" path="res://Assets_Option/Slider_Rempli_Violet.png" id="19_viydq"]
+[ext_resource type="Texture2D" uid="uid://c202hwreoq2tb" path="res://Assets_Option/Options_Souris_Hover.png" id="21_g1sm3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_awmou"]
+texture = ExtResource("5_6f4k2")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 35.0
+texture_margin_bottom = 10.0
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6jd3r"]
+texture = ExtResource("6_bdxpv")
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_viydq"]
+font = ExtResource("7_ksf6h")
+font_size = 31
+font_color = Color(0.5607596, 1, 0.96264875, 1)
+shadow_size = 15
+shadow_color = Color(0.17227753, 0.103812195, 0.2734375, 1)
+shadow_offset = Vector2(3.9, 3.845)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pke3u"]
+texture = ExtResource("12_oa66i")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 35.0
+texture_margin_bottom = 10.0
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kfnrp"]
+texture = ExtResource("13_viydq")
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tcskm"]
+texture = ExtResource("8_34to5")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 35.0
+texture_margin_bottom = 10.0
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fry7h"]
+texture = ExtResource("9_21smx")
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34to5"]
+texture = ExtResource("10_jpdgi")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 35.0
+texture_margin_bottom = 10.0
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21smx"]
+texture = ExtResource("11_mrk6e")
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oa66i"]
+texture = ExtResource("18_oa66i")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 35.0
+texture_margin_bottom = 10.0
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_viydq"]
+texture = ExtResource("19_viydq")
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
 
 [node name="Settings" type="Control" unique_id=1084285577]
 layout_mode = 3
@@ -26,35 +126,162 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1730707484]
 layout_mode = 2
 
-[node name="VolumeTxt" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2072329903]
-layout_mode = 2
-text = "Volume"
+[node name="Fond_Placeholder_Options" type="Sprite2D" parent="." unique_id=912802465]
+position = Vector2(958, 537.00006)
+scale = Vector2(2.5228455, 2.5058415)
+texture = ExtResource("3_bdxpv")
 
-[node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1943176835]
-layout_mode = 2
-value = 100.0
+[node name="Ombre_Master" type="Polygon2D" parent="." unique_id=391876905]
+position = Vector2(762, 335)
+color = Color(0.19219244, 0.09876065, 0.26953125, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 83, 13, 101, 208, 101, 425, 102, 424, 39, 414, 29)
 
-[node name="MuteTxt" type="Label" parent="MarginContainer/VBoxContainer" unique_id=28632113]
-layout_mode = 2
-text = "Mute"
+[node name="Ombre_Ambiance" type="Polygon2D" parent="." unique_id=609619968]
+position = Vector2(760, 479)
+color = Color(0.19219244, 0.09876065, 0.26953125, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 83, 13, 101, 208, 101, 331.55212, 101.569336, 425, 102, 424, 39, 414, 29, 330.06677, 39.947815)
 
-[node name="CheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer" unique_id=350395724]
-layout_mode = 2
+[node name="Ombre_sfx" type="Polygon2D" parent="." unique_id=1155233382]
+position = Vector2(754, 625)
+color = Color(0.19219244, 0.09876065, 0.26953125, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 83, 13, 101, 208, 101, 331.55212, 101.569336, 425, 102, 424, 39, 414, 29, 330.06677, 39.947815)
 
-[node name="SensitivityTxt" type="Label" parent="MarginContainer/VBoxContainer" unique_id=702091132]
-layout_mode = 2
-text = "Sensitivity"
+[node name="Ombre_Ui" type="Polygon2D" parent="." unique_id=1093817348]
+position = Vector2(752, 767)
+color = Color(0.19219244, 0.09876065, 0.26953125, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 83, 13, 101, 208, 101, 331.55212, 101.569336, 425, 102, 424, 39, 414, 29, 330.06677, 39.947815)
 
-[node name="SensitivitySlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1558106711]
-layout_mode = 2
+[node name="Ombre_sens" type="Polygon2D" parent="." unique_id=1956404809]
+position = Vector2(752, 930)
+color = Color(0.19219244, 0.09876065, 0.26953125, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 83, 13, 101, 208, 101, 331.55212, 101.569336, 425, 102, 424, 39, 414, 29, 330.06677, 39.947815)
+
+[node name="Options_Master" type="HSlider" parent="." unique_id=946933087]
+layout_mode = 0
+offset_left = 762.0
+offset_top = 333.0
+offset_right = 1176.0
+offset_bottom = 443.0
+theme_override_icons/grabber = ExtResource("4_jpdgi")
+theme_override_icons/grabber_highlight = ExtResource("5_yfx2d")
+theme_override_styles/slider = SubResource("StyleBoxTexture_awmou")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_6jd3r")
+
+[node name="Label" type="Label" parent="Options_Master" unique_id=1167863275]
+layout_mode = 0
+offset_left = 155.0
+offset_top = -10.0
+offset_right = 225.0
+offset_bottom = 7.0
+theme_override_fonts/font = ExtResource("7_ksf6h")
+theme_override_font_sizes/font_size = 36
+text = "MASTER"
+label_settings = SubResource("LabelSettings_viydq")
+
+[node name="Options_Ambiance" type="HSlider" parent="." unique_id=393793360]
+self_modulate = Color(0.98895144, 1, 0.9917136, 1)
+layout_mode = 0
+offset_left = 760.0
+offset_top = 478.0
+offset_right = 1174.0
+offset_bottom = 588.0
+theme_override_icons/grabber = ExtResource("8_viydq")
+theme_override_icons/grabber_highlight = ExtResource("10_g1sm3")
+theme_override_styles/slider = SubResource("StyleBoxTexture_pke3u")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_kfnrp")
+value = 71.0
+
+[node name="Label2" type="Label" parent="Options_Ambiance" unique_id=1799188944]
+layout_mode = 0
+offset_left = 146.0
+offset_top = -17.0
+offset_right = 305.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("7_ksf6h")
+theme_override_font_sizes/font_size = 29
+text = "AMBIANCE"
+label_settings = SubResource("LabelSettings_viydq")
+
+[node name="Options_SFX" type="HSlider" parent="." unique_id=82123878]
+layout_mode = 0
+offset_left = 754.0
+offset_top = 622.0
+offset_right = 1168.0
+offset_bottom = 726.0
+theme_override_icons/grabber = ExtResource("11_1k6i7")
+theme_override_icons/grabber_highlight = ExtResource("13_k0hbd")
+theme_override_styles/slider = SubResource("StyleBoxTexture_tcskm")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_fry7h")
 value = 50.0
 
-[node name="BackBtn" type="Button" parent="MarginContainer" unique_id=1653435729]
-layout_mode = 2
+[node name="Label" type="Label" parent="Options_SFX" unique_id=1436645320]
+layout_mode = 0
+offset_left = 190.0
+offset_top = -24.0
+offset_right = 250.0
+offset_bottom = 8.0
+theme_override_fonts/font = ExtResource("7_ksf6h")
+theme_override_font_sizes/font_size = 29
+text = "SFX"
+label_settings = SubResource("LabelSettings_viydq")
+
+[node name="Options_UI" type="HSlider" parent="." unique_id=199277310]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 766.0
+offset_right = 1166.0
+offset_bottom = 876.0
+theme_override_icons/grabber = ExtResource("14_yfx2d")
+theme_override_icons/grabber_highlight = ExtResource("15_1k6i7")
+theme_override_styles/slider = SubResource("StyleBoxTexture_34to5")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_21smx")
+value = 50.0
+
+[node name="Label2" type="Label" parent="Options_UI" unique_id=1081779592]
+layout_mode = 0
+offset_left = 196.0
+offset_top = -21.0
+offset_right = 230.0
+offset_bottom = 11.0
+theme_override_fonts/font = ExtResource("7_ksf6h")
+theme_override_font_sizes/font_size = 29
+text = "UI"
+label_settings = SubResource("LabelSettings_viydq")
+
+[node name="Options_Sens" type="HSlider" parent="." unique_id=592907647]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 927.0
+offset_right = 1166.0
+offset_bottom = 1037.0
+theme_override_icons/grabber = ExtResource("17_cdyqt")
+theme_override_icons/grabber_highlight = ExtResource("21_g1sm3")
+theme_override_styles/slider = SubResource("StyleBoxTexture_oa66i")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_viydq")
+value = 30.0
+
+[node name="Label" type="Label" parent="Options_Sens" unique_id=304622764]
+layout_mode = 0
+offset_left = 176.0
+offset_top = -24.0
+offset_right = 263.0
+offset_bottom = 21.0
+theme_override_fonts/font = ExtResource("7_ksf6h")
+theme_override_font_sizes/font_size = 29
+text = "SENS"
+label_settings = SubResource("LabelSettings_viydq")
+
+[node name="BackBtn" type="Button" parent="." unique_id=1653435729]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 953.0
+offset_right = 597.0
+offset_bottom = 1005.0
 text = "Back"
 
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/VolumeSlider" to="." method="_on_volume_value_changed"]
-[connection signal="toggled" from="MarginContainer/VBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/SensitivitySlider" to="." method="_on_sensitivity_slider_value_changed"]
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/SensitivitySlider" to="." method="_on_volume_value_changed"]
-[connection signal="pressed" from="MarginContainer/BackBtn" to="." method="_on_back_btn_pressed"]
+[connection signal="pressed" from="BackBtn" to="." method="_on_back_btn_pressed"]
