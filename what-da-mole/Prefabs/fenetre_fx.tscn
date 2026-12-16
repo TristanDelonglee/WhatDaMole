@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://by03b3fo4gsni"]
+
+[ext_resource type="Script" uid="uid://bdimebk7u04s0" path="res://Scenes/fenetre_fx.gd" id="1_bxjk3"]
+[ext_resource type="PackedScene" uid="uid://bx06k308us36r" path="res://Assets/FX_scenes/bonk.tscn" id="2_f81lo"]
+[ext_resource type="PackedScene" uid="uid://dluyudrelbjwv" path="res://Assets/FX_scenes/spawn.tscn" id="3_rngo4"]
+[ext_resource type="PackedScene" uid="uid://c26nvasrfxd7x" path="res://Assets/FX_scenes/wrong_taupe.tscn" id="4_66b2a"]
+[ext_resource type="PackedScene" uid="uid://461wjhxjamk" path="res://Assets/FX_scenes/poussiere.tscn" id="5_67qew"]
+[ext_resource type="PackedScene" uid="uid://bw5ardoyx1gwk" path="res://Assets/FX_scenes/default_hit.tscn" id="6_m7his"]
+[ext_resource type="PackedScene" uid="uid://dptb2vo07xq6f" path="res://Assets/FX_scenes/combo/combo_1.tscn" id="7_to37r"]
+[ext_resource type="PackedScene" uid="uid://ck1ns1rx03oso" path="res://Assets/FX_scenes/combo/combo_2.tscn" id="8_ypqms"]
+[ext_resource type="PackedScene" uid="uid://bptmd6ib1crm1" path="res://Assets/FX_scenes/combo/combo_3.tscn" id="9_wv84c"]
+[ext_resource type="PackedScene" uid="uid://dg5d53cut452d" path="res://Assets/FX_scenes/combo/combo_4.tscn" id="10_tgr8k"]
+[ext_resource type="PackedScene" uid="uid://d33gcyfob1hsl" path="res://Assets/FX_scenes/combo/combo_5.tscn" id="11_wxbvt"]
+[ext_resource type="PackedScene" uid="uid://cj4ejemp8ccnp" path="res://Assets/FX_scenes/combo/combo_6.tscn" id="12_g8dgj"]
+[ext_resource type="PackedScene" uid="uid://dvwmfgsl5a583" path="res://Assets/FX_scenes/combo/combo_7.tscn" id="13_r22od"]
+[ext_resource type="PackedScene" uid="uid://dpnocwrv8tae7" path="res://Assets/FX_scenes/combo/combo_8.tscn" id="14_uta44"]
+[ext_resource type="Shader" uid="uid://c04y1ialv0oc6" path="res://Assets/shaders/screenshake.gdshader" id="15_4biv5"]
+[ext_resource type="PackedScene" uid="uid://dwxypt0bmjvj3" path="res://Assets/FX_scenes/ticket.tscn" id="16_f81lo"]
+[ext_resource type="PackedScene" uid="uid://bdb5pgb0hitxg" path="res://Assets/FX_scenes/achat.tscn" id="17_rngo4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f5ox4"]
+shader = ExtResource("15_4biv5")
+shader_parameter/ShakeStrength = 0.0
+shader_parameter/FactorA = Vector2(100, 100)
+shader_parameter/FactorB = Vector2(1, 1)
+shader_parameter/magnitude = Vector2(0.01, 0.01)
+
+[node name="Fenetre_fx" type="Control" unique_id=427341374 node_paths=PackedStringArray("screen_shake")]
+z_index = 500
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bxjk3")
+fx_array = Array[PackedScene]([ExtResource("2_f81lo"), ExtResource("3_rngo4"), ExtResource("4_66b2a"), ExtResource("5_67qew"), ExtResource("6_m7his"), ExtResource("7_to37r"), ExtResource("8_ypqms"), ExtResource("9_wv84c"), ExtResource("10_tgr8k"), ExtResource("11_wxbvt"), ExtResource("12_g8dgj"), ExtResource("13_r22od"), ExtResource("14_uta44"), ExtResource("16_f81lo")])
+screen_shake = NodePath("CanvasLayer/Screenshake")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=367405984]
+layer = 15
+
+[node name="Screenshake" type="ColorRect" parent="CanvasLayer" unique_id=1524430727]
+material = SubResource("ShaderMaterial_f5ox4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Default_hit" parent="." unique_id=1393542520 instance=ExtResource("6_m7his")]
+visible = false
+z_index = 10
+
+[node name="Bonk" parent="." unique_id=421146213 instance=ExtResource("2_f81lo")]
+visible = false
+explosiveness = 0.1
+
+[node name="Spawn" parent="." unique_id=554613243 instance=ExtResource("3_rngo4")]
+visible = false
+
+[node name="wrongTaupe" parent="." unique_id=1497194416 instance=ExtResource("4_66b2a")]
+visible = false
+position = Vector2(955, 498)
+
+[node name="Combo1" parent="." unique_id=1935370620 instance=ExtResource("7_to37r")]
+visible = false
+
+[node name="Combo2" parent="." unique_id=1714686281 instance=ExtResource("8_ypqms")]
+visible = false
+position = Vector2(-14, -168)
+
+[node name="Combo3" parent="." unique_id=2029269910 instance=ExtResource("9_wv84c")]
+visible = false
+position = Vector2(-14, -316)
+
+[node name="Combo4" parent="." unique_id=555945267 instance=ExtResource("10_tgr8k")]
+visible = false
+position = Vector2(-14, -446)
+
+[node name="Combo5" parent="." unique_id=1257771895 instance=ExtResource("11_wxbvt")]
+visible = false
+position = Vector2(-14, -547)
+
+[node name="Combo6" parent="." unique_id=1674243337 instance=ExtResource("12_g8dgj")]
+visible = false
+position = Vector2(-14, -644)
+
+[node name="Combo7" parent="." unique_id=707468403 instance=ExtResource("13_r22od")]
+visible = false
+position = Vector2(-14, -644)
+
+[node name="Combo8" parent="." unique_id=192892059 instance=ExtResource("14_uta44")]
+visible = false
+position = Vector2(-14, -636)
+
+[node name="Ticket" parent="." unique_id=774871620 node_paths=PackedStringArray("emitters") instance=ExtResource("16_f81lo")]
+visible = false
+emitters = []
+
+[node name="GPUParticles2D" parent="." unique_id=405354679 instance=ExtResource("17_rngo4")]
+visible = false

@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var emitters : Array[GPUParticles2D]
-var lifeTime = 0
+@export var lifeTime = 0
 
 func _ready() -> void:
 	startEmitters()

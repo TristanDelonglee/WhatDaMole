@@ -9,9 +9,17 @@ point_count = 4
 [sub_resource type="CurveTexture" id="CurveTexture_srjhj"]
 curve = SubResource("Curve_phe81")
 
+[sub_resource type="Curve" id="Curve_aynqu"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 360), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aynqu"]
+curve = SubResource("Curve_aynqu")
+
 [sub_resource type="Curve" id="Curve_73qxa"]
-_data = [Vector2(0, 0.2247706), 0.0, 0.0, 0, 0, Vector2(0.37109372, 0.49082565), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.1192074, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.20703125, 0.31603777), 0.0, 0.0, 0, 0, Vector2(0.29296875, 0.24528301), 0.0, 0.0, 0, 0, Vector2(0.60546875, 0.25), 0.0, 0.0, 0, 0, Vector2(0.65234375, 0.3490566), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.1192074, 0.0, 0, 0]
+point_count = 6
 
 [sub_resource type="CurveTexture" id="CurveTexture_7l53p"]
 curve = SubResource("Curve_73qxa")
@@ -20,10 +28,11 @@ curve = SubResource("Curve_73qxa")
 particle_flag_disable_z = true
 direction = Vector3(-1, -1, 0)
 spread = 0.0
-angular_velocity_min = -1.6093254e-05
-angular_velocity_max = -1.6093254e-05
-radial_velocity_min = -2.2351742e-05
-radial_velocity_max = -2.2351742e-05
+angular_velocity_min = 0.9999839
+angular_velocity_max = 0.9999839
+angular_velocity_curve = SubResource("CurveTexture_aynqu")
+radial_velocity_min = 112.72997
+radial_velocity_max = 112.72997
 gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveTexture_7l53p")
 alpha_curve = SubResource("CurveTexture_srjhj")
@@ -31,8 +40,8 @@ hue_variation_min = -2.2351742e-08
 hue_variation_max = 0.7
 
 [node name="Bonk" type="GPUParticles2D" unique_id=421146213]
-emitting = false
+amount = 3
 texture = ExtResource("1_aynqu")
-one_shot = true
+lifetime = 0.5
 explosiveness = 0.5
 process_material = SubResource("ParticleProcessMaterial_cht82")

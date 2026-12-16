@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cf0tsdhqkmi50"]
+
+[ext_resource type="Script" uid="uid://npjdsj2gwk5f" path="res://Scripts/Grid/CellManager.gd" id="1_tf5rp"]
+[ext_resource type="Texture2D" uid="uid://budfrmixsbq0c" path="res://Assets/Sprite_enviro/trou_arriere.png" id="2_7g4dk"]
+[ext_resource type="Texture2D" uid="uid://buby5wux2nugj" path="res://Assets/Sprite_enviro/trou_avant.png" id="3_gfo3m"]
+
+[node name="Cell" type="Node2D" unique_id=76692537]
+script = ExtResource("1_tf5rp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1798854327]
+z_index = 1
+texture = ExtResource("2_7g4dk")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2095455260]
+z_index = 5
+texture = ExtResource("3_gfo3m")

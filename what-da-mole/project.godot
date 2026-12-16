@@ -11,12 +11,16 @@ config_version=5
 [application]
 
 config/name="WhatDaMole"
-config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+run/main_scene="uid://bct8bobh8seaj"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://addons/credits/icon.svg"
 
 [autoload]
 
-flowerwall_crt="*uid://cc1fomjf362h5"
+GameManager="*uid://bo3ciey2gjv61"
+SoundPlayerManager="*uid://ckt8s73cuk3j6"
+flowerwall_crt="*res://addons/flowerwall_crt/scenes/flowerwall_crt.tscn"
+SpawnEnums="*uid://c1ddrnnx4sg0x"
 
 [display]
 
@@ -28,6 +32,31 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/flowerwall_crt/plugin.cfg")
+
+[input]
+
+HammerBeat={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 1,
+"position": Vector2(369, 13),
+"global_position": Vector2(383, 86),
+"factor": 1.0,
+"button_index": 1,
+"canceled": false,
+"pressed": true,
+"double_click": false,
+"script": null
+)]
+}
 
 [physics]
 
