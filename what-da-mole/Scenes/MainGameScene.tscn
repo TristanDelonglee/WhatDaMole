@@ -393,7 +393,7 @@ offset_bottom = 69.095
 text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
 
-[node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop", "anim") instance=ExtResource("18_5t7ax")]
+[node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop", "anim", "fade_screen") instance=ExtResource("18_5t7ax")]
 unique_name_in_owner = true
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -401,8 +401,10 @@ faces = Array[CompressedTexture2D]([ExtResource("8_t753w"), ExtResource("20_a54e
 shop_face = NodePath("../Decors/VisageOvni/Visage")
 shop = NodePath("../Decors/Shop")
 anim = NodePath("../AnimationPlayer")
+fade_screen = NodePath("ColorRect")
 
 [node name="ColorRect" type="ColorRect" parent="Fenetre_fx" unique_id=1667861216]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
