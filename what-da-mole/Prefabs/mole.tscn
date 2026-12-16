@@ -135,9 +135,10 @@ _data = {
 &"spawn": SubResource("Animation_x4nw8")
 }
 
-[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
+[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim", "_sprite")]
 script = ExtResource("1_u6efl")
 Anim = NodePath("AnimationPlayer")
+_sprite = NodePath("Alien")
 fx_array = Array[PackedScene]([ExtResource("2_eopuq"), ExtResource("3_imh38")])
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")

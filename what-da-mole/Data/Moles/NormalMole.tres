@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MoleData" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_mole")
+_id = &"normal"
+_displayName = "Taupe classique"
+_icon = ExtResource("2_icon")

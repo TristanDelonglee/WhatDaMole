@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://bekdw7370o584"]
+
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Texture2D" uid="uid://coj0wu4gvkcl5" path="res://Assets/Sprite_taupe/Explosion.png" id="3_c12kc"]
+[ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://dxqd7bua18tfo" path="res://Scripts/Mole/Effects/MoleCrossExplosionEffectData.gd" id="4_explosion"]
+
+[sub_resource type="Resource" id="Resource_explosion"]
+script = ExtResource("4_explosion")
+metadata/_custom_type_script = "uid://dxqd7bua18tfo"
+
+[resource]
+script = ExtResource("1_mole")
+_id = &"explosive"
+_displayName = "Taupe explosive"
+_icon = ExtResource("3_c12kc")
+_scaleMultiplier = 0.35
+_deathEffects = Array[ExtResource("3_effect")]([SubResource("Resource_explosion")])

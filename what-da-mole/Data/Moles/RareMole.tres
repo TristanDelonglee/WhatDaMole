@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://rcvulbagwmhb"]
+
+[ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="1_2y1n3"]
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Texture2D" uid="uid://djp1sh58w4ndd" path="res://Assets/Sprite_taupe/TaupeShiny.png" id="2_2joxm"]
+
+[resource]
+script = ExtResource("1_mole")
+_id = &"rare"
+_displayName = "Taupe dorée"
+_icon = ExtResource("2_2joxm")
+_scaleMultiplier = 0.35
+_ticketMultiplier = 5.0

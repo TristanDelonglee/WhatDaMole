@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://uyfpmn0dsupa"]
+
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Texture2D" uid="uid://2fbk6f2foknf" path="res://Assets/Sprite_taupe/TaupeSoutient.png" id="2_plfdn"]
+[ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://dfl214eugi8vi" path="res://Scripts/Mole/Effects/MoleProtectNeighborsEffectData.gd" id="4_protect"]
+
+[sub_resource type="Resource" id="Resource_protect"]
+script = ExtResource("4_protect")
+metadata/_custom_type_script = "uid://dfl214eugi8vi"
+
+[resource]
+script = ExtResource("1_mole")
+_id = &"support"
+_displayName = "Taupe de soutien"
+_icon = ExtResource("2_plfdn")
+_scaleMultiplier = 0.35
+_spawnEffects = Array[ExtResource("3_effect")]([SubResource("Resource_protect")])
