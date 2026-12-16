@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bggpo46wd26kv"]
+
+[ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Assets/shaders/Panning.gdshader" id="1_pjcli"]
+[ext_resource type="Texture2D" uid="uid://dyb2sx2hn5hi8" path="res://Assets/Sprite_enviro/texture_visage_ovni.png" id="2_ukxd8"]
+[ext_resource type="Texture2D" uid="uid://sttqx8sumsr6" path="res://Assets/Sprite_enviro/visage_speaking.png" id="3_025c1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b6k1f"]
+shader = ExtResource("1_pjcli")
+shader_parameter/speed = Vector2(0, -0.2)
+
+[sub_resource type="Curve" id="Curve_b6k1f"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7522936, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_b6k1f"]
+curve = SubResource("Curve_b6k1f")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b6k1f"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(960, 1, 1)
+direction = Vector3(0, 50, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 50.0
+scale_max = 50.0
+scale_curve = SubResource("CurveTexture_b6k1f")
+color = Color(0.2627451, 1, 0.94509804, 1)
+
+[sub_resource type="Curve" id="Curve_tggdq"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7522936, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vqxag"]
+curve = SubResource("Curve_tggdq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qe277"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(960, 1, 1)
+direction = Vector3(0, -50, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 50.0
+scale_max = 50.0
+scale_curve = SubResource("CurveTexture_vqxag")
+color = Color(0.2627451, 1, 0.94509804, 1)
+
+[node name="transition_ecran" type="Control" unique_id=1605354449]
+z_index = 500
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=743977275]
+material = SubResource("ShaderMaterial_b6k1f")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1228.0
+offset_bottom = -1228.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ukxd8")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="ColorRect" unique_id=145373900]
+position = Vector2(943, 1054)
+amount = 300
+process_material = SubResource("ParticleProcessMaterial_b6k1f")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="ColorRect" unique_id=1363250768]
+position = Vector2(943, 13)
+amount = 200
+process_material = SubResource("ParticleProcessMaterial_qe277")
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1636236433]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.5
+offset_right = 100.0
+offset_bottom = 100.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_025c1")

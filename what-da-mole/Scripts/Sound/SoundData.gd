@@ -17,13 +17,20 @@ extends Resource
 @warning_ignore("UNUSED_PRIVATE_CLASS_VARIABLE")
 @export_tool_button("Play random", "AudioStreamPlayer") var _playTestButton: Callable = _play_test_sound
 func _play_test_sound() -> void:
+	if (!Engine.is_editor_hint()):
+		return
+
 	if _sounds.is_empty():
 		push_warning("SoundPlayerManager: SoundData null or no sounds")
 		return
 
-	var player := AudioStreamPlayer.new()
-	EditorInterface.get_base_control().add_child(player)
+	var editorInterface: Object = Engine.get_singleton("EditorInterface")
+	if (!editorInterface):
+		return
 
+	var player := AudioStreamPlayer.new()
+	editorInterface.get_base_control().add_child(player)
+	
 	player.stream = _sounds.pick_random()
 	player.pitch_scale = randf_range(
 		minf(_pitchMin, _pitchMax),

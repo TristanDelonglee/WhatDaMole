@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://dvwmfgsl5a583" path="res://Assets/FX_scenes/combo/combo_7.tscn" id="13_r22od"]
 [ext_resource type="PackedScene" uid="uid://dpnocwrv8tae7" path="res://Assets/FX_scenes/combo/combo_8.tscn" id="14_uta44"]
 [ext_resource type="Shader" uid="uid://c04y1ialv0oc6" path="res://Assets/shaders/screenshake.gdshader" id="15_4biv5"]
+[ext_resource type="PackedScene" uid="uid://dwxypt0bmjvj3" path="res://Assets/FX_scenes/ticket.tscn" id="16_f81lo"]
+[ext_resource type="PackedScene" uid="uid://bdb5pgb0hitxg" path="res://Assets/FX_scenes/achat.tscn" id="17_rngo4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f5ox4"]
 shader = ExtResource("15_4biv5")
@@ -29,13 +31,11 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_bxjk3")
-fx_array = Array[PackedScene]([ExtResource("2_f81lo"), ExtResource("3_rngo4"), ExtResource("4_66b2a"), ExtResource("5_67qew"), ExtResource("6_m7his"), ExtResource("7_to37r"), ExtResource("8_ypqms"), ExtResource("9_wv84c"), ExtResource("10_tgr8k"), ExtResource("11_wxbvt"), ExtResource("12_g8dgj"), ExtResource("13_r22od"), ExtResource("14_uta44")])
+fx_array = Array[PackedScene]([ExtResource("2_f81lo"), ExtResource("3_rngo4"), ExtResource("4_66b2a"), ExtResource("5_67qew"), ExtResource("6_m7his"), ExtResource("7_to37r"), ExtResource("8_ypqms"), ExtResource("9_wv84c"), ExtResource("10_tgr8k"), ExtResource("11_wxbvt"), ExtResource("12_g8dgj"), ExtResource("13_r22od"), ExtResource("14_uta44"), ExtResource("16_f81lo")])
 screen_shake = NodePath("CanvasLayer/Screenshake")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=367405984]
@@ -95,3 +95,10 @@ position = Vector2(-14, -644)
 [node name="Combo8" parent="." unique_id=192892059 instance=ExtResource("14_uta44")]
 visible = false
 position = Vector2(-14, -636)
+
+[node name="Ticket" parent="." unique_id=774871620 node_paths=PackedStringArray("emitters") instance=ExtResource("16_f81lo")]
+visible = false
+emitters = []
+
+[node name="GPUParticles2D" parent="." unique_id=405354679 instance=ExtResource("17_rngo4")]
+visible = false

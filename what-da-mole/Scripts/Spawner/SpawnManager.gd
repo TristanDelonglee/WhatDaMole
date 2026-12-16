@@ -15,9 +15,17 @@ var _cooldownCurrent: float
 var _remainWave: int
 var _beatIndexCurrent: int
 
+# Shop modificators
+var _unlockedMoles: Array[MoleRateData] = []
+var _delayBetweenWavesShopIncrease: float = 0.0
+var _ticketMoleShopIncrease: int = 0
+var _moleTimeShopIncrease: float = 0.0
+
+signal wavenature(a)
+
 func _ready() -> void:
 	_beatIndexCurrent = 0
-	_cooldownCurrent = _beatList[_beatIndexCurrent]._delayBetweenWaves
+	_cooldownCurrent = _beatList[_beatIndexCurrent]._delayBetweenWaves + _delayBetweenWavesShopIncrease
 	_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
 	pass
 
@@ -32,7 +40,7 @@ func ProcessSpawn(delta: float):
 		_cooldownCurrent -= delta
 		return
 	
-	if(_beatIndexCurrent >= _beatList.size()):
+	if (_beatIndexCurrent >= _beatList.size()):
 		_spawnEnabled = false
 		GameManager.EndGame()
 		return
@@ -41,19 +49,33 @@ func ProcessSpawn(delta: float):
 	pass
 
 func ProcessWave():
-	var cellToSpawn: CellManager = null
-	var moleNumber: int = _beatList[_beatIndexCurrent].GetMoleNumber()
-	for n in moleNumber:
-		print("spawn mole")
-		cellToSpawn = _grid.GetRandomEmptyCellCoord()
-		if cellToSpawn == null:
-			push_error("SpawnManager: cellToSpawn == null")
-			break
-		
-		var mole = GetRandomMole().instantiate()
-		mole.SetZIndex(cellToSpawn.z_index + _moleZindex) # Mole zindex setup during instantiation
-		mole.SetupStats(_beatList[_beatIndexCurrent]._moleTime, _beatList[_beatIndexCurrent]._healthMole)
-		cellToSpawn.SetMole(mole)
+	
+	if _beatList[_beatIndexCurrent]._moleNumberMax == 0 :
+		wavenature.emit("shop")
+		pass
+	else :
+		wavenature.emit("game")
+		var cellToSpawn: CellManager = null
+		var moleNumber: int = _beatList[_beatIndexCurrent].GetMoleNumber()
+		print("SpawnManager(ProcessWave): " + str(moleNumber))
+		for n in moleNumber:
+			cellToSpawn = _grid.GetRandomEmptyCellCoord()
+			if (cellToSpawn == null):
+				push_error("SpawnManager: cellToSpawn is null")
+				break
+			
+			var moleScene: Resource = GetRandomMole()
+			if (moleScene == null):
+				push_error("SpawnManager: moleScene is null")
+				break
+
+			var mole = moleScene.instantiate()
+			mole.SetZIndex(cellToSpawn.z_index + _moleZindex) # Mole zindex setup during instantiation
+			mole.SetupStats(_beatList[_beatIndexCurrent]._moleTime + _moleTimeShopIncrease, _beatList[_beatIndexCurrent]._healthMole, _ticketMoleShopIncrease)
+			print("spawn mole : " + str(_beatList[_beatIndexCurrent]._moleTime + _moleTimeShopIncrease) + "s")
+			cellToSpawn.SetMole(mole)
+			pass
+		pass
 
 	print("beat index" + str(_beatIndexCurrent))
 	_remainWave -= 1
@@ -63,22 +85,18 @@ func ProcessWave():
 		if (_beatIndexCurrent >= _beatList.size()):
 			return
 		else:
-			match _beatList[_beatIndexCurrent-1]._beatGridGrowingType:
+			match _beatList[_beatIndexCurrent - 1]._beatGridGrowingType:
 				SpawnEnums.BeatGridGrowingType.COLUMN:
-					print("COLUMN")
 					_grid.IncreaseGridSize(true, false)
 				SpawnEnums.BeatGridGrowingType.ROW:
-					print("ROW")
 					_grid.IncreaseGridSize(false, true)
 				SpawnEnums.BeatGridGrowingType.BOTH:
-					print("BOTH")
 					_grid.IncreaseGridSize(true, true)
 				SpawnEnums.BeatGridGrowingType.NONE:
-					print("NONE")
 					pass
 
 			_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
-		
+			
 	ResetCooldown()
 	pass
 
@@ -88,5 +106,33 @@ func GetRandomMole() -> Resource:
 	return mole
 
 func ResetCooldown():
-	_cooldownCurrent = _beatList[_beatIndexCurrent]._delayBetweenWaves
+	_cooldownCurrent = _beatList[_beatIndexCurrent]._delayBetweenWaves + _delayBetweenWavesShopIncrease
+	pass
+
+# Shop
+func IncreaseSpawnDelay(delay: float) -> void:
+	_delayBetweenWavesShopIncrease += delay
+	pass
+
+func IncreaseMoleDuration(moleTime: float):
+	_moleTimeShopIncrease += moleTime
+	pass
+
+func IncreaseTicketGain(ticketIncrease: int):
+	_ticketMoleShopIncrease += ticketIncrease
+	pass
+
+func UnlockMole(molePrefab: PackedScene, spawnWeight: float) -> void:
+	if molePrefab == null or spawnWeight <= 0.0:
+		return
+
+	for moleData in _unlockedMoles:
+		if moleData._molePrefab == molePrefab:
+			moleData._spawnRate += spawnWeight
+			return
+
+	var newMole := MoleRateData.new()
+	newMole._molePrefab = molePrefab
+	newMole._spawnRate = spawnWeight
+	_unlockedMoles.append(newMole)
 	pass

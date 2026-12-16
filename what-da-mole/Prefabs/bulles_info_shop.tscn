@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ln8alngf8hf8"]
+
+[ext_resource type="Texture2D" uid="uid://c5h4ut7upyl2s" path="res://pixil-frame-0 (6).png" id="1_hfpht"]
+[ext_resource type="Texture2D" uid="uid://8v6wvib5r71y" path="res://pixil-frame-0 (15).png" id="2_w70f0"]
+[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Assets/Fonts/Minecraft.ttf" id="3_4xja0"]
+
+[node name="BullesInfoShop" type="MarginContainer" unique_id=2008196388]
+offset_right = 1881.0
+offset_bottom = 298.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1567793207]
+layout_mode = 2
+texture = ExtResource("1_hfpht")
+patch_margin_left = 45
+patch_margin_top = 45
+patch_margin_right = 45
+patch_margin_bottom = 45
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect" unique_id=640097567]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -138.0
+offset_right = 139.0
+offset_bottom = 181.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_w70f0")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1002608606]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 49
+theme_override_constants/margin_right = 33
+theme_override_constants/margin_bottom = 45
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1096074785]
+layout_mode = 2
+size_flags_vertical = 20
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_4xja0")
+theme_override_font_sizes/normal_font_size = 50
+text = "In nouo populo, inquit, ubi omnis repentina atque ex uirtute nobilitas est, erit1 locus forti ac strenuo uiro ; regnauit Tatius Sabinus, arcessitus est in regnum Numa a Curibus2, et Ancus Sabina matre ortus nobilisque una imagine3 Numae erat.\". Facile persuadet ut cupido honorum4 et "
+fit_content = true

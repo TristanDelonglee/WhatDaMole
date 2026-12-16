@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://dwxypt0bmjvj3"]
+
+[ext_resource type="Texture2D" uid="uid://d221j4y6dklug" path="res://Assets/FX_Texture/ticket.png" id="1_07v5u"]
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="2_1um8o"]
+[ext_resource type="Texture2D" uid="uid://bt5em34gulpth" path="res://Assets/FX_Texture/FX_Texture_taupe/4pointedStar.png" id="2_sape2"]
+
+[sub_resource type="Curve" id="Curve_rngo4"]
+_data = [Vector2(0, 1), 0.0, -2.09109, 0, 0, Vector2(1, 0), -1.3719343, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f81lo"]
+curve = SubResource("Curve_rngo4")
+
+[sub_resource type="Curve" id="Curve_67qew"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.2678899, 17.444946), 0.0, 0.0, 0, 0, Vector2(0.64770645, -17.444916), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_66b2a"]
+curve = SubResource("Curve_67qew")
+
+[sub_resource type="Curve" id="Curve_f81lo"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.08440368, 1.4008812), 0.0, 0.0, 0, 0, Vector2(0.19266056, 1.4074892), 0.0, 0.0, 0, 0, Vector2(0.3155963, 0.45594716), 0.0, 0.0, 0, 0, Vector2(0.42018348, 0.86563885), 0.0, 0.0, 0, 0, Vector2(0.62752295, 0.88105726), 0.0, 0.0, 0, 0, Vector2(0.76880735, 0.98237884), 0.0, 0.0, 0, 0, Vector2(0.9045872, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Curve" id="Curve_m7his"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.884535, 0, 0, Vector2(0.13211009, 1.3744495), 0.0, 0.0, 0, 0, Vector2(0.24220185, 1.3612336), 0.0, 0.0, 0, 0, Vector2(0.3302752, 0.4096917), 0.0, 0.0, 0, 0, Vector2(0.38715595, 0.99118954), 0.0, 0.0, 0, 0, Vector2(0.45137614, 1), 1.2927824, 0.0, 0, 0, Vector2(0.5816514, 0.85022026), 0.0, 0.0, 0, 0, Vector2(0.73211014, 1), 0.0, 0.0, 0, 0, Vector2(0.88807344, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 10
+
+[sub_resource type="Curve" id="Curve_66b2a"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_f81lo"]
+curve_x = SubResource("Curve_f81lo")
+curve_y = SubResource("Curve_m7his")
+curve_z = SubResource("Curve_66b2a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gq8w2"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, 20, 0)
+angle_min = 1.0000107
+angle_max = 1.0000107
+angle_curve = SubResource("CurveTexture_66b2a")
+direction = Vector3(0, -1, 0)
+spread = 30.0
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.99999774
+linear_accel_max = 0.99999774
+scale_min = 0.03
+scale_max = 0.03
+scale_curve = SubResource("CurveXYZTexture_f81lo")
+alpha_curve = SubResource("CurveTexture_f81lo")
+
+[sub_resource type="Curve" id="Curve_1um8o"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7229358, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_sape2"]
+curve = SubResource("Curve_1um8o")
+
+[sub_resource type="Gradient" id="Gradient_1um8o"]
+offsets = PackedFloat32Array(0.10019268, 0.45857418, 0.86512524)
+colors = PackedColorArray(0.9723584, 0.7268248, 3.85046e-07, 1, 0.96988577, 0.43969226, 0.48031592, 1, 0.5463519, 0.4381988, 0.94625896, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_05y3j"]
+gradient = SubResource("Gradient_1um8o")
+
+[sub_resource type="Curve" id="Curve_05y3j"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1um8o"]
+curve = SubResource("Curve_05y3j")
+
+[sub_resource type="Curve" id="Curve_8xirn"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8xirn"]
+curve = SubResource("Curve_8xirn")
+
+[sub_resource type="Curve" id="Curve_sape2"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 15.948707, 0, 0, Vector2(0.2146789, 2.6035244), 0.0, 0.0, 0, 0, Vector2(0.38899082, 0.92511034), 0.0, 0.0, 0, 0, Vector2(0.49541286, 2.0352426), 0.0, 0.0, 0, 0, Vector2(0.6165138, 1.4933922), 0.0, 0.0, 0, 0, Vector2(1, 0), -6.065393, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_05y3j"]
+curve = SubResource("Curve_sape2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cht82"]
+particle_flag_disable_z = true
+direction = Vector3(0, 50, 0)
+spread = 70.0
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
+angular_velocity_min = 299.99997
+angular_velocity_max = 299.99997
+gravity = Vector3(0, 0, 0)
+linear_accel_curve = SubResource("CurveTexture_1um8o")
+radial_accel_curve = SubResource("CurveTexture_8xirn")
+scale_min = 0.049999997
+scale_max = 0.049999997
+scale_curve = SubResource("CurveTexture_05y3j")
+color_ramp = SubResource("GradientTexture1D_05y3j")
+alpha_curve = SubResource("CurveTexture_sape2")
+
+[node name="Ticket" type="GPUParticles2D" unique_id=774871620 node_paths=PackedStringArray("emitters")]
+emitting = false
+amount = 1
+texture = ExtResource("1_07v5u")
+one_shot = true
+explosiveness = 0.7
+process_material = SubResource("ParticleProcessMaterial_gq8w2")
+script = ExtResource("2_1um8o")
+emitters = [NodePath("GPUParticles2D")]
+lifeTime = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=208801282]
+show_behind_parent = true
+emitting = false
+texture = ExtResource("2_sape2")
+one_shot = true
+explosiveness = 0.75
+process_material = SubResource("ParticleProcessMaterial_cht82")
