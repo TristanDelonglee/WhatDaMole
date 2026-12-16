@@ -21,6 +21,8 @@ var _delayBetweenWavesShopIncrease: float = 0.0
 var _ticketMoleShopIncrease: int = 0
 var _moleTimeShopIncrease: float = 0.0
 
+signal wavenature(a)
+
 func _ready() -> void:
 	_beatIndexCurrent = 0
 	_cooldownCurrent = _beatList[_beatIndexCurrent]._delayBetweenWaves + _delayBetweenWavesShopIncrease
@@ -47,50 +49,55 @@ func ProcessSpawn(delta: float):
 	pass
 
 func ProcessWave():
-	var cellToSpawn: CellManager = null
-	var moleNumber: int = _beatList[_beatIndexCurrent].GetMoleNumber()
-	for n in moleNumber:
-		print("spawn mole")
-		cellToSpawn = _grid.GetRandomEmptyCellCoord()
-		if (cellToSpawn == null):
-			push_error("SpawnManager: cellToSpawn is null")
-			break
-		
-		var moleScene: Resource = GetRandomMole()
-		if (moleScene == null):
-			push_error("SpawnManager: moleScene is null")
-			break
+	if _beatList[_beatIndexCurrent]._moleNumberMax == 0 :
+		wavenature.emit("shop")
+		pass
+	else :
+		wavenature.emit("game")
+		var cellToSpawn: CellManager = null
+		var moleNumber: int = _beatList[_beatIndexCurrent].GetMoleNumber()
+		for n in moleNumber:
+			print("spawn mole")
+			cellToSpawn = _grid.GetRandomEmptyCellCoord()
+			if (cellToSpawn == null):
+				push_error("SpawnManager: cellToSpawn is null")
+				break
+			
+			var moleScene: Resource = GetRandomMole()
+			if (moleScene == null):
+				push_error("SpawnManager: moleScene is null")
+				break
 
-		var mole = moleScene.instantiate()
-		mole.SetZIndex(cellToSpawn.z_index + _moleZindex) # Mole zindex setup during instantiation
-		mole.SetupStats(_beatList[_beatIndexCurrent]._moleTime + _moleTimeShopIncrease, _beatList[_beatIndexCurrent]._healthMole, _ticketMoleShopIncrease)
-		cellToSpawn.SetMole(mole)
+			var mole = moleScene.instantiate()
+			mole.SetZIndex(cellToSpawn.z_index + _moleZindex) # Mole zindex setup during instantiation
+			mole.SetupStats(_beatList[_beatIndexCurrent]._moleTime + _moleTimeShopIncrease, _beatList[_beatIndexCurrent]._healthMole, _ticketMoleShopIncrease)
+			cellToSpawn.SetMole(mole)
 
-	print("beat index" + str(_beatIndexCurrent))
-	_remainWave -= 1
-	if (_remainWave <= 0):
-		_beatIndexCurrent += 1
-		# if more than last beat then endgame (win)
-		if (_beatIndexCurrent >= _beatList.size()):
-			return
-		else:
-			match _beatList[_beatIndexCurrent - 1]._beatGridGrowingType:
-				SpawnEnums.BeatGridGrowingType.COLUMN:
-					print("COLUMN")
-					_grid.IncreaseGridSize(true, false)
-				SpawnEnums.BeatGridGrowingType.ROW:
-					print("ROW")
-					_grid.IncreaseGridSize(false, true)
-				SpawnEnums.BeatGridGrowingType.BOTH:
-					print("BOTH")
-					_grid.IncreaseGridSize(true, true)
-				SpawnEnums.BeatGridGrowingType.NONE:
-					print("NONE")
-					pass
+		print("beat index" + str(_beatIndexCurrent))
+		_remainWave -= 1
+		if (_remainWave <= 0):
+			_beatIndexCurrent += 1
+			# if more than last beat then endgame (win)
+			if (_beatIndexCurrent >= _beatList.size()):
+				return
+			else:
+				match _beatList[_beatIndexCurrent - 1]._beatGridGrowingType:
+					SpawnEnums.BeatGridGrowingType.COLUMN:
+						print("COLUMN")
+						_grid.IncreaseGridSize(true, false)
+					SpawnEnums.BeatGridGrowingType.ROW:
+						print("ROW")
+						_grid.IncreaseGridSize(false, true)
+					SpawnEnums.BeatGridGrowingType.BOTH:
+						print("BOTH")
+						_grid.IncreaseGridSize(true, true)
+					SpawnEnums.BeatGridGrowingType.NONE:
+						print("NONE")
+						pass
 
-			_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
-		
-	ResetCooldown()
+				_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
+			
+		ResetCooldown()
 	pass
 
 func GetRandomMole() -> Resource:

@@ -628,7 +628,6 @@ scale = Vector2(0.7770193, 1)
 texture = ExtResource("9_1ulx3")
 
 [node name="Texture" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1917521976]
-visible = false
 material = SubResource("ShaderMaterial_w0j25")
 position = Vector2(5, 22.000002)
 scale = Vector2(4.425, 0.885)
@@ -661,7 +660,7 @@ value = 64.0
 texture_under = ExtResource("10_wnrib")
 texture_progress = ExtResource("11_wg5sl")
 
-[node name="Label" type="Label" parent="Decors/Ecran_ticket/Control" unique_id=112332369]
+[node name="jeanjacques" type="Label" parent="Decors/Ecran_ticket/Control" unique_id=112332369]
 layout_mode = 0
 offset_left = 313.0256
 offset_top = 17.5
@@ -806,12 +805,13 @@ _grid = NodePath("../Grid")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_cqtn5"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5")])
 _spawnEnabled = true
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner") instance=ExtResource("37_8iax6")]
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
-r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/Label")
+r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 r_endLabel = NodePath("../Decors/Control/EndLabel")
 tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
+spawner = NodePath("../Spawner")
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(779, 736)
