@@ -6,12 +6,13 @@ extends Control
 @export var shop_face: Sprite2D
 @export var shop: Node2D
 @export var anim: AnimationPlayer
+@export var fade_screen: ColorRect
 @warning_ignore("UNUSED_SIGNAL")
 signal wrongtaupe
 
 
 func _ready() -> void:
-	
+	fade_screen.visible = true
 	anim.play("ouverture")
 	
 	

@@ -35,6 +35,8 @@ class_name HammerManager
 		if is_node_ready():
 			_apply_impact_size()
 @export var shadow_size_percent: float = 0.1
+# Zone du shop
+@export var shop_zone: Control
 
 # Son associé à l'animation du marteau au clic
 @export_category("Sounds")
@@ -52,14 +54,20 @@ var shadow_sprite_base_scale: Vector2 = Vector2.ONE
 var color_rect_base_scale: Vector2 = Vector2.ONE
 var color_rect_base_pos: Vector2 = Vector2.ZERO
 
+# Position virtuelle du curseur à l'écran (pilotée par GameManager.mouse_sensitivity)
+var virtual_mouse_screen_pos: Vector2 = Vector2.ZERO
+var is_warping_mouse: bool = false
 
 func _ready() -> void:
+	virtual_mouse_screen_pos = get_viewport().get_mouse_position()
+	# Masque le curseur système sans le piéger dans la fenêtre
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	shadow_area.scale = Vector2.ONE
 
 	if shadow_sprite:
 		shadow_sprite_base_scale = shadow_sprite.scale
 	if color_rect:
+		color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		color_rect_base_scale = color_rect.scale
 		color_rect_base_pos = color_rect.position
 
@@ -74,15 +82,43 @@ func _ready() -> void:
 	_set_color_rect_progress(1.0)
 
 
+func _exit_tree() -> void:
+	# Réaffiche le curseur système si on quitte la scène de jeu (ex. : retour au menu)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+# Met à jour la position du curseur et synchronise le curseur système pour les boutons UI
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		if is_warping_mouse:
+			is_warping_mouse = false
+			return
+
+		var sensitivity: float = GameManager.mouse_sensitivity if "mouse_sensitivity" in GameManager else 1.0
+		if is_equal_approx(sensitivity, 1.0):
+			virtual_mouse_screen_pos = event.position
+			return
+
+		var viewport_size := get_viewport().get_visible_rect().size
+		virtual_mouse_screen_pos = (virtual_mouse_screen_pos + event.relative * sensitivity).clamp(Vector2.ZERO, viewport_size)
+		is_warping_mouse = true
+		Input.warp_mouse(virtual_mouse_screen_pos)
+
+
+# Convertit la position du curseur virtuel en coordonnées du monde 2D
+func _get_virtual_mouse_world_pos() -> Vector2:
+	return shadow_area.get_canvas_transform().affine_inverse() * virtual_mouse_screen_pos
+
+
 func _physics_process(_delta: float) -> void:
 	if current_state == State.STRIKING:
 		shadow_area.global_position = strike_target
 	else:
-		shadow_area.global_position = shadow_area.get_global_mouse_position()
+		shadow_area.global_position = _get_virtual_mouse_world_pos()
 
 
 func _process(delta: float) -> void:
-	var mouse_pos: Vector2 = shadow_area.get_global_mouse_position()
+	var mouse_pos: Vector2 = _get_virtual_mouse_world_pos()
 	var rest_pos: Vector2 = mouse_pos + idle_offset
 
 	var min_shadow_factor: float = shadow_target_size * shadow_size_percent
@@ -102,7 +138,7 @@ func _process(delta: float) -> void:
 			# Maintient le marteau téléporté sur la cible avec Strike Offset
 			pivot.global_position = strike_target + strike_offset
 
-			# L'ombre grandit de (shadow_size_percent * shadow_target_size) vers shadow_target_size
+			# L'ombre grandit
 			var current_factor := lerpf(min_shadow_factor, max_shadow_factor, progress)
 			_apply_visual_scales(current_factor)
 
@@ -114,10 +150,10 @@ func _process(delta: float) -> void:
 			var duration := maxf(return_duration, 0.001)
 			var progress := clampf(state_elapsed / duration, 0.0, 1.0)
 
-			# Ramène progressivement le marteau vers (curseur + idle_offset)
+			# Ramène progressivement le marteau vers sa position au repos
 			pivot.global_position = return_start_pos.lerp(rest_pos, progress)
 
-			# L'ombre rétrécit de shadow_target_size vers (shadow_target_size * shadow_size_percent)
+			# L'ombre rétrécit
 			var current_factor := lerpf(max_shadow_factor, min_shadow_factor, progress)
 			_apply_visual_scales(current_factor)
 
@@ -165,9 +201,10 @@ func _setup_shadow_shape() -> void:
 	shape_node.shape = shadow_circle
 
 
-# Point d'entrée public pour modifier dynamiquement la taille de la zone d'impact
+# Modifie dynamiquement la taille de la zone d'impact
 func update_impact_size(new_size: float) -> void:
 	shadow_target_size = new_size
+
 
 # Applique le rayon physique et les échelles visuelles sans réassigner shadow_target_size
 func _apply_impact_size() -> void:
@@ -187,14 +224,54 @@ func _set_color_rect_progress(value: float) -> void:
 		(color_rect.material as ShaderMaterial).set_shader_parameter("progress", value)
 
 
-# Bloque tout nouveau clic tant que le marteau n'a pas fini son retour (State.FOLLOW)
+# Bloque tout nouveau clic tant que le marteau n'a pas fini son retour ou si on clique sur la boutique
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if current_state == State.FOLLOW:
+		if current_state == State.FOLLOW and not _is_clicking_shop():
 			_start_strike(shadow_area.get_global_mouse_position())
 
+# Vérifie si le curseur se trouve sur un élément ou la zone de la boutique
+func _is_clicking_shop() -> bool:
+	var screen_mouse_pos := get_viewport().get_mouse_position()
 
-# Démarre la frappe instantanée au curseur
+	# 1. Vérifie si le curseur est dans le panneau de boutique
+	if shop_zone != null and shop_zone.is_visible_in_tree():
+		if shop_zone.get_global_rect().has_point(screen_mouse_pos):
+			return true
+
+	# 2. Vérifie si le curseur survole une UI
+	var hovered := get_viewport().gui_get_hovered_control()
+	if hovered != null and (hovered is BaseButton or hovered.mouse_filter == Control.MOUSE_FILTER_STOP):
+		return true
+
+	# 3. Vérifie si le curseur pointe sur un objet de la boutique
+	var space_state := shadow_area.get_world_2d().direct_space_state
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = shadow_area.get_global_mouse_position()
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	query.exclude = [shadow_area.get_rid()]
+
+	for item in space_state.intersect_point(query, 16):
+		var collider := item.get("collider") as Node
+		if _is_shop_node(collider):
+			return true
+
+	return false
+
+# Remonte les parents du collider pour voir s'il appartient à un script du dossier Shop
+func _is_shop_node(node: Node) -> bool:
+	var current: Node = node
+	while current != null:
+		if current.is_in_group("shop"):
+			return true
+		var script := current.get_script() as Script
+		if script != null and "Shop" in script.resource_path:
+			return true
+		current = current.get_parent()
+	return false
+
+# Démarre la frappe
 func _start_strike(target_pos: Vector2) -> void:
 	strike_target = target_pos
 	pivot.global_position = target_pos + strike_offset
@@ -211,7 +288,7 @@ func _start_strike(target_pos: Vector2) -> void:
 	if hammer_sprite and strike_texture:
 		hammer_sprite.texture = strike_texture
 
-	# Détecte et avertit toutes les taupes présentes dans l'Area2D sous la racine
+	# Détecte et avertit toutes les taupes présentes dans l'Area2D
 	_notify_targets_at(target_pos)
 
 	if anim_player and anim_player.has_animation("hit"):
@@ -219,7 +296,7 @@ func _start_strike(target_pos: Vector2) -> void:
 		anim_player.stop()
 		anim_player.play("hit")
 
-	%Fenetre_fx._playfx(4, get_viewport().get_mouse_position())
+	%Fenetre_fx._playfx(4, virtual_mouse_screen_pos)
 	%Fenetre_fx._smallshake()
 	if (_tapSound != null):
 		SoundPlayerManager.PlaySound(_tapSound)
@@ -231,7 +308,7 @@ func _start_return() -> void:
 	state_elapsed = 0.0
 	current_state = State.RETURNING
 
-	# Synchronise une éventuelle animation "return" de l'AnimationPlayer avec return_duration
+	# Synchronise l'animation "return" de l'AnimationPlayer avec return_duration
 	if anim_player and anim_player.has_animation("return"):
 		var duration := maxf(return_duration, 0.001)
 		var anim_length := anim_player.get_animation("return").length
@@ -265,6 +342,11 @@ func _notify_targets_at(center_pos: Vector2) -> void:
 		if target and target not in hit_targets:
 			hit_targets.append(target)
 
+	# Aucune taupe dans la zone d'impact
+	if hit_targets.is_empty():
+		GameManager.PenalizeComboMiss()
+		return
+
 	for target in hit_targets:
 		if (target.has_method("TakeDamage")):
 			target.TakeDamage(hammer_damage)
@@ -281,12 +363,16 @@ func _find_mole_target(node: Node) -> Node:
 		current = current.get_parent()
 	return null
 
+
 # Shop
 func IncreaseDamage(amount: int) -> void:
+	print("IncreaseDamage")
 	hammer_damage += amount
 
 func IncreaseHammerSize(size: float) -> void:
+	print("IncreaseHammerSize")
 	self.scale = Vector2(self.scale.x + size, self.scale.y + size)
 
 func IncreaseReturnDuration(duration: float) -> void:
+	print("IncreaseReturnDuration")
 	return_duration += duration
