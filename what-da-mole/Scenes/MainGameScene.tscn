@@ -811,12 +811,13 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("38_rtikl")]
+[node name="HammerScene" parent="." unique_id=1529440538 node_paths=PackedStringArray("shop_zone") instance=ExtResource("38_rtikl")]
 z_index = 4096
 idle_offset = Vector2(200, -100)
 return_duration = 0.25
 shadow_size_percent = 0.25
 _tapSound = SubResource("Resource_1ulx3")
+shop_zone = NodePath("../ShopZone")
 
 [node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid") instance=ExtResource("38_u8ayb")]
 _grid = NodePath("../Grid")
@@ -838,3 +839,11 @@ MainGameScene = NodePath("..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=544891357]
 libraries/ = SubResource("AnimationLibrary_u8ayb")
+
+[node name="ShopZone" type="Control" parent="." unique_id=1691670150]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1566.0
+offset_top = 546.0
+offset_right = 1929.0
+offset_bottom = 1065.0
