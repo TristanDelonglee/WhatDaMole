@@ -394,7 +394,6 @@ label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop", "anim") instance=ExtResource("18_5t7ax")]
 unique_name_in_owner = true
-visible = false
 offset_right = 1920.0
 offset_bottom = 1080.0
 faces = Array[CompressedTexture2D]([ExtResource("8_t753w"), ExtResource("20_a54ei"), ExtResource("21_1hbj2"), ExtResource("22_1hbj2")])
