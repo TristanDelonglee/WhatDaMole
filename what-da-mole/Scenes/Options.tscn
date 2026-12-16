@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c0hu2xi7uv84n"]
+
+[ext_resource type="Script" uid="uid://cufojfgng23ka" path="res://Scripts/UI/Settings.gd" id="1_qqnya"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="2_hg628"]
+
+[node name="Settings" type="Control" unique_id=1084285577]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qqnya")
+
+[node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("2_hg628")]
+shadow_size_percent = 0.1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2078917384]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1730707484]
+layout_mode = 2
+
+[node name="VolumeTxt" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2072329903]
+layout_mode = 2
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1943176835]
+layout_mode = 2
+value = 100.0
+
+[node name="MuteTxt" type="Label" parent="MarginContainer/VBoxContainer" unique_id=28632113]
+layout_mode = 2
+text = "Mute"
+
+[node name="CheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer" unique_id=350395724]
+layout_mode = 2
+
+[node name="SensitivityTxt" type="Label" parent="MarginContainer/VBoxContainer" unique_id=702091132]
+layout_mode = 2
+text = "Sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="MarginContainer/VBoxContainer" unique_id=1558106711]
+layout_mode = 2
+value = 50.0
+
+[node name="BackBtn" type="Button" parent="MarginContainer" unique_id=1653435729]
+layout_mode = 2
+text = "Back"
+
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/VolumeSlider" to="." method="_on_volume_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/SensitivitySlider" to="." method="_on_sensitivity_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/SensitivitySlider" to="." method="_on_volume_value_changed"]
+[connection signal="pressed" from="MarginContainer/BackBtn" to="." method="_on_back_btn_pressed"]
