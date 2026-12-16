@@ -1,4 +1,5 @@
 extends Node
+class_name HammerManager
 
 # Récupère les noeuds de la scène
 @onready var pivot: Node2D = $Pivot
@@ -39,7 +40,7 @@ extends Node
 @export_category("Sounds")
 @export var _tapSound: SoundData
 
-enum State { FOLLOW, STRIKING, RETURNING }
+enum State {FOLLOW, STRIKING, RETURNING}
 var current_state: State = State.FOLLOW
 
 var strike_target: Vector2 = Vector2.ZERO
@@ -168,7 +169,6 @@ func _setup_shadow_shape() -> void:
 func update_impact_size(new_size: float) -> void:
 	shadow_target_size = new_size
 
-
 # Applique le rayon physique et les échelles visuelles sans réassigner shadow_target_size
 func _apply_impact_size() -> void:
 	if shadow_circle == null:
@@ -221,7 +221,8 @@ func _start_strike(target_pos: Vector2) -> void:
 
 	%Fenetre_fx._playfx(4, get_viewport().get_mouse_position())
 	%Fenetre_fx._smallshake()
-	SoundPlayerManager.PlaySound(_tapSound)
+	if (_tapSound != null):
+		SoundPlayerManager.PlaySound(_tapSound)
 
 
 # Démarre le retour progressif vers (curseur + idle_offset) sur return_duration
@@ -265,7 +266,10 @@ func _notify_targets_at(center_pos: Vector2) -> void:
 			hit_targets.append(target)
 
 	for target in hit_targets:
-		target.Die()
+		if (target.has_method("TakeDamage")):
+			target.TakeDamage(hammer_damage)
+		else:
+			target.Die()
 
 
 # Remonte la hiérarchie du nœud touché jusqu'à trouver MoleManager
@@ -276,3 +280,13 @@ func _find_mole_target(node: Node) -> Node:
 			return current
 		current = current.get_parent()
 	return null
+
+# Shop
+func IncreaseDamage(amount: int) -> void:
+	hammer_damage += amount
+
+func IncreaseHammerSize(size: float) -> void:
+	self.scale = Vector2(self.scale.x + size, self.scale.y + size)
+
+func IncreaseReturnDuration(duration: float) -> void:
+	return_duration += duration

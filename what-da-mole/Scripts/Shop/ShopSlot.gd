@@ -1,0 +1,121 @@
+@tool
+extends Area2D
+class_name ShopSlot
+
+signal e_slotClicked(slot: ShopSlot)
+
+@export_category("References")
+@export var _sprite: Sprite2D
+@export var _collisionShape: CollisionShape2D
+@export var _priceTag: Node2D
+@export var _priceLabel: Label
+
+@export_category("Shop Parameters")
+@export var _itemQueue: Array[ShopItemData] = []
+
+@export_category("Visual Feedback")
+@export var _labelOffset: Vector2 = Vector2(20, 0):
+	set(value):
+		_labelOffset = value
+		if (_priceTag):
+			_priceTag.position = _labelOffset
+@export var _colisionOffset: Vector2 = Vector2(0, 0):
+	set(value):
+		_colisionOffset = value
+		if (_collisionShape):
+			_collisionShape.position = _colisionOffset
+@export var _hoverScale: float = 1.1
+@export var _unaffordableModulate: Color = Color(0.45, 0.45, 0.45, 1.0)
+
+var _currentIndex: int = 0
+var _baseScale: Vector2 = Vector2.ONE
+var _isAffordable: bool = true
+
+func _ready() -> void:
+	if (_sprite == null):
+		_sprite = get_node_or_null("Sprite2D") as Sprite2D
+	if (_collisionShape == null):
+		_collisionShape = get_node_or_null("CollisionShape2D") as CollisionShape2D
+
+	if (_sprite != null):
+		_baseScale = _sprite.scale
+
+	if (_priceTag):
+		_priceTag.visible = false
+
+	if (!input_event.is_connected(_on_input_event)):
+		input_event.connect(_on_input_event)
+	if (!mouse_entered.is_connected(_on_mouse_entered)):
+		mouse_entered.connect(_on_mouse_entered)
+	if (!mouse_exited.is_connected(_on_mouse_exited)):
+		mouse_exited.connect(_on_mouse_exited)
+
+	Setup()
+
+func Setup() -> void:
+	_currentIndex = 0
+	RefreshDisplay()
+	pass
+
+func HasItem() -> bool:
+	return _currentIndex >= 0 and _currentIndex < _itemQueue.size() and _itemQueue[_currentIndex] != null
+
+func GetCurrentItem() -> ShopItemData:
+	if (!HasItem()):
+		return null
+	return _itemQueue[_currentIndex]
+
+func Advance() -> void:
+	_currentIndex += 1
+	RefreshDisplay()
+	pass
+
+func SetAffordable(canAfford: bool) -> void:
+	_isAffordable = canAfford
+	_update_modulate()
+	pass
+
+func RefreshDisplay() -> void:
+	var item := GetCurrentItem()
+	var hasItem := item != null
+
+	visible = hasItem
+
+	if (hasItem):
+		_priceLabel.text = str(item._price)
+		
+	_priceTag.visible = hasItem
+
+	input_pickable = hasItem
+	if (_collisionShape != null):
+		_collisionShape.disabled = not hasItem
+
+	if (_sprite != null):
+		_sprite.texture = item._icon if hasItem else null
+
+	_update_modulate()
+	pass
+
+func _update_modulate() -> void:
+	if (_sprite == null):
+		return
+	_sprite.modulate = Color.WHITE if _isAffordable else _unaffordableModulate
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shapeIdx: int) -> void:
+	if (!HasItem()):
+		return
+
+	if (event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && event.pressed):
+		get_viewport().set_input_as_handled()
+		e_slotClicked.emit(self)
+	pass
+
+func _on_mouse_entered() -> void:
+	if (_sprite != null && HasItem()):
+		_sprite.scale = _baseScale * _hoverScale
+	pass
+
+func _on_mouse_exited() -> void:
+	if (_sprite != null):
+		_sprite.scale = _baseScale
+	pass

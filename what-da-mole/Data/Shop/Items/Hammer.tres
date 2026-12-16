@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3 uid="uid://dps1nxjnko00t"]
+
+[ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="1_3m183"]
+[ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="2_gs06k"]
+[ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="3_i7sci"]
+[ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="4_qotf7"]
+
+[sub_resource type="Resource" id="Resource_damage"]
+script = ExtResource("2_gs06k")
+_value = 2.0
+
+[sub_resource type="Resource" id="Resource_oev7u"]
+script = ExtResource("2_gs06k")
+_stat = 1
+_value = 0.2
+metadata/_custom_type_script = "uid://c8fbensp4rb4o"
+
+[sub_resource type="Resource" id="Resource_8iax6"]
+script = ExtResource("2_gs06k")
+_stat = 2
+_value = -0.2
+metadata/_custom_type_script = "uid://c8fbensp4rb4o"
+
+[resource]
+script = ExtResource("4_qotf7")
+_displayName = "Hammer Upgrade"
+_description = "Upgrade hammer."
+_icon = ExtResource("3_i7sci")
+_effects = Array[ExtResource("1_3m183")]([SubResource("Resource_damage"), SubResource("Resource_oev7u"), SubResource("Resource_8iax6")])

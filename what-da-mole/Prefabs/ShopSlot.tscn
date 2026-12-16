@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dq7ukfaei7rhw"]
+
+[ext_resource type="Script" uid="uid://ch0x8ejbhtliq" path="res://Scripts/Shop/ShopSlot.gd" id="1_slot"]
+[ext_resource type="Texture2D" uid="uid://dg61url1hx8ot" path="res://icon.svg" id="2_3wsfh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slot"]
+radius = 60.0
+
+[node name="ShopSlot" type="Area2D" unique_id=74539301 node_paths=PackedStringArray("_sprite", "_collisionShape", "_priceTag", "_priceLabel")]
+input_pickable = false
+script = ExtResource("1_slot")
+_sprite = NodePath("Sprite2D")
+_collisionShape = NodePath("CollisionShape2D")
+_priceTag = NodePath("PriceTag")
+_priceLabel = NodePath("PriceTag/Label")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=702176712]
+scale = Vector2(0.25, 0.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1399649200]
+shape = SubResource("CircleShape2D_slot")
+disabled = true
+
+[node name="PriceTag" type="Node2D" parent="." unique_id=1526041530]
+visible = false
+
+[node name="LabelSprite" type="Sprite2D" parent="PriceTag" unique_id=849382255]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.6796875, 0.390625)
+texture = ExtResource("2_3wsfh")
+
+[node name="Label" type="Label" parent="PriceTag" unique_id=502998674]
+offset_left = -39.5
+offset_top = -23.0
+offset_right = 45.5
+offset_bottom = 23.0
+text = "500"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

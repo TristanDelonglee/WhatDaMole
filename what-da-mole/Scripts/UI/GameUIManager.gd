@@ -24,6 +24,7 @@ func _ready() -> void:
 	GameManager.e_endGame.connect(EndGame)
 	pass
 
+@warning_ignore("UNUSED_PARAMETER")
 func _process(delta: float) -> void:
 	ProcessTimer()
 	pass
@@ -48,7 +49,7 @@ func _on_game_manager_e_ticket_update() -> void:
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(GameManager._playerTickets)
 	if (r_playerPourcentageTicketsLabel):
-		@warning_ignore("integer_division")
+		@warning_ignore("NARROWING_CONVERSION")
 		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 10)
 		r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
 		r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion

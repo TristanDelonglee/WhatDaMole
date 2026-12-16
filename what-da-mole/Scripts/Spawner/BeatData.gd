@@ -2,6 +2,8 @@
 class_name BeatData
 extends Resource
 
+@warning_ignore_start("UNUSED_PRIVATE_CLASS_VARIABLE")
+
 @export_category("Parameters")
 @export var _wavesNumber: int = 2
 @export var _delayBetweenWaves: float = 2
@@ -19,7 +21,9 @@ extends Resource
 @export var _moleNumberMax: int = 1
 @export var _moleNumberRate: Array[MoleNumberRateData]
 
-@export var _beatGridGrowingType : SpawnEnums.BeatGridGrowingType = SpawnEnums.BeatGridGrowingType.NONE
+@export var _beatGridGrowingType: SpawnEnums.BeatGridGrowingType = SpawnEnums.BeatGridGrowingType.NONE
+
+@warning_ignore_restore("UNUSED_PRIVATE_CLASS_VARIABLE")
 
 func _validate_property(property: Dictionary) -> void:
 	if _moleNumberRateType == SpawnEnums.MoleRateType.RANDOM_RANGE:

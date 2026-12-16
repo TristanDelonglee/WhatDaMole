@@ -1,18 +1,17 @@
 extends Control
 
-@export var fx_array : Array[PackedScene]
-@export var faces : Array[CompressedTexture2D]
-@export var screen_shake : ColorRect
-@export var shop_face : Sprite2D
+@export var fx_array: Array[PackedScene]
+@export var faces: Array[CompressedTexture2D]
+@export var screen_shake: ColorRect
+@export var shop_face: Sprite2D
+@warning_ignore("UNUSED_SIGNAL")
 signal wrongtaupe
 
 
 func _ready() -> void:
-
 	pass
 
-func _playfx(nmbr:int, corr : Vector2):
-	
+func _playfx(nmbr: int, corr: Vector2):
 	var instance = fx_array[nmbr].instantiate()
 	instance.position = corr
 	if "emitting" in instance:
@@ -51,7 +50,6 @@ func _bigshake():
 	pass
 
 func _face_hit():
-	
 	shop_face.texture = faces[1]
 	var tween = get_tree().create_tween()
 	tween.tween_property(shop_face, 'texture', faces[0], 0.7)
