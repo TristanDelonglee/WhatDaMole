@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2rppekoj2ne8"]
 
-[ext_resource type="Texture2D" uid="uid://yh18w4mqkysr" path="res://Assets/Sprite_enviro/IMG_4303.webp" id="1_cfpa1"]
+[ext_resource type="Texture2D" uid="uid://b26y5g3dxgd7b" path="res://Assets/Sprite_enviro/BackGround.png" id="1_rtikl"]
 [ext_resource type="Texture2D" uid="uid://3j6ar66qq43l" path="res://Assets/Sprite_enviro/placeholder_shop-bocal.png" id="2_oev7u"]
 [ext_resource type="Texture2D" uid="uid://cklapol4401od" path="res://Assets/Sprite_enviro/BG_bocal.png" id="3_bv0vi"]
 [ext_resource type="Texture2D" uid="uid://1wtbyoctksbb" path="res://Assets/Sprite_enviro/combojauge.png" id="3_udpgo"]
@@ -111,6 +111,7 @@ _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_mxo32")
 _moleNumberRateType = 1
 _moleNumberMax = 3
 _moleNumberRate = Array[ExtResource("38_gb1ci")]([SubResource("Resource_u8ayb")])
+_beatGridGrowingType = 0
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_gb1ci"]
@@ -121,8 +122,10 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 script = ExtResource("35_rtikl")
 _wavesNumber = 15
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_gb1ci")])
+_moleNumberRateType = null
 _moleNumberMin = 2
 _moleNumberMax = 3
+_beatGridGrowingType = 0
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [node name="MainGameScene" type="Node2D" unique_id=865383631]
@@ -130,9 +133,10 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 [node name="Decors" type="Node2D" parent="." unique_id=1707372586]
 
 [node name="Background" type="Sprite2D" parent="Decors" unique_id=2136446867]
-position = Vector2(961, 182.00002)
-scale = Vector2(0.63, 0.63)
-texture = ExtResource("1_cfpa1")
+position = Vector2(959, 154)
+rotation = 3.1392095
+scale = Vector2(-0.2662694, -0.2662694)
+texture = ExtResource("1_rtikl")
 
 [node name="placeholder" type="Sprite2D" parent="Decors" unique_id=434978399]
 visible = false
