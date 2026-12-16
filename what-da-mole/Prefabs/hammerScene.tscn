@@ -52,13 +52,15 @@ radius = 16.0
 script = ExtResource("1_tp1xr")
 idle_texture = ExtResource("2_toass")
 strike_texture = ExtResource("3_kouor")
+follow_smoothness = 20.0
 shadow_target_size = 3.0
-shadow_size_percent = 1.0
+shadow_size_percent = 10.0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
 
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1355089078]
 z_index = 1000
+z_as_relative = false
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_toass")
 
@@ -88,3 +90,4 @@ offset_right = 42.780746
 offset_bottom = -70.588234
 scale = Vector2(27.5, 13.75)
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
