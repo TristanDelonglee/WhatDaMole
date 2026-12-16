@@ -8,12 +8,10 @@
 
 [sub_resource type="Resource" id="Resource_unlock"]
 script = ExtResource("3_7j8w4")
-_molePrefab = ExtResource("2_58570")
 _spawnWeight = 0.5
 
 [resource]
 script = ExtResource("5_kclby")
-_id = &"unlock_mole"
 _displayName = "Nouvelle taupe"
 _description = "Add negatives mole."
 _icon = ExtResource("4_o1f0e")

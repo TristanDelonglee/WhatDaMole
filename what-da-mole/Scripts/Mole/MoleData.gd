@@ -5,13 +5,12 @@ extends Resource
 @warning_ignore_start("UNUSED_PRIVATE_CLASS_VARIABLE")
 
 @export_category("Informations")
-@export var _id: StringName = &""
 @export var _displayName: String = ""
 
 @export_category("Visual")
 @export var _icon: Texture2D
 @export var _modulate: Color = Color.WHITE
-@export var _scaleMultiplier: float = 1.0
+@export var _scale: float = 1.0
 
 @export_category("Stat Modifiers")
 @export var _healthMultiplier: float = 1.0

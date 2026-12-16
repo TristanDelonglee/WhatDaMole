@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_mole")
 _id = &"rare"
-_displayName = "Taupe dorée"
+_displayName = "Rare"
 _icon = ExtResource("2_2joxm")
-_scaleMultiplier = 0.35
+_scale = 0.35
 _ticketMultiplier = 5.0

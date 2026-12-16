@@ -9,7 +9,6 @@
 script = ExtResource("2_uivtf")
 _growColumn = true
 _growRow = true
-metadata/_custom_type_script = "res://Scripts/Shop/Effects/GridEffectData.gd"
 
 [resource]
 script = ExtResource("4_x1m58")

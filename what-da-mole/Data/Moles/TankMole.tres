@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_mole")
 _id = &"tank"
-_displayName = "Taupe résistante"
+_displayName = "Tank"
 _icon = ExtResource("2_huoam")
-_scaleMultiplier = 0.35
+_scale = 0.35
 _healthMultiplier = 3.0
 _lifeCooldownMultiplier = 1.3

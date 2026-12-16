@@ -37,6 +37,7 @@ func _ready() -> void:
 
 	ApplyMoleDataVisuals()
 
+	_sprite.scale = Vector2(_moleData._scale, _moleData._scale)
 	_lifeCooldownCurrent = _lifeCooldown
 	_desappearCooldownCurrent = _desappearCooldown
 	_playfx(0, self.global_position)

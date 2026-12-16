@@ -11,8 +11,7 @@ metadata/_custom_type_script = "uid://dfl214eugi8vi"
 
 [resource]
 script = ExtResource("1_mole")
-_id = &"support"
-_displayName = "Taupe de soutien"
+_displayName = "Support"
 _icon = ExtResource("2_plfdn")
-_scaleMultiplier = 0.35
+_scale = 0.35
 _spawnEffects = Array[ExtResource("3_effect")]([SubResource("Resource_protect")])

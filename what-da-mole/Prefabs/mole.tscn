@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
 [ext_resource type="AudioStream" uid="uid://lifu3wghbqx5" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS_3.wav" id="6_u2eam"]
 [ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="9_eopuq"]
-[ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="9_x4nw8"]
+[ext_resource type="Texture2D" uid="uid://rq7mr1n4yc0s" path="res://Assets/Sprite_taupe/TaupeV.png" id="14_vmtkg"]
 
 [sub_resource type="Resource" id="Resource_3nbxp"]
 script = ExtResource("2_4aqsr")
@@ -43,7 +43,7 @@ shader_parameter/fps = 4.0
 shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
-size = Vector2(10000, 11000)
+size = Vector2(31333.316, 30074.055)
 
 [sub_resource type="Animation" id="Animation_imh38"]
 length = 0.001
@@ -151,14 +151,14 @@ z_index = 2
 material = SubResource("ShaderMaterial_gpa3x")
 position = Vector2(0, -42)
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("9_x4nw8")
+texture = ExtResource("14_vmtkg")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Alien" unique_id=193070032]
 scale = Vector2(0.3, 0.45000002)
 input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Alien/StaticBody2D" unique_id=1097226807]
-position = Vector2(-11.111103, 96.29645)
+position = Vector2(-166.66667, 451.8518)
 scale = Vector2(0.100000046, 0.10000005)
 shape = SubResource("RectangleShape2D_5djgr")
 
