@@ -366,13 +366,10 @@ func _find_mole_target(node: Node) -> Node:
 
 # Shop
 func IncreaseDamage(amount: int) -> void:
-	print("IncreaseDamage")
 	hammer_damage += amount
 
 func IncreaseHammerSize(size: float) -> void:
-	print("IncreaseHammerSize")
 	self.scale = Vector2(self.scale.x + size, self.scale.y + size)
 
 func IncreaseReturnDuration(duration: float) -> void:
-	print("IncreaseReturnDuration")
 	return_duration += duration
