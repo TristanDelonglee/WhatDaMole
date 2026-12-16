@@ -51,16 +51,10 @@ radius = 16.0
 scale = Vector2(2.5, 2.5)
 script = ExtResource("1_tp1xr")
 idle_offset = Vector2(50, -50)
-strike_offset = null
 idle_texture = ExtResource("2_3sm1n")
 strike_texture = ExtResource("3_obdk7")
-follow_smoothness = null
 strike_duration = 0.1
-return_duration = null
-hammer_damage = null
 base_radius = 1.0
-shadow_target_size = null
-shadow_size_percent = null
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
 
