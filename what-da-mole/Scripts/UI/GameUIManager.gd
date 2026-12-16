@@ -122,15 +122,7 @@ func _on_game_manager_e_ticket_update() -> void:
 			tween.tween_property(tasticket, 'position', Vector2(6.0, tasticket.position.y - (GameManager._playerTickets * 0.1)), 0.5)
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	#print(tasticket.position.y)
-<<<<<<< HEAD
 	pass
 	
 	
 	
-	
-	
-	
-	
-	
-=======
->>>>>>> 2de62dbdc836612717b9443abcee7df48d7ec027
