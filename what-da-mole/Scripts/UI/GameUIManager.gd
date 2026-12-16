@@ -35,10 +35,7 @@ func _ready() -> void:
 
 
 func _updatestate(a):
-	print("OUAI")
-
 	state = a
-	print(a)
 	if a == "game" :
 		_on_game_manager_e_ticket_update()
 	if a == "shop" :
@@ -118,10 +115,8 @@ func _on_game_manager_e_ticket_update() -> void:
 		if tasticket.position.y >=  9.0 :
 			var tween = get_tree().create_tween()
 			var a = tasticket.position.y - GameManager._playerTickets * 0.1
-			print(a)
 			tween.tween_property(tasticket, 'position', Vector2(6.0, tasticket.position.y - (GameManager._playerTickets * 0.1)), 0.5)
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
-	#print(tasticket.position.y)
 	pass
 	
 	
