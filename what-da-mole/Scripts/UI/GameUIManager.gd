@@ -111,7 +111,7 @@ func _on_game_manager_e_ticket_update() -> void:
 		r_playerTicketsLabel.text = str(GameManager._playerTickets)
 	if (r_playerPourcentageTicketsLabel):
 		@warning_ignore("NARROWING_CONVERSION")
-		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 10)
+		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 100)
 		if state == "game" :
 			r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
 			r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
@@ -122,6 +122,7 @@ func _on_game_manager_e_ticket_update() -> void:
 			tween.tween_property(tasticket, 'position', Vector2(6.0, tasticket.position.y - (GameManager._playerTickets * 0.1)), 0.5)
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	#print(tasticket.position.y)
+<<<<<<< HEAD
 	pass
 	
 	
@@ -131,3 +132,5 @@ func _on_game_manager_e_ticket_update() -> void:
 	
 	
 	
+=======
+>>>>>>> 2de62dbdc836612717b9443abcee7df48d7ec027
