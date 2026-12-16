@@ -8,6 +8,7 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var r_playerPourcentageTicketsLabel: Label
 @export var r_playerPourcentageTicketsProgressBar: TextureProgressBar
 @export var r_endLabel: Label
+@export var tasticket: Sprite2D
 
 @export_category("UI Parameters")
 @export var _timerType: TimerTypes
@@ -52,4 +53,8 @@ func _on_game_manager_e_ticket_update() -> void:
 		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 10)
 		r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
 		r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
+		var tween = get_tree().create_tween()
+		tween.tween_property(tasticket, 'position', Vector2(6.0, tasticket.position.y - (GameManager._playerTickets * 0.2)), 0.5)
+		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
+	#print(tasticket.position.y)
 	pass

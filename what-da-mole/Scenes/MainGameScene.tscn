@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://yh18w4mqkysr" path="res://Assets/Sprite_enviro/IMG_4303.webp" id="1_cfpa1"]
 [ext_resource type="Texture2D" uid="uid://3j6ar66qq43l" path="res://Assets/Sprite_enviro/placeholder_shop-bocal.png" id="2_oev7u"]
-[ext_resource type="Texture2D" uid="uid://jou6r3ass6rc" path="res://Assets/Sprite_enviro/combo_jauge/combojauge_empty.png" id="3_8iax6"]
+[ext_resource type="Texture2D" uid="uid://cklapol4401od" path="res://Assets/Sprite_enviro/BG_bocal.png" id="3_bv0vi"]
+[ext_resource type="Texture2D" uid="uid://1wtbyoctksbb" path="res://Assets/Sprite_enviro/combojauge.png" id="3_udpgo"]
 [ext_resource type="Script" uid="uid://c7dkq5q2cuarg" path="res://Scripts/Pi/visage_ovni.gd" id="4_rtikl"]
+[ext_resource type="Texture2D" uid="uid://d06n7pejgisf5" path="res://Assets/Sprite_enviro/tas_ticket.png" id="4_yc23p"]
 [ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Assets/shaders/Panning.gdshader" id="5_u8ayb"]
 [ext_resource type="Texture2D" uid="uid://dyb2sx2hn5hi8" path="res://Assets/Sprite_enviro/texture_visage_ovni.png" id="6_gb1ci"]
 [ext_resource type="Texture2D" uid="uid://b3tlt8wprvcur" path="res://Assets/Sprite_enviro/texture_visage_ovni_light.png" id="7_mxo32"]
@@ -12,7 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://h42aknq5whvw" path="res://Assets/Sprite_enviro/Under_bar.png" id="10_wnrib"]
 [ext_resource type="Texture2D" uid="uid://d1f1o1sifsrtt" path="res://Assets/Sprite_enviro/ecran.png" id="11_wg5sl"]
 [ext_resource type="Texture2D" uid="uid://dasmd37bx8g3e" path="res://Assets/Sprite_enviro/CRT.png" id="12_0qxbg"]
-[ext_resource type="Texture2D" uid="uid://cp5u63n0gwx0h" path="res://Assets/Sprite_enviro/Machine.png" id="13_6rud6"]
+[ext_resource type="FontFile" uid="uid://2ws31bjm2ugk" path="res://Assets/Fonts/vantorize-demo/Vantorize-Demo-Regular.otf" id="12_udpgo"]
+[ext_resource type="Texture2D" uid="uid://c23i17cpcxq3y" path="res://Assets/Sprite_enviro/Machine2.png" id="13_a54ei"]
 [ext_resource type="Texture2D" uid="uid://v7e3toa1qper" path="res://Assets/Sprite_enviro/Lumiere_ecran.png" id="14_ouvry"]
 [ext_resource type="Texture2D" uid="uid://l51c3leq7syx" path="res://Assets/Sprite_enviro/highilight_rouge.png" id="15_ubgc4"]
 [ext_resource type="Texture2D" uid="uid://c4m3anf4g7tek" path="res://Assets/Sprite_enviro/highlight_bleu.png" id="16_0rdo3"]
@@ -25,6 +28,9 @@
 [ext_resource type="Resource" uid="uid://dps1nxjnko00t" path="res://Data/Shop/Items/Hammer.tres" id="30_dmg"]
 [ext_resource type="Resource" uid="uid://tgytayc8pmft" path="res://Data/Shop/Items/GridGrowth.tres" id="32_grid"]
 [ext_resource type="Resource" uid="uid://bjlh085usf3yd" path="res://Data/Shop/Items/MoreTickets.tres" id="33_spawn"]
+[ext_resource type="Texture2D" uid="uid://c7j1pb3yq7gmp" path="res://Assets/Sprite_enviro/visage_hit.png" id="20_a54ei"]
+[ext_resource type="Texture2D" uid="uid://qgxkq3ugdxoe" path="res://Assets/Sprite_enviro/visage_sold.png" id="21_1hbj2"]
+[ext_resource type="Texture2D" uid="uid://sttqx8sumsr6" path="res://Assets/Sprite_enviro/visage_speaking.png" id="22_1hbj2"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="35_rtikl"]
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="36_u8ayb"]
 [ext_resource type="PackedScene" uid="uid://bldgr6doqhver" path="res://Prefabs/game_ui_manager.tscn" id="37_8iax6"]
@@ -129,24 +135,46 @@ scale = Vector2(0.63, 0.63)
 texture = ExtResource("1_cfpa1")
 
 [node name="placeholder" type="Sprite2D" parent="Decors" unique_id=434978399]
+visible = false
 position = Vector2(1766, 602)
 texture = ExtResource("2_oev7u")
 
-[node name="jaugecombo" type="Sprite2D" parent="Decors" unique_id=853742107]
-position = Vector2(808, 678)
-texture = ExtResource("3_8iax6")
+[node name="Bocal_bg" type="Sprite2D" parent="Decors" unique_id=1295024408]
+self_modulate = Color(1, 1, 1, 0.59607846)
+position = Vector2(1707, 218)
+texture = ExtResource("3_bv0vi")
 
-[node name="jaugecombo2" type="Sprite2D" parent="Decors" unique_id=1546016161]
-position = Vector2(808, 678)
+[node name="Bocal_bg3" type="Sprite2D" parent="Decors/Bocal_bg" unique_id=1907748043]
+clip_children = 1
+texture = ExtResource("3_bv0vi")
+
+[node name="Ticket_tas" type="Sprite2D" parent="Decors/Bocal_bg/Bocal_bg3" unique_id=810548190]
+position = Vector2(6, 285)
+texture = ExtResource("4_yc23p")
+
+[node name="Bocal_bg2" type="Sprite2D" parent="Decors" unique_id=1514213586]
+self_modulate = Color(1, 1, 1, 0.44705883)
+position = Vector2(1707, 218)
+texture = ExtResource("3_bv0vi")
+
+[node name="jaugecomboBG" type="Sprite2D" parent="Decors" unique_id=853742107]
+position = Vector2(747, 660)
+texture = ExtResource("3_udpgo")
+
+[node name="jaugecombo" type="Sprite2D" parent="Decors" unique_id=229273205]
+position = Vector2(747, 660)
+texture = ExtResource("3_udpgo")
 
 [node name="VisageOvni" type="Sprite2D" parent="Decors" unique_id=369744960 node_paths=PackedStringArray("animplayer")]
-position = Vector2(1755, 458)
+position = Vector2(1731.0001, 404.00003)
+scale = Vector2(0.9, 0.9)
 script = ExtResource("4_rtikl")
 animplayer = NodePath("AnimationPlayer")
 
 [node name="Texture" type="Sprite2D" parent="Decors/VisageOvni" unique_id=1515694371]
 material = SubResource("ShaderMaterial_w0j25")
 position = Vector2(10, 10)
+scale = Vector2(1, 0.8)
 texture = ExtResource("6_gb1ci")
 
 [node name="Lumiere" type="Sprite2D" parent="Decors/VisageOvni" unique_id=1789507157]
@@ -161,11 +189,31 @@ texture = ExtResource("8_t753w")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Decors/VisageOvni" unique_id=1405556476]
 libraries/ = SubResource("AnimationLibrary_clow6")
 
+[node name="Shop_background" type="Sprite2D" parent="Decors" unique_id=1891579434]
+self_modulate = Color(0.26292747, 0.21339178, 0.42903456, 1)
+position = Vector2(1731.0001, 641)
+scale = Vector2(0.9, 0.9)
+
+[node name="Texture" type="Sprite2D" parent="Decors/Shop_background" unique_id=981771786]
+material = SubResource("ShaderMaterial_w0j25")
+position = Vector2(9.999865, 161.11113)
+scale = Vector2(2.045, 3.39)
+texture = ExtResource("6_gb1ci")
+
+[node name="ColorRect" type="ColorRect" parent="Decors/Shop_background/Texture" unique_id=1427163731]
+offset_left = -102.14618
+offset_top = -112.74992
+offset_right = 125.5094
+offset_bottom = 97.34514
+color = Color(0.09803922, 0.101960786, 0.24313726, 0.75686276)
+
 [node name="Ecran_ticket" type="Sprite2D" parent="Decors" unique_id=1367575771]
-position = Vector2(796, 318)
+position = Vector2(781.5, 318)
+scale = Vector2(0.7770193, 1)
 texture = ExtResource("9_1ulx3")
 
 [node name="Texture" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1917521976]
+visible = false
 material = SubResource("ShaderMaterial_w0j25")
 position = Vector2(5, 22.000002)
 scale = Vector2(4.425, 0.885)
@@ -176,9 +224,9 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -439.5
+offset_left = -360.0
 offset_top = -47.5
-offset_right = -439.5
+offset_right = -574.0
 offset_bottom = -47.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -188,6 +236,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -97.51758
+offset_top = -0.5
+offset_right = 116.48242
+offset_bottom = 4.5
 grow_horizontal = 2
 grow_vertical = 2
 value = 64.0
@@ -196,11 +248,13 @@ texture_progress = ExtResource("11_wg5sl")
 
 [node name="Label" type="Label" parent="Decors/Ecran_ticket/Control" unique_id=112332369]
 layout_mode = 0
-offset_left = 365.5
-offset_right = 405.5
-offset_bottom = 23.0
-scale = Vector2(4, 4)
+offset_left = 313.0256
+offset_top = 17.5
+offset_right = 353.0256
+offset_bottom = 40.5
 theme_override_colors/font_color = Color(0.14111552, 0.17704672, 0.3553672, 1)
+theme_override_fonts/font = ExtResource("12_udpgo")
+theme_override_font_sizes/font_size = 64
 text = "64%"
 
 [node name="Texture2" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1266133534]
@@ -210,22 +264,24 @@ texture = ExtResource("12_0qxbg")
 
 [node name="Machine" type="Sprite2D" parent="Decors" unique_id=1552261132]
 position = Vector2(966, 552)
-texture = ExtResource("13_6rud6")
+texture = ExtResource("13_a54ei")
 
 [node name="lumiere_ecran" type="Sprite2D" parent="Decors" unique_id=858769141]
+visible = false
+self_modulate = Color(1, 1, 1, 0.1764706)
 position = Vector2(826, 488)
 texture = ExtResource("14_ouvry")
 
 [node name="Highlight_rouge" type="Sprite2D" parent="Decors" unique_id=1603140740]
-position = Vector2(795, 308)
+position = Vector2(756, 308)
 texture = ExtResource("15_ubgc4")
 
 [node name="Highlight_bleu" type="Sprite2D" parent="Decors" unique_id=265046297]
-position = Vector2(804, 741)
+position = Vector2(770, 739)
 texture = ExtResource("16_0rdo3")
 
 [node name="Highlight_orange" type="Sprite2D" parent="Decors" unique_id=1784442833]
-position = Vector2(797, 359)
+position = Vector2(759, 359)
 texture = ExtResource("17_r7gjv")
 
 [node name="Control" type="Control" parent="Decors" unique_id=856008220]
@@ -237,11 +293,14 @@ offset_right = 1837.335
 offset_bottom = 325.9053
 
 [node name="PlayerTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
+modulate = Color(1, 0.7921569, 0.34901962, 0.6862745)
 layout_mode = 0
-offset_left = 4.665039
-offset_top = 66.08
-offset_right = 225.66504
-offset_bottom = 150.095
+offset_left = -46.33496
+offset_top = -5.904999
+offset_right = 174.66504
+offset_bottom = 78.11
+theme_override_colors/font_color = Color(1, 0.69803923, 0.40784314, 1)
+theme_override_fonts/font = ExtResource("12_udpgo")
 text = "0"
 label_settings = SubResource("LabelSettings_cfpa1")
 horizontal_alignment = 1
@@ -257,8 +316,10 @@ offset_bottom = 69.095
 text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
 
-[node name="Fenetre_fx" parent="." unique_id=427341374 instance=ExtResource("18_5t7ax")]
+[node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face") instance=ExtResource("18_5t7ax")]
 unique_name_in_owner = true
+faces = Array[CompressedTexture2D]([ExtResource("8_t753w"), ExtResource("20_a54ei"), ExtResource("21_1hbj2"), ExtResource("22_1hbj2")])
+shop_face = NodePath("../Decors/VisageOvni/Visage")
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("38_rtikl")]
 z_index = 4096
@@ -271,14 +332,15 @@ _grid = NodePath("../Grid")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w")])
 _spawnEnabled = true
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket") instance=ExtResource("37_8iax6")]
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/Label")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 r_endLabel = NodePath("../Decors/Control/EndLabel")
+tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
-position = Vector2(821, 734)
+position = Vector2(779, 736)
 MainGameScene = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320529814]

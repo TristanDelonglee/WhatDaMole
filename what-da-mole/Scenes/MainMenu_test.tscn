@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dsg8jc87dk1r3" path="res://Scenes/main_menu.gd" id="1_6b6a7"]
 [ext_resource type="PackedScene" uid="uid://cquuy6lo6evjw" path="res://Scenes/hole.tscn" id="1_pnxlb"]
 [ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="2_7esos"]
+[ext_resource type="PackedScene" uid="uid://d2rppekoj2ne8" path="res://Scenes/MainGameScene.tscn" id="2_r8cbo"]
+[ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="3_dbatl"]
 [ext_resource type="Texture2D" uid="uid://b6y40oiaas7t8" path="res://Assets/sprite_mainmenu/play.png" id="3_tuo55"]
 [ext_resource type="Texture2D" uid="uid://btai10187aqoi" path="res://Assets/sprite_mainmenu/play_outline.png" id="4_6b6a7"]
 
@@ -32,10 +34,35 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0.16666667, 0.16666667)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control2/Button_play:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control2/Button_play:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(797.99994, 659)]
+}
 
 [sub_resource type="Animation" id="Animation_6b6a7"]
 resource_name = "squish_play"
-length = 0.12000000000000001
+length = 0.12
+step = 0.01
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -60,6 +87,44 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0.16666667, 0.16666667), Vector2(0.3, 0.05), Vector2(0.235, 0.085), Vector2(0.3, 0.05), Vector2(0.3, 0.05)]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.12),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_switchscene"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control2/Button_play:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.09),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(1.5, 0.3)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Control2/Button_play:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.09),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(797.99994, 659), Vector2(658.565, 782.62)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r8cbo"]
 _data = {
@@ -70,6 +135,9 @@ _data = {
 [node name="MainMenuTest" type="Node2D" unique_id=1678088550 node_paths=PackedStringArray("anim")]
 script = ExtResource("1_6b6a7")
 anim = NodePath("AnimationPlayer")
+Gamescene = ExtResource("2_r8cbo")
+
+[node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("3_dbatl")]
 
 [node name="Control" type="Control" parent="." unique_id=977861634]
 layout_mode = 3
@@ -153,20 +221,45 @@ grow_vertical = 2
 layout_mode = 0
 offset_left = 797.99994
 offset_top = 659.0
-offset_right = 1298.0
-offset_bottom = 959.0
+offset_right = 1298.0004
+offset_bottom = 959.0006
 rotation = -0.089710064
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("3_tuo55")
 texture_hover = ExtResource("4_6b6a7")
 
-[node name="Button_option" type="Button" parent="Control2" unique_id=2025864589]
+[node name="Button_option" type="TextureButton" parent="Control2" unique_id=872769347]
 layout_mode = 0
-offset_left = 581.0
-offset_top = 317.0
-offset_right = 781.0
-offset_bottom = 517.0
-text = "AAA"
+offset_left = 477.0
+offset_top = 304.0
+offset_right = 977.0
+offset_bottom = 604.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("3_tuo55")
+texture_hover = ExtResource("4_6b6a7")
+
+[node name="Button_quit" type="TextureButton" parent="Control2" unique_id=879041768]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 292.0
+offset_right = 589.0
+offset_bottom = 592.0
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("3_tuo55")
+texture_hover = ExtResource("4_6b6a7")
+
+[node name="Button_Credits" type="TextureButton" parent="Control2" unique_id=1802554439]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 607.0
+offset_right = 727.0
+offset_bottom = 907.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("3_tuo55")
+texture_hover = ExtResource("4_6b6a7")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=749928023]
 libraries/ = SubResource("AnimationLibrary_r8cbo")
+
+[connection signal="pressed" from="Control2/Button_play" to="." method="_on_button_play_pressed"]
+[connection signal="pressed" from="Control2/Button_quit" to="." method="_on_button_quit_pressed"]
