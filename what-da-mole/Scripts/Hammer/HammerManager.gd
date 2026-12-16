@@ -169,10 +169,6 @@ func _setup_shadow_shape() -> void:
 func update_impact_size(new_size: float) -> void:
 	shadow_target_size = new_size
 
-<< << << < HEAD
-== == == =
-
->> >> >> > dev
 # Applique le rayon physique et les échelles visuelles sans réassigner shadow_target_size
 func _apply_impact_size() -> void:
 	if shadow_circle == null:

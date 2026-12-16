@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dq7ukfaei7rhw"]
 
 [ext_resource type="Script" uid="uid://ch0x8ejbhtliq" path="res://Scripts/Shop/ShopSlot.gd" id="1_slot"]
-[ext_resource type="Texture2D" uid="uid://dg61url1hx8ot" path="res://Assets/icon.svg" id="2_3wsfh"]
+[ext_resource type="Texture2D" uid="uid://dg61url1hx8ot" path="res://icon.svg" id="2_3wsfh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_slot"]
 radius = 60.0
 
 [node name="ShopSlot" type="Area2D" unique_id=74539301 node_paths=PackedStringArray("_sprite", "_collisionShape", "_priceTag", "_priceLabel")]
+input_pickable = false
 script = ExtResource("1_slot")
 _sprite = NodePath("Sprite2D")
 _collisionShape = NodePath("CollisionShape2D")
@@ -18,8 +19,10 @@ scale = Vector2(0.25, 0.25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1399649200]
 shape = SubResource("CircleShape2D_slot")
+disabled = true
 
 [node name="PriceTag" type="Node2D" parent="." unique_id=1526041530]
+visible = false
 
 [node name="LabelSprite" type="Sprite2D" parent="PriceTag" unique_id=849382255]
 modulate = Color(0, 0, 0, 1)
