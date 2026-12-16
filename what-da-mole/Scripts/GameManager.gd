@@ -5,7 +5,7 @@ extends Node
 @export var _GAME_DURATION: float = 1800
 
 @export_category("Game Statistiques")
-@export var _TICKET_NUMBER: int = 50000
+@export var _TICKET_NUMBER: int 
 @export var _playerTickets: int
 
 @export_category("Game References")
