@@ -96,7 +96,6 @@ _data = {
 [sub_resource type="Resource" id="Resource_oev7u"]
 script = ExtResource("22_t753w")
 _stat = 7
-_value = 3.0
 metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 
 [sub_resource type="Resource" id="Resource_1ulx3"]
@@ -561,10 +560,10 @@ scale = Vector2(2.045, 3.39)
 texture = ExtResource("6_gb1ci")
 
 [node name="ColorRect" type="ColorRect" parent="Decors/Shop_background/Texture" unique_id=1427163731]
-offset_left = -102.14618
-offset_top = -113.077675
-offset_right = 125.5094
-offset_bottom = 97.01739
+offset_left = -97.2562
+offset_top = -111.76663
+offset_right = 130.39938
+offset_bottom = 98.32843
 mouse_filter = 2
 color = Color(0.09803922, 0.101960786, 0.24313726, 0.75686276)
 
