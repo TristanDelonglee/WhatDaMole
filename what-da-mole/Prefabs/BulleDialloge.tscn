@@ -12,8 +12,8 @@
 visible = false
 offset_left = 354.0
 offset_top = -643.0
-offset_right = 2235.0
-offset_bottom = -345.0
+offset_right = 2204.255
+offset_bottom = -294.0
 
 [node name="NinePatchRect" type="NinePatchRect" parent="BulleDialoguePnj" unique_id=919696735]
 layout_mode = 2
@@ -52,10 +52,9 @@ text = "In nouo populo, inquit, ubi omnis repentina atque ex uirtute nobilitas e
 fit_content = true
 
 [node name="TextePeluches" type="MarginContainer" parent="." unique_id=1329389625]
-offset_left = 354.0
 offset_top = -643.0
-offset_right = 2235.0
-offset_bottom = -345.0
+offset_right = 1834.575
+offset_bottom = -294.0
 
 [node name="NinePatchRect" type="NinePatchRect" parent="TextePeluches" unique_id=704280698]
 layout_mode = 2
