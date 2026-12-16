@@ -203,17 +203,12 @@ _icon = ExtResource("29_bv0vi")
 _price = 30
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_8iax6")])
 
-[sub_resource type="Resource" id="Resource_mxo32"]
-script = ExtResource("36_u8ayb")
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
 [sub_resource type="Resource" id="Resource_4by2a"]
 script = ExtResource("29_itemdata")
 _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
 _icon = ExtResource("28_1hbj2")
 _price = 75
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
 
 [sub_resource type="Resource" id="Resource_ietpb"]
@@ -230,7 +225,6 @@ _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
 _icon = ExtResource("28_1hbj2")
 _price = 250
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
 
 [sub_resource type="Resource" id="Resource_wmavg"]
@@ -263,7 +257,6 @@ _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
 _icon = ExtResource("28_1hbj2")
 _price = 600
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
 
 [sub_resource type="Resource" id="Resource_dnbxr"]
@@ -280,7 +273,6 @@ _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
 _icon = ExtResource("28_1hbj2")
 _price = 70
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
 
 [sub_resource type="Resource" id="Resource_6pp8o"]
@@ -305,7 +297,6 @@ _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
 _icon = ExtResource("28_1hbj2")
 _price = 250
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
 
 [sub_resource type="Resource" id="Resource_gqhe7"]
@@ -376,6 +367,7 @@ metadata/_custom_type_script = "uid://c0payxn2218lk"
 [sub_resource type="Resource" id="Resource_1dyst"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 3
+_moleTime = 1.0
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_5apnv")])
 _moleNumberRateType = 1
 _moleNumberMax = 3
@@ -692,8 +684,8 @@ _grid = NodePath("../../../Grid")
 _spawner = NodePath("../../../Spawner")
 
 [node name="ShopSlot1" parent="Decors/Shop" unique_id=880955580 instance=ExtResource("28_slot")]
-visible = false
 position = Vector2(1665, 621)
+input_pickable = true
 _itemQueue = Array[ExtResource("29_itemdata")]([ExtResource("33_spawn"), SubResource("Resource_w0j25"), SubResource("Resource_lithi"), SubResource("Resource_0cyhq"), SubResource("Resource_3jye6"), SubResource("Resource_88hxu"), SubResource("Resource_kgsdy"), SubResource("Resource_pah7u")])
 _labelOffset = Vector2(97.55, 0)
 _colisionOffset = Vector2(7.315, 6.475)
@@ -797,8 +789,8 @@ z_index = 4096
 idle_offset = Vector2(200, -100)
 return_duration = 0.25
 shadow_size_percent = 0.25
-_tapSound = SubResource("Resource_1ulx3")
 shop_zone = NodePath("../ShopZone")
+_tapSound = SubResource("Resource_1ulx3")
 
 [node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid") instance=ExtResource("38_u8ayb")]
 _grid = NodePath("../Grid")
@@ -823,6 +815,7 @@ MainGameScene = NodePath("..")
 libraries/ = SubResource("AnimationLibrary_u8ayb")
 
 [node name="ShopZone" type="Control" parent="." unique_id=1691670150]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 1566.0

@@ -121,8 +121,3 @@ func _on_game_manager_e_ticket_update() -> void:
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	#print(tasticket.position.y)
 	pass
-		var ticketPourcentageCompletion: int = (((GameManager._ticketNumberCurrent ) / float(GameManager._TICKET_NUMBER)) * 100)
-		r_playerPourcentageTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
-		r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
-		var tween = get_tree().create_tween()
-		tween.tween_property(tasticket, 'position', Vector2(6.0, tasticket.position.y - (GameManager._playerTickets * 0.2)), 0.5)

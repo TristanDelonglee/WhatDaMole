@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d221j4y6dklug" path="res://Assets/FX_Texture/ticket.png" id="4_gmtu2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmtu2"]
-size = Vector2(400, 83)
+size = Vector2(346, 83)
 
 [node name="ShopSlot" type="Area2D" unique_id=74539301 node_paths=PackedStringArray("_sprite", "_collisionShape", "_priceTag", "_priceLabel", "_sprite_label", "_label_content", "display")]
 self_modulate = Color(0.09998616, 0.09998592, 0.09998604, 1)
@@ -28,7 +28,6 @@ fx_achat = ExtResource("2_2ltgf")
 scale = Vector2(0.25, 0.25)
 
 [node name="PriceTag" type="Node2D" parent="Display" unique_id=1526041530]
-visible = false
 position = Vector2(20, 0)
 
 [node name="LabelSprite" type="Sprite2D" parent="Display/PriceTag" unique_id=849382255]
@@ -71,7 +70,7 @@ expand_mode = 2
 stretch_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1399649200]
-position = Vector2(72, 5.5)
+position = Vector2(123, 5.5)
 shape = SubResource("RectangleShape2D_gmtu2")
 disabled = true
 
