@@ -23,7 +23,7 @@ func _ready() -> void:
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(GameManager._playerTickets)
 	if (r_playerPourcentageTicketsLabel && r_playerPourcentageTicketsProgressBar):
-		r_playerPourcentageTicketsLabel.text = str(100) + "%"
+		r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /1600 tickets remaining"
 		r_playerPourcentageTicketsProgressBar.value = 100
 
 	_setup_fallback_combo_ui()
@@ -106,23 +106,20 @@ func _on_game_manager_e_combo_update() -> void:
 func _on_game_manager_e_ticket_update() -> void:
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(GameManager._playerTickets)
+		
 		if tasticket.position.y >= 9.0:
 			var tween = get_tree().create_tween()
 			#var a = tasticket.position.y - GameManager._playerTickets * 0.1
 			#print(a)
 			tween.tween_property(tasticket, 'position', Vector2(6.0, 285.0 - (GameManager._playerTickets * 0.5)), 0.5)
+			#print(285.0 - (GameManager._playerTickets * 0.5))
 			pass
 	
 	if (r_playerPourcentageTicketsLabel):
 		@warning_ignore("NARROWING_CONVERSION")
 		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 100)
 		if state == "game" :
-			r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /1600 ticket remaining"
+			r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /1600 tickets remaining"
 			r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
-			
-		if tasticket.position.y >= 9.0:
-			var tween = get_tree().create_tween()
-			var a = tasticket.position.y - GameManager._playerTickets * 0.1
-			tween.tween_property(tasticket, 'position', Vector2(6.0, tasticket.position.y - (GameManager._playerTickets * 0.1)), 0.5)
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	pass
