@@ -391,7 +391,7 @@ metadata/_custom_type_script = "uid://c0payxn2218lk"
 [sub_resource type="Resource" id="Resource_t753w"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 10
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_gb1ci")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_qp7i2")])
 _moleNumberRateType = 1
 _moleNumberMin = 2
 _moleNumberMax = 3
