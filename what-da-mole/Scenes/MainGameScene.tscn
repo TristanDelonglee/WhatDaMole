@@ -25,11 +25,15 @@
 [ext_resource type="PackedScene" uid="uid://by03b3fo4gsni" path="res://Prefabs/fenetre_fx.tscn" id="18_5t7ax"]
 [ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="19_wnrib"]
 [ext_resource type="Texture2D" uid="uid://c7j1pb3yq7gmp" path="res://Assets/Sprite_enviro/visage_hit.png" id="20_a54ei"]
+[ext_resource type="AudioStream" uid="uid://x33tkk176wv2" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_1.wav" id="20_jsp78"]
 [ext_resource type="AudioStream" uid="uid://b6h75oa4s8wt4" path="res://Assets/Sounds/UI/UI_SHOP_NOWAY.wav" id="20_wg5sl"]
 [ext_resource type="Texture2D" uid="uid://qgxkq3ugdxoe" path="res://Assets/Sprite_enviro/visage_sold.png" id="21_1hbj2"]
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="21_mxo32"]
+[ext_resource type="AudioStream" uid="uid://c8f7d0866ix7l" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_2.wav" id="21_w0j25"]
 [ext_resource type="Texture2D" uid="uid://sttqx8sumsr6" path="res://Assets/Sprite_enviro/visage_speaking.png" id="22_1hbj2"]
 [ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="22_t753w"]
+[ext_resource type="AudioStream" uid="uid://cb3n4w3a13v01" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_3.wav" id="22_x5f0u"]
+[ext_resource type="AudioStream" uid="uid://bscldye8cqhq2" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_4.wav" id="23_clow6"]
 [ext_resource type="Script" uid="uid://dqvspkiicxwus" path="res://Scripts/Shop/ShopManager.gd" id="27_1hbj2"]
 [ext_resource type="Texture2D" uid="uid://dgnk41pkfrk7a" path="res://Assets/sprite_peluches/IMG_4344.webp" id="27_a54ei"]
 [ext_resource type="Script" uid="uid://c3sy3676lcjm5" path="res://Scripts/Shop/ShopEventManager.gd" id="27_event"]
@@ -119,6 +123,11 @@ script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("17_t753w"), ExtResource("18_1ulx3")])
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[sub_resource type="Resource" id="Resource_f3qum"]
+script = ExtResource("19_wnrib")
+_sounds = Array[AudioStream]([ExtResource("20_jsp78"), ExtResource("21_w0j25"), ExtResource("22_x5f0u"), ExtResource("23_clow6")])
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_gs06k"]
@@ -896,6 +905,7 @@ _slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
 _eventManager = NodePath("ShopEventManager")
 _descriptionBubble = NodePath("BullesInfoShop")
 _buySound = SubResource("Resource_3m183")
+_unlockSound = SubResource("Resource_f3qum")
 _errorSound = SubResource("Resource_gs06k")
 
 [node name="ShopEventManager" type="Node" parent="Decors/Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
