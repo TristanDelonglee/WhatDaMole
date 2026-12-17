@@ -136,7 +136,7 @@ func Die():
 		if _moleData._displayName == "Explosive":
 			var exploinstance = explo_fx.instantiate()
 			add_child(exploinstance)
-			
+			fxWindow._mediumshake()
 		pass
 	if (_moleData != null && _eventManager != null):
 		print(_moleData._displayName)
