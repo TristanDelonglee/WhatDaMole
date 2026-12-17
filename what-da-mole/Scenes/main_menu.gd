@@ -21,7 +21,7 @@ func _trigger_button_strike(anim_name: String) -> void:
 
 func _on_button_play_pressed() -> void:
 	_trigger_button_strike("squish_play")
-
+	$Control2/ClickPlayer.play()
 
 func _switchscene() -> void:
 	var inst := Gamescene.instantiate()
@@ -32,15 +32,15 @@ func _switchscene() -> void:
 
 func _on_button_quit_pressed() -> void:
 	_trigger_button_strike("squish_quit")
-
+	$Control2/ClickPlayer.play()
 
 func _quit() -> void:
 	get_tree().quit()
-
+	
 
 func _on_button_credits_pressed() -> void:
 	_trigger_button_strike("squish_credit")
-
+	$Control2/ClickPlayer.play()
 
 func switch_credit() -> void:
 	get_tree().change_scene_to_file("res://addons/credits/Credits.tscn")
@@ -52,3 +52,17 @@ func switch_option() -> void:
 
 func _on_button_option_pressed() -> void:
 	_trigger_button_strike("squish_option")
+	$Control2/ClickPlayer.play()
+
+func _on_button_play_mouse_entered() -> void:
+	$Control2/HoverPlayer.play()
+
+
+func _on_button_option_mouse_entered() -> void:
+	$Control2/HoverPlayer.play()
+	
+func _on_button_quit_mouse_entered() -> void:
+	$Control2/HoverPlayer.play()
+	
+func _on_button_credits_mouse_entered() -> void:
+	$Control2/HoverPlayer.play()

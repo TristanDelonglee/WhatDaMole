@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://sa0h5sy7d1g6" path="res://Assets/UI Menu/Credit.png" id="11_qe277"]
 [ext_resource type="Texture2D" uid="uid://bq2nyx6xgcnh" path="res://Assets/UI Menu/QuitOver.png" id="12_3nmh2"]
 [ext_resource type="Texture2D" uid="uid://bpboihjcyuubn" path="res://Assets/UI Menu/CreditOver.png" id="12_ngamk"]
+[ext_resource type="AudioStream" uid="uid://bg3f0kju1f5dm" path="res://Assets/Sounds/UI/UI_MENU_BUTTON_SELECT.wav" id="16_gmebn"]
+[ext_resource type="AudioStream" uid="uid://b88f8nweqd1sn" path="res://Assets/Sounds/UI/UI_MENU_BUTTON_LIGHT.wav" id="17_8nux8"]
 
 [sub_resource type="Animation" id="Animation_r8cbo"]
 length = 0.001
@@ -464,10 +466,20 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
+[node name="ClickPlayer" type="AudioStreamPlayer2D" parent="Control2" unique_id=1167837845]
+stream = ExtResource("16_gmebn")
+
+[node name="HoverPlayer" type="AudioStreamPlayer2D" parent="Control2" unique_id=1251845034]
+stream = ExtResource("17_8nux8")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=749928023]
 libraries/ = SubResource("AnimationLibrary_r8cbo")
 
+[connection signal="mouse_entered" from="Control2/Button_play" to="." method="_on_button_play_mouse_entered"]
 [connection signal="pressed" from="Control2/Button_play" to="." method="_on_button_play_pressed"]
+[connection signal="mouse_entered" from="Control2/Button_option" to="." method="_on_button_option_mouse_entered"]
 [connection signal="pressed" from="Control2/Button_option" to="." method="_on_button_option_pressed"]
+[connection signal="mouse_entered" from="Control2/Button_quit" to="." method="_on_button_quit_mouse_entered"]
 [connection signal="pressed" from="Control2/Button_quit" to="." method="_on_button_quit_pressed"]
+[connection signal="mouse_entered" from="Control2/Button_Credits" to="." method="_on_button_credits_mouse_entered"]
 [connection signal="pressed" from="Control2/Button_Credits" to="." method="_on_button_credits_pressed"]
