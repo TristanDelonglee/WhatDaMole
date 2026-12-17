@@ -9,15 +9,18 @@
 [ext_resource type="Script" uid="uid://c7dkq5q2cuarg" path="res://Scripts/Pi/visage_ovni.gd" id="4_rtikl"]
 [ext_resource type="Texture2D" uid="uid://d06n7pejgisf5" path="res://Assets/Sprite_enviro/tas_ticket.png" id="4_yc23p"]
 [ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Assets/shaders/Panning.gdshader" id="5_u8ayb"]
-[ext_resource type="Texture2D" uid="uid://f4o24jogew6t" path="res://Assets/Sprite_enviro/Amusment_Park/Orange_UFO.png" id="5_ubgc4"]
+[ext_resource type="Texture2D" uid="uid://f4o24jogew6t" path="res://Assets/Sprite_enviro/Amusment_Park/Red_UFO.png" id="5_ubgc4"]
 [ext_resource type="Texture2D" uid="uid://bewlpl5rle2ck" path="res://Assets/Sprite_enviro/Amusment_Park/Green_UFO.png" id="6_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://dyb2sx2hn5hi8" path="res://Assets/Sprite_enviro/texture_visage_ovni.png" id="6_gb1ci"]
+[ext_resource type="Texture2D" uid="uid://cm3yi3eg3el68" path="res://Assets/Sprite_enviro/Amusment_Park/Wheel_01.png" id="7_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://b3tlt8wprvcur" path="res://Assets/Sprite_enviro/texture_visage_ovni_light.png" id="7_mxo32"]
 [ext_resource type="Texture2D" uid="uid://ct3w3vu016bt4" path="res://Assets/Sprite_enviro/Amusment_Park/Pink_UFO.png" id="7_r7gjv"]
 [ext_resource type="Texture2D" uid="uid://cyuk80gwxk66j" path="res://Assets/Sprite_enviro/Amusment_Park/Yellow_UFO.png" id="8_lqyj6"]
+[ext_resource type="Texture2D" uid="uid://birkqimxr60rm" path="res://Assets/Sprite_enviro/Amusment_Park/Wheel_03.png" id="8_r7gjv"]
 [ext_resource type="Texture2D" uid="uid://b1ebx7ug0wrpd" path="res://Assets/Sprite_enviro/visage_neutre.png" id="8_t753w"]
 [ext_resource type="Texture2D" uid="uid://de61dse4lny5g" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Morning.png" id="8_ubgc4"]
 [ext_resource type="Texture2D" uid="uid://ca4vuoal81le4" path="res://Assets/Sprite_enviro/ecran_ticketrestant.png" id="9_1ulx3"]
+[ext_resource type="Texture2D" uid="uid://8wiso5npocma" path="res://Assets/Sprite_enviro/Amusment_Park/Wheel_02.png" id="9_lqyj6"]
 [ext_resource type="Texture2D" uid="uid://tljnnn12y5jm" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Day.png" id="10_r7gjv"]
 [ext_resource type="Texture2D" uid="uid://h42aknq5whvw" path="res://Assets/Sprite_enviro/Under_bar.png" id="10_wnrib"]
 [ext_resource type="Texture2D" uid="uid://cemoxtkn3p7a1" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Afternoon.png" id="11_lqyj6"]
@@ -363,6 +366,42 @@ tracks/25/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../Node2D/Wheel02:rotation")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.1415927, 3.1415927]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("../Node2D/Wheel03:rotation")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.1415927, 3.1415927]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("../Node2D/Wheel04:rotation")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0023831448, 3.1415927, 3.1415927]
+}
 
 [sub_resource type="Animation" id="Animation_4by2a"]
 resource_name = "new_animation"
@@ -591,7 +630,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 9.16, 39.5, 60, 225.59424, 234.56667, 300),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+"values": [Color(0.72156864, 0.72156864, 0.72156864, 1), Color(0.7505669, 0.7505669, 0.7505669, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -702,6 +741,92 @@ _data = {
 &"new_animation_4": SubResource("Animation_3ibse")
 }
 
+[sub_resource type="Animation" id="Animation_wmavg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wheel02:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wheel03:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wheel04:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_81fse"]
+resource_name = "Wheel"
+length = 60.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wheel02:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30, 60),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.1415927, 6.2831855]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wheel03:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 30, 60),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.1415927, 6.2831855]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wheel04:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 30, 60),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.1415927, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ihr0m"]
+_data = {
+&"RESET": SubResource("Animation_wmavg"),
+&"Wheel": SubResource("Animation_81fse")
+}
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
 shader = ExtResource("5_u8ayb")
 shader_parameter/speed = Vector2(0, -0.05)
@@ -800,6 +925,7 @@ rotation = -0.0023831448
 scale = Vector2(0.26626936, 0.26626936)
 
 [node name="Wheel" type="Sprite2D" parent="Decors/Node2D" unique_id=2054895653]
+visible = false
 modulate = Color(1, 0.80784315, 1, 0.4862745)
 z_index = 1
 position = Vector2(462.02673, -36.454983)
@@ -854,21 +980,37 @@ libraries/ = SubResource("AnimationLibrary_3ibse")
 autoplay = &"new_animation"
 movie_quit_on_finish = true
 
-[node name="Rotate_Wheel" type="AnimationPlayer" parent="Decors/Node2D" unique_id=54975792]
-process_mode = 3
-deterministic = true
-root_node = NodePath("../../BG_Night")
-libraries/ = SubResource("AnimationLibrary_3ibse")
-autoplay = &"new_animation_2"
-movie_quit_on_finish = true
-
-[node name="AnimationPlayer3" type="AnimationPlayer" parent="Decors/Node2D" unique_id=387428389]
+[node name="BG_Animate" type="AnimationPlayer" parent="Decors/Node2D" unique_id=387428389]
 process_mode = 3
 deterministic = true
 root_node = NodePath("../../BG_Night")
 libraries/ = SubResource("AnimationLibrary_3ibse")
 autoplay = &"new_animation_3"
 movie_quit_on_finish = true
+
+[node name="RotateWheel" type="AnimationPlayer" parent="Decors/Node2D" unique_id=184047627]
+libraries/ = SubResource("AnimationLibrary_ihr0m")
+autoplay = &"Wheel"
+
+[node name="Wheel02" type="Sprite2D" parent="Decors/Node2D" unique_id=1687553676]
+modulate = Color(1, 0.72427976, 0.086350866, 1)
+z_index = 2
+position = Vector2(465.7554, -25.179253)
+scale = Vector2(0.3488002, 0.34265766)
+texture = ExtResource("7_0rdo3")
+
+[node name="Wheel03" type="Sprite2D" parent="Decors/Node2D" unique_id=949841451]
+z_index = 2
+position = Vector2(473.2307, -10.139038)
+scale = Vector2(0.37249357, 0.37249357)
+texture = ExtResource("8_r7gjv")
+
+[node name="Wheel04" type="Sprite2D" parent="Decors/Node2D" unique_id=1972907704]
+modulate = Color(1, 0.57254905, 0.3019608, 1)
+z_index = 2
+position = Vector2(469.50195, -21.414795)
+scale = Vector2(0.36006102, 0.36006102)
+texture = ExtResource("9_lqyj6")
 
 [node name="BG_Morning" type="Sprite2D" parent="Decors" unique_id=1350979836]
 position = Vector2(959, 154)
