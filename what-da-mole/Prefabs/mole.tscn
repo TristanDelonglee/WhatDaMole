@@ -13,6 +13,8 @@
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
 [ext_resource type="AudioStream" uid="uid://lifu3wghbqx5" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS_3.wav" id="6_u2eam"]
 [ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="9_eopuq"]
+[ext_resource type="PackedScene" uid="uid://cb0nxg6u2ppa" path="res://Assets/FX_scenes/explosion_bombe.tscn" id="13_4mg83"]
+[ext_resource type="PackedScene" uid="uid://csgwqfgpc7gax" path="res://Scenes/shield_mole.tscn" id="14_u2eam"]
 [ext_resource type="Texture2D" uid="uid://rq7mr1n4yc0s" path="res://Assets/Sprite_taupe/TaupeV.png" id="14_vmtkg"]
 
 [sub_resource type="Resource" id="Resource_3nbxp"]
@@ -189,6 +191,8 @@ _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
 _desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
+explo_fx = ExtResource("13_4mg83")
+Shield = ExtResource("14_u2eam")
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1355600532]
 z_index = 1

@@ -22,6 +22,8 @@ class_name MoleManager
 @export var _positionOffset: Vector2 = Vector2(0, -1)
 @export var _ticketNumberBase: int = 1
 @export var _isNegaMole: bool = false
+@export var explo_fx : PackedScene
+@export var Shield : PackedScene
 
 var _isDead: bool = false
 var _hasEscaped: bool = false
@@ -112,6 +114,7 @@ func Die():
 	_isDead = true
 
 	Anim.play("death")
+
 	var fxWindow := GetFxWindow()
 
 	if _isNegaMole:
@@ -129,11 +132,18 @@ func Die():
 	self.modulate = Color(669958)
 	if (_dieSound != null):
 		SoundPlayerManager.PlaySound(_dieSound)
-
+	if (_moleData != null):
+		if _moleData._displayName == "Explosive":
+			var exploinstance = explo_fx.instantiate()
+			add_child(exploinstance)
+			
+		pass
 	if (_moleData != null && _eventManager != null):
+		print(_moleData._displayName)
 		for effect in _moleData._deathEffects:
 			if (effect != null):
 				effect.OnDeath(self, _eventManager)
+		pass
 	pass
 
 func StartCooldown():
@@ -194,6 +204,13 @@ func ProtectsCell(target: CellManager) -> bool:
 	return false
 
 func ApplyMoleDataVisuals() -> void:
+	
+	#if _moleData != null:
+		#if _moleData._displayName == "Support":
+			#var shieldinstance = Shield
+			#add_child(shieldinstance)
+			#pass
+	#
 	if (_moleData == null):
 		return
 
