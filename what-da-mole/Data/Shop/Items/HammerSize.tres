@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="Resource_r7gjv"]
 script = ExtResource("2_pivi8")
 _stat = 1
-_value = 0.2
+_value = 0.3
 metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 
 [resource]
