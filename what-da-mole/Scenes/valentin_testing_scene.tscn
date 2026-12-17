@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="1_5xpld"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="1_6rrw4"]
-[ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/SpawnManager.gd" id="2_3nbxp"]
+[ext_resource type="Script" uid="uid://b77l8fftxplr" path="res://Scripts/Spawner/SpawnManager.gd" id="2_3nbxp"]
 [ext_resource type="Script" uid="uid://kfc2ixom6j4r" path="res://Scripts/UI/GameUIManager.gd" id="4_6rrw4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6rrw4"]
@@ -23,16 +23,13 @@ r_cellsTab = [NodePath("Cells/Row1/Cell_1_1"), NodePath("Cells/Row1/Cell_1_2"), 
 _rowsNumberMax = 6
 _columnsNumberMax = 8
 
-[node name="Spawner2" type="Node" parent="." unique_id=830817395 node_paths=PackedStringArray("_GRID")]
+[node name="Spawner2" type="Node" parent="." unique_id=830817395]
 script = ExtResource("2_3nbxp")
-_GRID = NodePath("../Grid2")
-_spawnCooldown = 0.5
 _spawnEnabled = true
 
-[node name="GameUIManager2" type="Node" parent="." unique_id=902773156 node_paths=PackedStringArray("r_timerLabel", "r_globalTicketsLabel", "r_playerTicketsLabel")]
+[node name="GameUIManager2" type="Node" parent="." unique_id=902773156 node_paths=PackedStringArray("r_timerLabel", "r_playerTicketsLabel")]
 script = ExtResource("4_6rrw4")
 r_timerLabel = NodePath("../AdminControl2/Panel/VBoxContainer/HBoxContainer/Time")
-r_globalTicketsLabel = NodePath("../AdminControl2/Panel/VBoxContainer/HBoxContainer3/GlobalTickets")
 r_playerTicketsLabel = NodePath("../AdminControl2/Panel/VBoxContainer/HBoxContainer2/PlayerTickets")
 
 [node name="AdminControl2" type="Control" parent="." unique_id=140222119]

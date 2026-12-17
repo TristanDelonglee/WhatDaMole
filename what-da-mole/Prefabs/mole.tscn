@@ -43,7 +43,7 @@ shader_parameter/fps = 4.0
 shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
-size = Vector2(31333.316, 30074.055)
+size = Vector2(7466.661, 6518.515)
 
 [sub_resource type="Animation" id="Animation_imh38"]
 length = 0.001
@@ -203,8 +203,8 @@ scale = Vector2(1.125, 1.6875001)
 input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Alien/StaticBody2D" unique_id=1097226807]
-position = Vector2(-11.111103, 96.29645)
-scale = Vector2(0.100000046, 0.10000005)
+position = Vector2(-8.888954, 248.88892)
+scale = Vector2(0.100000046, 0.100000046)
 shape = SubResource("RectangleShape2D_5djgr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=5351202]

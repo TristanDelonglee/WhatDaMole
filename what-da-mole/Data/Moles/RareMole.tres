@@ -6,8 +6,16 @@
 
 [resource]
 script = ExtResource("1_mole")
-_id = &"rare"
 _displayName = "Rare"
 _icon = ExtResource("2_2joxm")
+_modulate = Color(1, 1, 1, 1)
 _scale = 1.0
+_healthMultiplier = 1.0
+_bonusHealth = 0
+_lifeCooldownMultiplier = 1.0
 _ticketMultiplier = 5.0
+_bonusTickets = 0
+_spawnEffects = Array[ExtResource("1_2y1n3")]([])
+_hitEffects = Array[ExtResource("1_2y1n3")]([])
+_deathEffects = Array[ExtResource("1_2y1n3")]([])
+_escapeEffects = Array[ExtResource("1_2y1n3")]([])
