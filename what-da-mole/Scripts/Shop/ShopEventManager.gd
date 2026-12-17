@@ -52,10 +52,10 @@ func ApplyGridUpgrade(growColumn: bool, growRow: bool) -> void:
 	_grid.IncreaseGridSize(growColumn, growRow)
 	pass
 
-func ApplyUnlockMole(molePrefab: PackedScene, spawnWeight: float) -> void:
+func ApplyUnlockMole(molePrefab: PackedScene, spawnWeight: float, moleData: MoleData = null) -> void:
 	if (_spawner == null):
 		push_warning("ShopEventManager: _spawner null")
 		return
 
-	_spawner.UnlockMole(molePrefab, spawnWeight)
+	_spawner.UnlockMole(molePrefab, spawnWeight, moleData)
 	pass

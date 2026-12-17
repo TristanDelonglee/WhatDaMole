@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
 [ext_resource type="AudioStream" uid="uid://lifu3wghbqx5" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS_3.wav" id="6_u2eam"]
 [ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="9_eopuq"]
-[ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="9_x4nw8"]
+[ext_resource type="Texture2D" uid="uid://rq7mr1n4yc0s" path="res://Assets/Sprite_taupe/TaupeV.png" id="14_vmtkg"]
 
 [sub_resource type="Resource" id="Resource_3nbxp"]
 script = ExtResource("2_4aqsr")
@@ -43,7 +43,7 @@ shader_parameter/fps = 4.0
 shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
-size = Vector2(10000, 11000)
+size = Vector2(7466.661, 6518.515)
 
 [sub_resource type="Animation" id="Animation_imh38"]
 length = 0.001
@@ -178,10 +178,11 @@ _data = {
 &"spawn_2": SubResource("Animation_vmtkg")
 }
 
-[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
+[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim", "_sprite")]
 z_index = 4
 script = ExtResource("1_u6efl")
 Anim = NodePath("AnimationPlayer")
+_sprite = NodePath("Alien")
 fx_array = Array[PackedScene]([ExtResource("2_eopuq"), ExtResource("3_imh38")])
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
@@ -194,7 +195,7 @@ z_index = 1
 material = SubResource("ShaderMaterial_gpa3x")
 position = Vector2(0, -42)
 scale = Vector2(0.05, 0.05)
-texture = ExtResource("9_x4nw8")
+texture = ExtResource("14_vmtkg")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Alien" unique_id=193070032]
 position = Vector2(-50, -150)
@@ -202,11 +203,9 @@ scale = Vector2(1.125, 1.6875001)
 input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Alien/StaticBody2D" unique_id=1097226807]
-position = Vector2(-11.111103, 96.29645)
-scale = Vector2(0.100000046, 0.10000005)
+position = Vector2(-8.888954, 248.88892)
+scale = Vector2(0.100000046, 0.100000046)
 shape = SubResource("RectangleShape2D_5djgr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=5351202]
 libraries/ = SubResource("AnimationLibrary_eopuq")
-
-[connection signal="input_event" from="Alien/StaticBody2D" to="." method="_on_static_body_2d_input_event"]

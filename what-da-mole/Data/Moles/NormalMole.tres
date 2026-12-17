@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://cdow63ebu4qc4"]
+
+[ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="1_ldjd3"]
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Texture2D" uid="uid://rq7mr1n4yc0s" path="res://Assets/Sprite_taupe/TaupeV.png" id="2_1d53i"]
+
+[resource]
+script = ExtResource("1_mole")
+_displayName = "Normal"
+_icon = ExtResource("2_1d53i")
+_modulate = Color(1, 1, 1, 1)
+_scale = 1.0
+_healthMultiplier = 1.0
+_bonusHealth = 0
+_lifeCooldownMultiplier = 1.0
+_ticketMultiplier = 1.0
+_bonusTickets = 0
+_spawnEffects = Array[ExtResource("1_ldjd3")]([])
+_hitEffects = Array[ExtResource("1_ldjd3")]([])
+_deathEffects = Array[ExtResource("1_ldjd3")]([])
+_escapeEffects = Array[ExtResource("1_ldjd3")]([])
