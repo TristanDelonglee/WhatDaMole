@@ -695,6 +695,10 @@ _data = {
 &"ouverture": SubResource("Animation_rtikl")
 }
 
+[sub_resource type="Resource" id="Resource_esuau"]
+script = ExtResource("64_g72rw")
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
 [sub_resource type="Resource" id="Resource_tuto_shop"]
 script = ExtResource("64_g72rw")
 _speaker = 0
@@ -704,6 +708,7 @@ metadata/_custom_type_script = "uid://mig7imu1npvw"
 
 [sub_resource type="Resource" id="Resource_victory"]
 script = ExtResource("64_g72rw")
+_speaker = 0
 _text = "Victoire ! Tu as récolté tous les tickets nécessaires !"
 _displayDuration = 5.0
 metadata/_custom_type_script = "uid://mig7imu1npvw"
@@ -1024,7 +1029,7 @@ _bulleDialoguePnjOffset = Vector2(0, 0)
 script = ExtResource("63_dv1sv")
 _bubbleManager = NodePath("../BulleDialloge")
 _shopManager = NodePath("../Decors/Shop")
-_tutoStart = Array[ExtResource("64_g72rw")]([ExtResource("65_acfmk"), ExtResource("66_eroc4")])
+_tutoStart = Array[ExtResource("64_g72rw")]([ExtResource("65_acfmk"), ExtResource("66_eroc4"), SubResource("Resource_esuau")])
 _tutoShop = Array[ExtResource("64_g72rw")]([SubResource("Resource_tuto_shop")])
 _victory = Array[ExtResource("64_g72rw")]([SubResource("Resource_victory")])
 _defeat = Array[ExtResource("64_g72rw")]([SubResource("Resource_defeat")])

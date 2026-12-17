@@ -318,10 +318,11 @@ _data = {
 &"squish_quit": SubResource("Animation_dbatl")
 }
 
-[node name="MainMenuTest" type="Node2D" unique_id=1678088550 node_paths=PackedStringArray("anim")]
+[node name="MainMenuTest" type="Node2D" unique_id=1678088550 node_paths=PackedStringArray("anim", "hammer_manager")]
 script = ExtResource("1_6b6a7")
 anim = NodePath("AnimationPlayer")
 Gamescene = ExtResource("2_r8cbo")
+hammer_manager = NodePath("HammerScene")
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("3_dbatl")]
 
