@@ -519,7 +519,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_w7t2w"]
 script = ExtResource("36_u8ayb")
 _moleData = ExtResource("51_6pp8o")
-_spawnRate = 0.21000000000000002
+_spawnRate = 0.21
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_e8xrv"]
@@ -731,7 +731,6 @@ script = ExtResource("40_dlgdata")
 _speaker = 0
 _text = "We will be closing soon, hurry up!"
 metadata/_custom_type_script = "uid://mig7imu1npvw"
-
 
 [sub_resource type="Resource" id="Resource_victory"]
 script = ExtResource("40_dlgdata")
