@@ -62,7 +62,6 @@
 [ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="46_tankmole"]
 [ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="47_raremole"]
 [ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="48_negativemole"]
-[ext_resource type="Resource" uid="uid://uyfpmn0dsupa" path="res://Data/Moles/SupportMole.tres" id="50_supportmole"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="50_ucurr"]
 [ext_resource type="Script" uid="uid://cpkydylygaim8" path="res://Scripts/Mole/MoleEventManager.gd" id="51_moleevent"]
 
@@ -477,7 +476,7 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_6m3ah"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("47_raremole")
+_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_m15sb"]
@@ -555,7 +554,7 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_eoaft"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("50_supportmole")
+_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_rywc3"]
