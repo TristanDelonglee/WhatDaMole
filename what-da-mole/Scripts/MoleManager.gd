@@ -5,7 +5,7 @@ class_name MoleManager
 @export var Anim: AnimationPlayer
 @export var _sprite: Sprite2D
 
-@export_category(("fx"))
+@export_category("fx")
 @export var fx_array: Array[PackedScene]
 
 @export_category("Sounds")
@@ -21,6 +21,7 @@ class_name MoleManager
 @export_range(0.1, 1, 0.05) var _desappearCooldown: float = 0.1
 @export var _positionOffset: Vector2 = Vector2(0, -1)
 @export var _ticketNumberBase: int = 1
+@export var _isNegaMole: bool = false
 
 var _isDead: bool = false
 var _hasEscaped: bool = false
@@ -28,8 +29,9 @@ var _desappearCooldownCurrent: float
 var _lifeCooldownCurrent: float
 var _lifeCooldownStarted: bool = false
 var _healthPoints: int = 1
-var _ticketGain: int = 1
 var _eventManager: MoleEventManager
+
+var _ticketGain: int = 0
 
 func _ready() -> void:
 	if (_sprite == null):
@@ -37,7 +39,6 @@ func _ready() -> void:
 
 	ApplyMoleDataVisuals()
 
-	_sprite.scale = Vector2(_moleData._scale, _moleData._scale)
 	_lifeCooldownCurrent = _lifeCooldown
 	_desappearCooldownCurrent = _desappearCooldown
 	_playfx(0, self.global_position)
@@ -53,7 +54,7 @@ func _process(delta: float) -> void:
 		ProcessCooldown(delta)
 	elif (_isDead):
 		ProcessDesappear(delta)
-	pass
+
 
 func ProcessCooldown(delta: float):
 	_lifeCooldownCurrent -= delta
@@ -63,20 +64,24 @@ func ProcessCooldown(delta: float):
 		_lifeCooldownStarted = false
 		TriggerEscapeEffects()
 
+		if not _isNegaMole:
+			GameManager.PenalizeComboEscape()
 		var escapeSfx: SoundData = _escapeSound if _escapeSound != null else _desappearSound
 		if (escapeSfx != null):
 			SoundPlayerManager.PlaySound(escapeSfx)
-		self.queue_free()
+		Anim.play_backwards("spawn_2")
+		# self.queue_free()
 	pass
+
 
 func ProcessDesappear(delta: float):
 	_desappearCooldownCurrent -= delta
 	self.modulate = Color(1, 1, 1, _desappearCooldownCurrent / _desappearCooldown)
 
 	if (_desappearCooldownCurrent < 0):
-		Anim.play("death")
-		self.queue_free()
-	pass
+		Anim.play_backwards("spawn_2")
+		#self.queue_free()
+
 
 func TakeDamage(damage: int) -> void:
 	if (_isDead):
@@ -98,7 +103,7 @@ func TakeDamage(damage: int) -> void:
 	else:
 		if (_hitSound != null):
 			SoundPlayerManager.PlaySound(_hitSound)
-	pass
+
 
 func Die():
 	if (_isDead):
@@ -108,11 +113,20 @@ func Die():
 
 	Anim.play("death")
 	var fxWindow := GetFxWindow()
-	if (fxWindow != null):
-		fxWindow._playfx(13, self.global_position)
-		fxWindow._face_hit()
+
+	if _isNegaMole:
+		GameManager.PenalizeComboNegaMole()
+		if (fxWindow != null):
+			fxWindow._face_hit()
+	else:
+		GameManager.AddCombo()
+		var finalTickets: int = _ticketGain * GameManager.GetComboMultiplier()
+		if (fxWindow != null):
+			fxWindow._playfx(13, self.global_position, finalTickets)
+			fxWindow._face_hit()
+		GameManager.TicketGain(finalTickets)
+
 	self.modulate = Color(669958)
-	GameManager.TicketGain(_ticketGain)
 	if (_dieSound != null):
 		SoundPlayerManager.PlaySound(_dieSound)
 
@@ -124,11 +138,17 @@ func Die():
 
 func StartCooldown():
 	_lifeCooldownStarted = true
-	pass
+
 
 func Setup(data: MoleData, waveTime: float, waveHealth: int, waveTickets: int, eventManager: MoleEventManager) -> void:
 	_moleData = data
 	_eventManager = eventManager
+	_isNegaMole = false
+	if (_moleData != null):
+		for effect in _moleData._hitEffects:
+			if (effect is MoleComboBreakEffectData):
+				_isNegaMole = true
+				break
 
 	var healthMult: float = data._healthMultiplier if data != null else 1.0
 	var bonusHealth: int = data._bonusHealth if data != null else 0
@@ -148,6 +168,7 @@ func SetupStats(time: float, health: int, tickets: int):
 # Getter / Setter
 func GetOffset() -> float:
 	return _positionOffset.x
+
 
 func SetZIndex(z: int):
 	self.z_index = z
@@ -181,8 +202,8 @@ func ApplyMoleDataVisuals() -> void:
 			_sprite.texture = _moleData._icon
 		_sprite.modulate = _moleData._modulate
 
-	if (_moleData._scaleMultiplier > 0.0):
-		self.scale = Vector2.ONE * _moleData._scaleMultiplier
+	if (_moleData._scale > 0.0):
+		self.scale = Vector2.ONE * _moleData._scale
 
 	if (_moleData._appearSound != null):
 		_appearSound = _moleData._appearSound
@@ -225,4 +246,3 @@ func _playfx(nmbr: int, corr: Vector2):
 		instance.emitting = true
 
 	add_child(instance)
-	pass

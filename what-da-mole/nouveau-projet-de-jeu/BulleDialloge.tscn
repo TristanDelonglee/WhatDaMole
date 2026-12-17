@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bvynbivm7alam"]
+
+[ext_resource type="Texture2D" uid="uid://c2ou8e8gvxxqb" path="res://pixil-frame-0 (14).png" id="2_8y6v8"]
+[ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Minecraft.ttf" id="3_rvah5"]
+[ext_resource type="Texture2D" uid="uid://42pjovymm712" path="res://pixil-frame-0 (12).png" id="4_3syu7"]
+[ext_resource type="Texture2D" uid="uid://c5h4ut7upyl2s" path="res://pixil-frame-0 (6).png" id="4_7mla0"]
+[ext_resource type="Texture2D" uid="uid://8v6wvib5r71y" path="res://pixil-frame-0 (15).png" id="5_857fx"]
+
+[node name="Node2D" type="Node2D" unique_id=647482614]
+
+[node name="BulleDialoguePnj" type="MarginContainer" parent="." unique_id=1588148836]
+visible = false
+offset_left = 354.0
+offset_top = -643.0
+offset_right = 2235.0
+offset_bottom = -345.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="BulleDialoguePnj" unique_id=919696735]
+layout_mode = 2
+texture = ExtResource("4_3syu7")
+patch_margin_left = 45
+patch_margin_top = 45
+patch_margin_right = 45
+patch_margin_bottom = 45
+
+[node name="TextureRect" type="TextureRect" parent="BulleDialoguePnj/NinePatchRect" unique_id=1732185639]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -248.55
+offset_right = 378.0
+offset_bottom = 63.450012
+grow_vertical = 0
+texture = ExtResource("2_8y6v8")
+
+[node name="MarginContainer" type="MarginContainer" parent="BulleDialoguePnj" unique_id=857885150]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 49
+theme_override_constants/margin_right = 33
+theme_override_constants/margin_bottom = 45
+
+[node name="RichTextLabel" type="RichTextLabel" parent="BulleDialoguePnj/MarginContainer" unique_id=1419910904]
+layout_mode = 2
+size_flags_vertical = 20
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_rvah5")
+theme_override_font_sizes/normal_font_size = 50
+text = "In nouo populo, inquit, ubi omnis repentina atque ex uirtute nobilitas est, erit1 locus forti ac strenuo uiro ; regnauit Tatius Sabinus, arcessitus est in regnum Numa a Curibus2, et Ancus Sabina matre ortus nobilisque una imagine3 Numae erat.\". Facile persuadet ut cupido honorum4 et "
+fit_content = true
+
+[node name="TextePeluches" type="MarginContainer" parent="." unique_id=1329389625]
+offset_left = 354.0
+offset_top = -643.0
+offset_right = 2235.0
+offset_bottom = -345.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="TextePeluches" unique_id=704280698]
+layout_mode = 2
+texture = ExtResource("4_7mla0")
+patch_margin_left = 45
+patch_margin_top = 45
+patch_margin_right = 45
+patch_margin_bottom = 45
+
+[node name="TextureRect" type="TextureRect" parent="TextePeluches/NinePatchRect" unique_id=1849982573]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -138.0
+offset_right = 139.0
+offset_bottom = 181.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("5_857fx")
+
+[node name="MarginContainer" type="MarginContainer" parent="TextePeluches" unique_id=1321491341]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 49
+theme_override_constants/margin_right = 33
+theme_override_constants/margin_bottom = 45
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextePeluches/MarginContainer" unique_id=904894918]
+layout_mode = 2
+size_flags_vertical = 20
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_rvah5")
+theme_override_font_sizes/normal_font_size = 50
+text = "In nouo populo, inquit, ubi omnis repentina atque ex uirtute nobilitas est, erit1 locus forti ac strenuo uiro ; regnauit Tatius Sabinus, arcessitus est in regnum Numa a Curibus2, et Ancus Sabina matre ortus nobilisque una imagine3 Numae erat.\". Facile persuadet ut cupido honorum4 et "
+fit_content = true

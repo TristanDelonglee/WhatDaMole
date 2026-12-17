@@ -9,6 +9,6 @@ script = ExtResource("1_mole")
 _id = &"tank"
 _displayName = "Tank"
 _icon = ExtResource("2_huoam")
-_scale = 0.35
+_scale = 1.0
 _healthMultiplier = 3.0
 _lifeCooldownMultiplier = 1.3

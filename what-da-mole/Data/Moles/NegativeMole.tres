@@ -13,5 +13,5 @@ metadata/_custom_type_script = "uid://son6wg4f7otr"
 script = ExtResource("1_mole")
 _displayName = "Negative"
 _icon = ExtResource("3_ja0uo")
-_scale = 0.35
+_scale = 1.0
 _hitEffects = Array[ExtResource("3_effect")]([SubResource("Resource_combo")])

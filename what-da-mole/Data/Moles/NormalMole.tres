@@ -9,4 +9,4 @@ script = ExtResource("1_mole")
 _id = &"normal"
 _displayName = "Normal"
 _icon = ExtResource("2_1d53i")
-_scale = 0.35
+_scale = 1.0

@@ -202,17 +202,14 @@ func GenerateGrid() -> void:
 # events
 func _on_increase_row_button_button_down() -> void:
 	IncreaseGridSize(false, true)
-	print("IncreaseGridSize row")
 	pass
 
 func _on_increase_column_button_button_down() -> void:
 	IncreaseGridSize(true, false)
-	print("IncreaseGridSize column")
 	pass
 
 func _on_increase_all_button_button_down() -> void:
 	IncreaseGridSize(true, true)
-	print("IncreaseGridSize both")
 	pass
 
 func _on_cell_mole_removed(cell: CellManager) -> void:

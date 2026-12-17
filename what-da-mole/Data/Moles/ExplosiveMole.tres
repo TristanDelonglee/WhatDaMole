@@ -13,5 +13,5 @@ metadata/_custom_type_script = "uid://dxqd7bua18tfo"
 script = ExtResource("1_mole")
 _displayName = "Explosive"
 _icon = ExtResource("3_c12kc")
-_scale = 0.35
+_scale = 1.0
 _deathEffects = Array[ExtResource("3_effect")]([SubResource("Resource_explosion")])

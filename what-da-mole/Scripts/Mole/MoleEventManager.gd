@@ -5,7 +5,6 @@ signal e_comboBreak
 
 @export_category("References")
 @export var _grid: GridManager
-@export var _spawner: SpawnManager
 @export var _fxWindow: Control
 
 func GetAdjacentCells(cell: CellManager, includeDiagonals: bool = false) -> Array[CellManager]:
@@ -40,6 +39,7 @@ func IsProtected(targetCell: CellManager) -> bool:
 
 # Negative Mole
 func BreakCombo(position: Vector2 = Vector2.ZERO) -> void:
+	GameManager.PenalizeComboNegaMole()
 	e_comboBreak.emit()
 	if (_fxWindow != null && _fxWindow.has_method("_face_hit")):
 		_fxWindow.call("_face_hit")

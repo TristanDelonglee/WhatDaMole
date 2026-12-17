@@ -4,18 +4,31 @@ extends Control
 @export var faces: Array[CompressedTexture2D]
 @export var screen_shake: ColorRect
 @export var shop_face: Sprite2D
+@export var shop: Node2D
+@export var anim: AnimationPlayer
+@export var fade_screen: ColorRect
 @warning_ignore("UNUSED_SIGNAL")
 signal wrongtaupe
 
 
 func _ready() -> void:
+	fade_screen.visible = true
+	anim.play("ouverture")
+	
+	
+	for n in shop._slots:
+		n.e_slotClicked.connect(_face_sold)
+		pass
 	pass
 
-func _playfx(nmbr: int, corr: Vector2):
+func _playfx(nmbr: int, corr: Vector2, a=1):
 	var instance = fx_array[nmbr].instantiate()
 	instance.position = corr
 	if "emitting" in instance:
 		instance.emitting = true
+	if nmbr == 13 :
+		instance.set("amount", a)
+		pass
 		
 	add_child(instance)
 	pass
@@ -53,5 +66,12 @@ func _face_hit():
 	shop_face.texture = faces[1]
 	var tween = get_tree().create_tween()
 	tween.tween_property(shop_face, 'texture', faces[0], 0.7)
+	
+	pass
+	
+func _face_sold(a):
+	shop_face.texture = faces[2]
+	var tween = get_tree().create_tween()
+	tween.tween_property(shop_face, 'texture', faces[0], 1.0)
 	
 	pass
