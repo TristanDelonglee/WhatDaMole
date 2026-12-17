@@ -20,7 +20,10 @@
 [ext_resource type="Texture2D" uid="uid://l51c3leq7syx" path="res://Assets/Sprite_enviro/highilight_rouge.png" id="15_ubgc4"]
 [ext_resource type="Texture2D" uid="uid://c4m3anf4g7tek" path="res://Assets/Sprite_enviro/highlight_bleu.png" id="16_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://b1ch3nugkryh6" path="res://Assets/Sprite_enviro/highlight_orange.png" id="17_r7gjv"]
+[ext_resource type="AudioStream" uid="uid://cxy2cqb6kvk1v" path="res://Assets/Sounds/UI/UI_TICKET_SPEND_1.wav" id="17_t753w"]
+[ext_resource type="AudioStream" uid="uid://bq6cgt8hs6is" path="res://Assets/Sounds/UI/UI_TICKET_SPEND_2.wav" id="18_1ulx3"]
 [ext_resource type="PackedScene" uid="uid://by03b3fo4gsni" path="res://Prefabs/fenetre_fx.tscn" id="18_5t7ax"]
+[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="19_wnrib"]
 [ext_resource type="Texture2D" uid="uid://c7j1pb3yq7gmp" path="res://Assets/Sprite_enviro/visage_hit.png" id="20_a54ei"]
 [ext_resource type="AudioStream" uid="uid://b6h75oa4s8wt4" path="res://Assets/Sounds/UI/UI_SHOP_NOWAY.wav" id="20_wg5sl"]
 [ext_resource type="Texture2D" uid="uid://qgxkq3ugdxoe" path="res://Assets/Sprite_enviro/visage_sold.png" id="21_1hbj2"]
@@ -36,39 +39,26 @@
 [ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="29_bv0vi"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="29_itemdata"]
 [ext_resource type="Resource" uid="uid://bjlh085usf3yd" path="res://Data/Shop/Items/MoreTickets.tres" id="33_spawn"]
-[ext_resource type="AudioStream" uid="uid://cxy2cqb6kvk1v" path="res://Assets/Sounds/UI/UI_TICKET_SPEND_1.wav" id="34_mxo32"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="35_rtikl"]
-[ext_resource type="AudioStream" uid="uid://bq6cgt8hs6is" path="res://Assets/Sounds/UI/UI_TICKET_SPEND_2.wav" id="35_t753w"]
-[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="36_1ulx3"]
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="36_u8ayb"]
 [ext_resource type="PackedScene" uid="uid://bldgr6doqhver" path="res://Prefabs/game_ui_manager.tscn" id="37_8iax6"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="37_gb1ci"]
 [ext_resource type="AudioStream" uid="uid://b3oxhyceyven6" path="res://Assets/Sounds/SFX/Hammer/SFX_HAMMER_TAP_1.wav" id="37_wg5sl"]
 [ext_resource type="AudioStream" uid="uid://dfvhpkx3rw3g0" path="res://Assets/Sounds/SFX/Hammer/SFX_HAMMER_TAP_2.wav" id="38_0qxbg"]
 [ext_resource type="PackedScene" uid="uid://qnbg4kugfava" path="res://Prefabs/gridSceneTest.tscn" id="38_8iax6"]
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="38_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="38_rtikl"]
 [ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="38_u8ayb"]
-ext_resource type="AudioStream" uid="uid://b2hq5uklhvq88" path="res://Assets/Sounds/SFX/Hammer/SFX_HAMMER_TAP_3.wav" id="39_6rud6"]
+[ext_resource type="AudioStream" uid="uid://b2hq5uklhvq88" path="res://Assets/Sounds/SFX/Hammer/SFX_HAMMER_TAP_3.wav" id="39_6rud6"]
 [ext_resource type="Script" uid="uid://dp3boxqsc6yxm" path="res://Scripts/UI/Dialogue/DialogueEventManager.gd" id="39_dlgmgr"]
 [ext_resource type="Script" uid="uid://mig7imu1npvw" path="res://Scripts/UI/Dialogue/DialogueData.gd" id="40_dlgdata"]
 [ext_resource type="PackedScene" uid="uid://bvynbivm7alam" path="res://Prefabs/BulleDialloge.tscn" id="41_bulle"]
 [ext_resource type="Resource" uid="uid://bmwt5tse8tv0b" path="res://Data/Beat/Beat_Pause_Croissance.tres" id="41_wnrib"]
 [ext_resource type="PackedScene" uid="uid://ln8alngf8hf8" path="res://Prefabs/bulles_info_shop.tscn" id="42_shopinfo"]
-[ext_resource type="PackedScene" uid="uid://ln8alngf8hf8" path="res://Prefabs/bulles_info_shop.tscn" id="42_shopinfo"]
 [ext_resource type="Resource" uid="uid://bhrhfvqeblmq6" path="res://Data/Beat/Beat_spawn_gentil.tres" id="42_wg5sl"]
 [ext_resource type="Resource" uid="uid://sgjp8bv111oa" path="res://Data/Beat/Beat_Pause.tres" id="43_0qxbg"]
 [ext_resource type="Resource" uid="uid://cw64af5nl05cg" path="res://Data/Dialogues/StartTuto1.tres" id="43_1ulx3"]
 [ext_resource type="Resource" uid="uid://c5iscdphwiavb" path="res://Data/Dialogues/StartTuto2.tres" id="44_wnrib"]
-[ext_resource type="Resource" uid="uid://cw64af5nl05cg" path="res://Data/Dialogues/StartTuto1.tres" id="43_1ulx3"]
-[ext_resource type="Resource" uid="uid://c5iscdphwiavb" path="res://Data/Dialogues/StartTuto2.tres" id="44_wnrib"]
-[ext_resource type="Resource" uid="uid://cdow63ebu4qc4" path="res://Data/Moles/NormalMole.tres" id="45_normalmole"]
-[ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="46_tankmole"]
-[ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="47_raremole"]
-[ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="48_negativemole"]
-[ext_resource type="Resource" uid="uid://bekdw7370o584" path="res://Data/Moles/ExplosiveMole.tres" id="49_explosivemole"]
-[ext_resource type="Resource" uid="uid://uyfpmn0dsupa" path="res://Data/Moles/SupportMole.tres" id="50_supportmole"]
-[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="50_ucurr"]
-[ext_resource type="Script" uid="uid://cpkydylygaim8" path="res://Scripts/Mole/MoleEventManager.gd" id="51_moleevent"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
 shader = ExtResource("5_u8ayb")
@@ -117,14 +107,14 @@ _data = {
 }
 
 [sub_resource type="Resource" id="Resource_3m183"]
-script = ExtResource("36_1ulx3")
-_sounds = Array[AudioStream]([ExtResource("34_mxo32"), ExtResource("35_t753w")])
+script = ExtResource("19_wnrib")
+_sounds = Array[AudioStream]([ExtResource("17_t753w"), ExtResource("18_1ulx3")])
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_gs06k"]
-script = ExtResource("36_1ulx3")
+script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("20_wg5sl")])
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
@@ -364,7 +354,7 @@ outline_size = 22
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Resource" id="Resource_1ulx3"]
-script = ExtResource("36_1ulx3")
+script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("37_wg5sl"), ExtResource("38_0qxbg"), ExtResource("39_6rud6")])
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
@@ -373,7 +363,6 @@ metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_5apnv"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_u8ayb"]
@@ -393,7 +382,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_n7mh4"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_qp7i2"]
@@ -419,7 +407,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_mduyb"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_x5f0u"]
@@ -434,7 +421,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_wf5gv"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_clow6"]
@@ -448,7 +434,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_sbuid"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("46_tankmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_f5ox4"]
@@ -462,7 +447,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_6m3ah"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("47_raremole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_e8xrv"]
@@ -476,7 +460,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_7qgn2"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("48_negativemole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_cqtn5"]
@@ -490,7 +473,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_n7chd"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("49_explosivemole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_mm4bl"]
@@ -504,7 +486,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_eoaft"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("50_supportmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_dvaf0"]
@@ -518,7 +499,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_pm5p5"]
 script = ExtResource("36_u8ayb")
-_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_wu6bs"]
@@ -534,7 +514,6 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 script = ExtResource("35_rtikl")
 _wavesNumber = 5
 _moleTime = 2.5
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_pm5p5"), SubResource("Resource_sbuid"), SubResource("Resource_6m3ah"), SubResource("Resource_7qgn2"), SubResource("Resource_n7chd"), SubResource("Resource_eoaft")])
 _moleNumberMin = 9
 _moleNumberMax = 12
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
@@ -870,24 +849,19 @@ shadow_size_percent = 0.25
 shop_zone = NodePath("../ShopZone")
 _tapSound = SubResource("Resource_1ulx3")
 
-[node name="MoleEventManager" type="Node" parent="." unique_id=787365342 node_paths=PackedStringArray("_grid", "_fxWindow")]
-script = ExtResource("51_moleevent")
+[node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid") instance=ExtResource("38_u8ayb")]
 _grid = NodePath("../Grid")
-_fxWindow = NodePath("../Fenetre_fx")
-
-[node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid", "_moleEventManager") instance=ExtResource("38_u8ayb")]
-_grid = NodePath("../Grid")
-_moleEventManager = NodePath("../MoleEventManager")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_cqtn5"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5")])
 _spawnEnabled = true
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner", "a") instance=ExtResource("37_8iax6")]
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 r_endLabel = NodePath("../Decors/Control/EndLabel")
 tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
 spawner = NodePath("../Spawner")
+a = NodePath("../Decors/jaugecombo")
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(779, 736)
