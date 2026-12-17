@@ -4,6 +4,7 @@ class_name ShopManager
 @export_category("References")
 @export var _slots: Array[ShopSlot] = []
 @export var _eventManager: ShopEventManager
+@export var _descriptionBubble: ShopDescriptionBubble
 
 @export_category("Sounds")
 @export var _buySound: SoundData
@@ -15,6 +16,8 @@ func _ready() -> void:
 			continue
 		if (!slot.e_slotClicked.is_connected(_on_slot_clicked)):
 			slot.e_slotClicked.connect(_on_slot_clicked)
+		if (_descriptionBubble && !slot.e_slotHovered.is_connected(_on_slot_hovered)):
+			slot.e_slotHovered.connect(_on_slot_hovered)
 		slot.Setup()
 
 	if (!GameManager.e_ticketUpdate.is_connected(_on_game_manager_e_ticket_update)):
@@ -47,8 +50,19 @@ func _on_slot_clicked(slot: ShopSlot) -> void:
 
 	item.Apply(_eventManager)
 	slot.Advance()
+	if (_descriptionBubble):
+		_descriptionBubble.RefreshSlot(slot)
 
 	RefreshAffordability()
+	pass
+
+func _on_slot_hovered(slot: ShopSlot, isHovered: bool) -> void:
+	if (!_descriptionBubble):
+		return
+	if (isHovered):
+		_descriptionBubble.ShowSlot(slot)
+	else:
+		_descriptionBubble.HideSlot(slot)
 	pass
 
 func _on_game_manager_e_ticket_update() -> void:

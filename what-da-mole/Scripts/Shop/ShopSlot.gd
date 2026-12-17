@@ -3,6 +3,7 @@ extends Area2D
 class_name ShopSlot
 
 signal e_slotClicked(slot: ShopSlot)
+signal e_slotHovered(slot: ShopSlot, isHovered: bool)
 
 @export_category("References")
 @export var _sprite: Sprite2D
@@ -61,7 +62,7 @@ func _ready() -> void:
 		_collisionShape = get_node_or_null("CollisionShape2D") as CollisionShape2D
 
 	if (_sprite != null):
-		_baseScale = Vector2(1,1)
+		_baseScale = Vector2(1, 1)
 
 	if (_priceTag):
 		_priceTag.visible = false
@@ -104,7 +105,6 @@ func SetAffordable(canAfford: bool) -> void:
 	pass
 
 func RefreshDisplay() -> void:
-
 	var item := GetCurrentItem()
 	var hasItem := item != null
 
@@ -121,10 +121,10 @@ func RefreshDisplay() -> void:
 
 	if (_sprite != null):
 		_sprite.texture = item._icon if hasItem else null
-	display.scale = Vector2(0,0)
+	display.scale = Vector2(0, 0)
 	var tween = get_tree().create_tween()
-	tween.tween_property(display, "scale", Vector2(1.2,1.2), 0.3)
-	tween.tween_property(display, "scale", Vector2(1,1), 0.1)
+	tween.tween_property(display, "scale", Vector2(1.2, 1.2), 0.3)
+	tween.tween_property(display, "scale", Vector2(1, 1), 0.1)
 	_update_modulate()
 	pass
 
@@ -149,9 +149,11 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shapeIdx: int) -> void
 func _on_mouse_entered() -> void:
 	if (_sprite != null && HasItem()):
 		scale = _baseScale * _hoverScale
+	e_slotHovered.emit(self, true)
 	pass
 
 func _on_mouse_exited() -> void:
 	if (_sprite != null):
 		scale = _baseScale
+	e_slotHovered.emit(self, false)
 	pass

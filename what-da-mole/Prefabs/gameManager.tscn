@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 [node name="GameManager" type="Node" unique_id=1314821280]
 script = ExtResource("1_1smtt")
 _GAME_DURATION = 420.0
-_TICKET_NUMBER = 1600
+_TICKET_NUMBER = 4800
 _comboMax = 40.0
 _thresholdX2 = 10.0
 _thresholdX3 = 20.0
