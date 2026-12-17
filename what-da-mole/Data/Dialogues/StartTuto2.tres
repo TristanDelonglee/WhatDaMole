@@ -6,5 +6,4 @@
 script = ExtResource("1_hvkoq")
 _speaker = 0
 _text = "Hit them...moles to earn some tickets."
-_bubbleDialogueScale = Vector2(1, 1)
 metadata/_custom_type_script = "uid://mig7imu1npvw"

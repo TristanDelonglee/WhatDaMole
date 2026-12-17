@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="BeatData" format=3 uid="uid://sgjp8bv111oa"]
 
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="1_n7mh4"]
-[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="2_dfd4r"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="3_dfd4r"]
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="3_v2s78"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="4_de88g"]
+[ext_resource type="Resource" uid="uid://cdow63ebu4qc4" path="res://Data/Moles/NormalMole.tres" id="5_normal"]
 
 [sub_resource type="Resource" id="Resource_rywc3"]
 script = ExtResource("1_n7mh4")
+_moleData = ExtResource("5_normal")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [resource]

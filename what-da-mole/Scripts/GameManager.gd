@@ -6,7 +6,7 @@ extends Node
 var mouse_sensitivity: float = 1.0
 
 @export_category("Game Statistiques")
-@export var _TICKET_NUMBER: int 
+@export var _TICKET_NUMBER: int
 @export var _playerTickets: int
 
 @export_category("Game References")
@@ -106,7 +106,7 @@ func PenalizeComboMiss() -> void:
 
 
 func PenalizeComboNegaMole() -> void:
-	_modify_combo(-_comboPenaltyNegaMole)
+	_modify_combo(-_comboCurrent)
 
 
 func _modify_combo(delta_value: float) -> void:
