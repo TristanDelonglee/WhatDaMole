@@ -69,7 +69,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.15, 0.15)]
+"values": [Vector2(0.05, 0.05)]
 }
 
 [sub_resource type="Animation" id="Animation_eopuq"]
@@ -82,10 +82,10 @@ tracks/0/path = NodePath("Alien:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.033333335, 0.053880304, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -42), Vector2(0, -15.125)]
+"values": [Vector2(0, -42), Vector2(0, -8.46), Vector2(0, -27.195), Vector2(0, -8.46)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -94,10 +94,10 @@ tracks/1/path = NodePath("Alien:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.033333335, 0.053880304, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.15, 0.15), Vector2(0.5, 0.05)]
+"values": [Vector2(0.05, 0.05), Vector2(0.08, 0.01), Vector2(0.07, 0.03), Vector2(0.13, 0.01)]
 }
 
 [sub_resource type="Animation" id="Animation_x4nw8"]
@@ -110,10 +110,10 @@ tracks/0/path = NodePath("Alien:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.20014301, 0.2417682, 0.3),
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -7), Vector2(0, -78.215), Vector2(0, -23.875), Vector2(0, -42)]
+"values": [Vector2(0, -9.8), Vector2(0, -61.575), Vector2(0, -26.585), Vector2(0, -42)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -122,20 +122,64 @@ tracks/1/path = NodePath("Alien:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.20014301, 0.2417682, 0.3),
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.25, 0.03), Vector2(0.08, 0.25), Vector2(0.2, 0.08), Vector2(0.15, 0.15)]
+"values": [Vector2(0.07, 0.01), Vector2(0.03, 0.07), Vector2(0.05, 0.03), Vector2(0.05, 0.05)]
+}
+
+[sub_resource type="Animation" id="Animation_vmtkg"]
+resource_name = "spawn_2"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Alien:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -9.8), Vector2(0, -61.575), Vector2(0, -26.585), Vector2(0, -42)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Alien:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.07, 0.01), Vector2(0.03, 0.07), Vector2(0.05, 0.03), Vector2(0.05, 0.05)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_eopuq"]
 _data = {
 &"RESET": SubResource("Animation_imh38"),
 &"death": SubResource("Animation_eopuq"),
-&"spawn": SubResource("Animation_x4nw8")
+&"spawn": SubResource("Animation_x4nw8"),
+&"spawn_2": SubResource("Animation_vmtkg")
 }
 
 [node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
+z_index = 4
 script = ExtResource("1_u6efl")
 Anim = NodePath("AnimationPlayer")
 fx_array = Array[PackedScene]([ExtResource("2_eopuq"), ExtResource("3_imh38")])
@@ -146,14 +190,15 @@ _desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1355600532]
-z_index = 2
+z_index = 1
 material = SubResource("ShaderMaterial_gpa3x")
 position = Vector2(0, -42)
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.05, 0.05)
 texture = ExtResource("9_x4nw8")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Alien" unique_id=193070032]
-scale = Vector2(0.3, 0.45000002)
+position = Vector2(-50, -150)
+scale = Vector2(1.125, 1.6875001)
 input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Alien/StaticBody2D" unique_id=1097226807]

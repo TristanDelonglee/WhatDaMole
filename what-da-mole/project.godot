@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="WhatDaMole"
-run/main_scene="uid://d2rppekoj2ne8"
+run/main_scene="uid://bct8bobh8seaj"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://addons/credits/icon.svg"
 
 [autoload]
 

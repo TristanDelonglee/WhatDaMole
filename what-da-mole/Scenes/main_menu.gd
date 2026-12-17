@@ -17,5 +17,27 @@ func _switchscene():
 
 
 func _on_button_quit_pressed() -> void:
-	get_tree().quit()
+	anim.play("squish_quit")
 	pass # Replace with function body.
+
+func _quit():
+	get_tree().quit()
+pass
+
+
+func _on_button_credits_pressed() -> void:
+	anim.play("squish_credit")
+	pass
+
+
+func switch_credit():
+	get_tree().change_scene_to_file("res://addons/credits/Credits.tscn")
+	pass
+	
+func switch_option():
+	get_tree().change_scene_to_file("res://Scenes/Options.tscn")
+	pass
+
+func _on_button_option_pressed() -> void:
+	anim.play("squish_option")
+	pass

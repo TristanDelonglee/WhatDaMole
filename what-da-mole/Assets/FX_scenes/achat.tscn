@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bdb5pgb0hitxg"]
+
+[ext_resource type="Texture2D" uid="uid://ryb4uhwxpwxp" path="res://Assets/FX_Texture/FX_Texture_taupe/Etoile.png" id="1_28k2l"]
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="2_n0c27"]
+[ext_resource type="Texture2D" uid="uid://d221j4y6dklug" path="res://Assets/FX_Texture/ticket.png" id="3_6m8o0"]
+
+[sub_resource type="Gradient" id="Gradient_rngo4"]
+offsets = PackedFloat32Array(0.21579961, 0.5703276, 0.91714835)
+colors = PackedColorArray(0.47579753, 0.27077338, 0.83314866, 1, 0.27521247, 0.8544637, 0, 1, 0.73598367, 0.91267663, 0.52405286, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m7his"]
+gradient = SubResource("Gradient_rngo4")
+
+[sub_resource type="Curve" id="Curve_66b2a"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 30.83699), 0.0, 0.0, 0, 0, Vector2(0.22018348, 0.8810425), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rngo4"]
+curve = SubResource("Curve_66b2a")
+
+[sub_resource type="Curve" id="Curve_67qew"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5045872, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_66b2a"]
+curve = SubResource("Curve_67qew")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f81lo"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+angular_velocity_min = 89.999985
+angular_velocity_max = 179.99998
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 99.99999
+radial_accel_max = 99.99999
+radial_accel_curve = SubResource("CurveTexture_rngo4")
+scale_min = 0.19999999
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_66b2a")
+color_ramp = SubResource("GradientTexture1D_m7his")
+
+[sub_resource type="Gradient" id="Gradient_6m8o0"]
+offsets = PackedFloat32Array(0, 0.433526, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hh733"]
+gradient = SubResource("Gradient_6m8o0")
+
+[sub_resource type="Curve" id="Curve_hh733"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.15963303, 0.73568285), 0.0, 0.0, 0, 0, Vector2(0.21834864, 0.62995595), 0.0, 0.0, 0, 0, Vector2(0.44954127, 0.62114537), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_6m8o0"]
+curve = SubResource("Curve_hh733")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hh733"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+radial_velocity_min = 49.999977
+radial_velocity_max = 49.999977
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 99.99999
+radial_accel_max = 99.99999
+scale_min = 0.049999997
+scale_max = 0.049999997
+scale_curve = SubResource("CurveTexture_6m8o0")
+color_ramp = SubResource("GradientTexture1D_hh733")
+
+[node name="GPUParticles2D" type="GPUParticles2D" unique_id=405354679 node_paths=PackedStringArray("emitters")]
+emitting = false
+texture = ExtResource("1_28k2l")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_f81lo")
+script = ExtResource("2_n0c27")
+emitters = [NodePath("GPUParticles2D")]
+lifeTime = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1842590807]
+emitting = false
+amount = 5
+texture = ExtResource("3_6m8o0")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_hh733")
