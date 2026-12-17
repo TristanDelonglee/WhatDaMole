@@ -66,6 +66,7 @@
 [ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="54_6pp8o"]
 [ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="54_smy5w"]
 [ext_resource type="Resource" uid="uid://boisuy4h5kc8h" path="res://Data/Dialogues/StartTuto3.tres" id="65_ucurr"]
+[ext_resource type="Resource" uid="uid://cpvqvymst1p6i" path="res://Data/Dialogues/ShopTuto.tres" id="66_gqhe7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
 shader = ExtResource("5_u8ayb")
@@ -689,13 +690,6 @@ _data = {
 &"ouverture": SubResource("Animation_rtikl")
 }
 
-[sub_resource type="Resource" id="Resource_tuto_shop"]
-script = ExtResource("40_dlgdata")
-_speaker = 0
-_text = "Spend your hard earn tickets in my shop, that might prove useful"
-_displayDuration = 4.0
-metadata/_custom_type_script = "uid://mig7imu1npvw"
-
 [sub_resource type="Resource" id="Resource_victory"]
 script = ExtResource("40_dlgdata")
 _text = "Victoire ! Tu as récolté tous les tickets nécessaires !"
@@ -1019,7 +1013,7 @@ script = ExtResource("39_dlgmgr")
 _bubbleManager = NodePath("../BulleDialloge")
 _shopManager = NodePath("../Decors/Shop")
 _tutoStart = Array[ExtResource("40_dlgdata")]([ExtResource("43_1ulx3"), ExtResource("44_wnrib"), ExtResource("65_ucurr")])
-_tutoShop = Array[ExtResource("40_dlgdata")]([SubResource("Resource_tuto_shop")])
+_tutoShop = Array[ExtResource("40_dlgdata")]([ExtResource("66_gqhe7")])
 _victory = Array[ExtResource("40_dlgdata")]([SubResource("Resource_victory")])
 _defeat = Array[ExtResource("40_dlgdata")]([SubResource("Resource_defeat")])
 

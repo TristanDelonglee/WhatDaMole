@@ -34,7 +34,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if(!_spawnEnabled): return
-	
+
 	ProcessStartDelay(delta)
 	if (_startDelay <= 0):
 		ProcessSpawn(delta)
@@ -91,16 +91,16 @@ func ProcessWave():
 	_remainWave -= 1
 	if (_remainWave <= 0):
 		_beatIndexCurrent += 1
-		
-		if _beatList[_beatIndexCurrent]._moleNumberMax == 0:
-			wavenature.emit("shop")
-			pass
 
 		# if more than last beat then endgame (win)
 		if (_beatIndexCurrent >= _beatList.size() || GameManager._ticketNumberCurrent <= 0):
 			_spawnEnabled = false
 			return
 		else:
+			if _beatList[_beatIndexCurrent]._moleNumberMax == 0:
+				wavenature.emit("shop")
+				pass
+				
 			match _beatList[_beatIndexCurrent - 1]._beatGridGrowingType:
 				SpawnEnums.BeatGridGrowingType.COLUMN:
 					_grid.IncreaseGridSize(true, false)
