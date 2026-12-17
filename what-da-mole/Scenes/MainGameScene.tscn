@@ -445,7 +445,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_x5f0u"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 1
-_delayBetweenWaves = 10.0
+_delayBetweenWaves = 12.0
 _moleTime = 1.0
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_mduyb")])
 _moleNumberMin = 0
@@ -517,7 +517,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_w7t2w"]
 script = ExtResource("36_u8ayb")
 _moleData = ExtResource("51_6pp8o")
-_spawnRate = 0.16
+_spawnRate = 0.21000000000000002
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_e8xrv"]
@@ -593,7 +593,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_qslqd"]
 script = ExtResource("36_u8ayb")
 _moleData = ExtResource("51_6pp8o")
-_spawnRate = 0.12
+_spawnRate = 0.22
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_dvaf0"]
@@ -716,19 +716,39 @@ _data = {
 script = ExtResource("40_dlgdata")
 _speaker = 0
 _text = "Spend your hard earn tickets in my shop, that might prove useful"
-_displayDuration = 4.0
+_displayDuration = 11.0
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
+[sub_resource type="Resource" id="Resource_f3qum"]
+script = ExtResource("40_dlgdata")
+_speaker = 0
+_text = "Watch out for the Dark-Mole; hitting it resets your combo to 0!"
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
+[sub_resource type="Resource" id="Resource_hvkoq"]
+script = ExtResource("40_dlgdata")
+_speaker = 0
+_text = "Aaah the Tank-Mole, you will have to hit them multiple time to get them."
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
+[sub_resource type="Resource" id="Resource_5p8bx"]
+script = ExtResource("40_dlgdata")
+_speaker = 0
+_text = "We will be closing soon, hurry up!"
 metadata/_custom_type_script = "uid://mig7imu1npvw"
 
 [sub_resource type="Resource" id="Resource_victory"]
 script = ExtResource("40_dlgdata")
+_speaker = 0
 _text = "Victoire ! Tu as récolté tous les tickets nécessaires !"
-_displayDuration = 5.0
+_displayDuration = 10.0
 metadata/_custom_type_script = "uid://mig7imu1npvw"
 
 [sub_resource type="Resource" id="Resource_defeat"]
 script = ExtResource("40_dlgdata")
 _speaker = 0
-_text = "Défaite... Le temps est écoulé, réessaie !"
+_text = "WE ARE CLOSED!!! 
+Too bad for you..."
 _displayDuration = 5.0
 metadata/_custom_type_script = "uid://mig7imu1npvw"
 
@@ -1045,6 +1065,9 @@ _bubbleManager = NodePath("../BulleDialloge")
 _shopManager = NodePath("../Decors/Shop")
 _tutoStart = Array[ExtResource("40_dlgdata")]([ExtResource("43_1ulx3"), ExtResource("44_wnrib")])
 _tutoShop = Array[ExtResource("40_dlgdata")]([SubResource("Resource_tuto_shop")])
+_tutoMoleNegative = Array[ExtResource("40_dlgdata")]([SubResource("Resource_f3qum")])
+_tutoMoleTank = Array[ExtResource("40_dlgdata")]([SubResource("Resource_hvkoq")])
+_closeSoon = Array[ExtResource("40_dlgdata")]([SubResource("Resource_5p8bx")])
 _victory = Array[ExtResource("40_dlgdata")]([SubResource("Resource_victory")])
 _defeat = Array[ExtResource("40_dlgdata")]([SubResource("Resource_defeat")])
 
