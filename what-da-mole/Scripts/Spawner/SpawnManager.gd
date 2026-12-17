@@ -11,6 +11,7 @@ class_name SpawnManager
 @export_category("Parameters")
 @export var _spawnEnabled: bool = false
 @export var _moleZindex: int = 3
+@export var _startDelay: float = 8.0
 
 var _cooldownCurrent: float
 var _remainWave: int
@@ -31,8 +32,13 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	if (_spawnEnabled):
+	ProcessStartDelay(delta)
+	if (_spawnEnabled && _startDelay <= 0):
 		ProcessSpawn(delta)
+	pass
+
+func ProcessStartDelay(delta: float):
+	_startDelay -= delta
 	pass
 
 # Spawn a Mole and setupping it
@@ -89,7 +95,8 @@ func ProcessWave():
 			pass
 
 		# if more than last beat then endgame (win)
-		if (_beatIndexCurrent >= _beatList.size()):
+		if (_beatIndexCurrent >= _beatList.size() || GameManager._ticketNumberCurrent <= 0):
+			_spawnEnabled = false
 			return
 		else:
 			match _beatList[_beatIndexCurrent - 1]._beatGridGrowingType:
