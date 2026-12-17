@@ -102,39 +102,50 @@ func _on_game_manager_e_combo_update() -> void:
 		r_comboProgressBar.min_value = 0.0
 		r_comboProgressBar.max_value = GameManager.GetComboMax()
 		r_comboProgressBar.value = GameManager.GetComboCurrent()
-	var combo_percentage = (r_comboProgressBar.value/r_comboProgressBar.max_value)*100
+	# var combo_percentage = (r_comboProgressBar.value/r_comboProgressBar.max_value)*100
 	
-	if 0 < combo_percentage and combo_percentage < 12.5:
-		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/1.png")
-		pass
-		
-	if 12.5 < combo_percentage and combo_percentage < 25:
-		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/2.png")
-		pass
-		
-	if 25 < combo_percentage and combo_percentage < 37.5 :
+	print("r_comboProgressBar.value : " + str(r_comboProgressBar.value))
+	if(r_comboProgressBar.value >= 60):
 		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/3.png")
-		pass
+	elif (r_comboProgressBar.value >= 40):
+		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/2.png")
+	elif (r_comboProgressBar.value >= 20):
+		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/1.png")
+	elif (r_comboProgressBar.value >= 0):
+		a.texture = null
+
+
+	# if 0 < combo_percentage and combo_percentage < 25:
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/1.png")
+	# 	pass
 		
-	if 37.5 < combo_percentage and combo_percentage < 50 :
-		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/4.png")
-		pass
+	# if 25< combo_percentage and combo_percentage < 50:
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/2.png")
+	# 	pass
 		
-	if 50 < combo_percentage and combo_percentage < 62.5 :
-		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/5.png")
-		pass
+	# if 50 < combo_percentage and combo_percentage < 75 :
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/3.png")
+	# 	pass
 		
-	if 62.5 < combo_percentage and combo_percentage < 75 :
-		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/6.png")
-		pass
+	# if 75 < combo_percentage and combo_percentage < 90 :
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/4.png")
+	# 	pass
 		
-	if 75 < combo_percentage and combo_percentage < 87.5 :
-		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/7.png")
-		pass
+	# if 50 < combo_percentage and combo_percentage < 62.5 :
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/5.png")
+	# 	pass
 		
-	if 87.5 < combo_percentage and combo_percentage < 100 :
-		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/8.png")
-		pass
+	# if 62.5 < combo_percentage and combo_percentage < 75 :
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/6.png")
+	# 	pass
+		
+	# if 75 < combo_percentage and combo_percentage < 87.5 :
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/7.png")
+	# 	pass
+		
+	# if 87.5 < combo_percentage and combo_percentage < 100 :
+	# 	a.texture = load("res://Assets/Sprite_enviro/combo_jauge/8.png")
+	# 	pass
 		
 		
 	if r_comboMultiplierLabel:

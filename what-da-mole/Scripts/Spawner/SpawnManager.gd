@@ -50,43 +50,44 @@ func ProcessSpawn(delta: float):
 	pass
 
 func ProcessWave():
-	if _beatList[_beatIndexCurrent]._moleNumberMax == 0:
-		wavenature.emit("shop")
-		pass
-	else:
-		wavenature.emit("game")
-		var cellToSpawn: CellManager = null
-		var moleNumber: int = _beatList[_beatIndexCurrent].GetMoleNumber()
-		print("SpawnManager(ProcessWave): " + str(moleNumber))
-		for n in moleNumber:
-			cellToSpawn = _grid.GetRandomEmptyCellCoord()
-			if (cellToSpawn == null):
-				push_error("SpawnManager: cellToSpawn is null")
-				break
-			
-			var moleRateData: MoleRateData = GetRandomMole()
-			if (moleRateData == null or moleRateData._molePrefab == null):
-				push_error("SpawnManager: moleRateData is null")
-				break
+	wavenature.emit("game")
+	var cellToSpawn: CellManager = null
+	var moleNumber: int = _beatList[_beatIndexCurrent].GetMoleNumber()
+	print("SpawnManager(ProcessWave): " + str(moleNumber))
+	for n in moleNumber:
+		cellToSpawn = _grid.GetRandomEmptyCellCoord()
+		if (cellToSpawn == null):
+			push_error("SpawnManager: cellToSpawn is null")
+			break
+		
+		var moleRateData: MoleRateData = GetRandomMole()
+		if (moleRateData == null or moleRateData._molePrefab == null):
+			push_error("SpawnManager: moleRateData is null")
+			break
 
-			var mole := moleRateData._molePrefab.instantiate() as MoleManager
-			mole.SetZIndex(cellToSpawn.z_index + _moleZindex) # Mole zindex setup during instantiation
-			
-			mole.Setup(
-				moleRateData._moleData,
-				_beatList[_beatIndexCurrent]._moleTime + _moleTimeShopIncrease,
-				_beatList[_beatIndexCurrent]._healthMole,
-				_ticketMoleShopIncrease,
-				_moleEventManager
-			)
-			cellToSpawn.SetMole(mole)
-			pass
+		var mole := moleRateData._molePrefab.instantiate() as MoleManager
+		mole.SetZIndex(cellToSpawn.z_index + _moleZindex) # Mole zindex setup during instantiation
+		
+		mole.Setup(
+			moleRateData._moleData,
+			_beatList[_beatIndexCurrent]._moleTime + _moleTimeShopIncrease,
+			_beatList[_beatIndexCurrent]._healthMole,
+			_ticketMoleShopIncrease,
+			_moleEventManager
+		)
+		cellToSpawn.SetMole(mole)
 		pass
+	pass
 
 	print("beat index" + str(_beatIndexCurrent))
 	_remainWave -= 1
 	if (_remainWave <= 0):
 		_beatIndexCurrent += 1
+		
+		if _beatList[_beatIndexCurrent]._moleNumberMax == 0:
+			wavenature.emit("shop")
+			pass
+
 		# if more than last beat then endgame (win)
 		if (_beatIndexCurrent >= _beatList.size()):
 			return

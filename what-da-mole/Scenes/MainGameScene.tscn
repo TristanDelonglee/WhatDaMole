@@ -1006,7 +1006,7 @@ libraries/ = SubResource("AnimationLibrary_u8ayb")
 
 [node name="BulleDialloge" parent="." unique_id=1938475612 instance=ExtResource("41_bulle")]
 z_index = 100
-position = Vector2(1166, 220)
+position = Vector2(1263, 190)
 scale = Vector2(0.3, 0.3)
 _bulleDialoguePnjOffset = Vector2(0, 0)
 
