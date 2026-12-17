@@ -40,6 +40,7 @@ signal e_comboUpdate
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_playerTickets = 0
 	_comboCurrent = 0.0
 

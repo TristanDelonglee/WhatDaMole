@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://bplr3ptkgc5nc"]
 
 [ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="AudioStream" uid="uid://ciqn38owbiori" path="res://Assets/Sounds/UI/UI_COMBO_DOWN.wav" id="2_sdces"]
+[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="3_argju"]
 [ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="3_effect"]
 [ext_resource type="Texture2D" uid="uid://da22q62dee18e" path="res://Assets/Sprite_taupe/TaupeNegative.png" id="3_ja0uo"]
 [ext_resource type="Script" uid="uid://son6wg4f7otr" path="res://Scripts/Mole/Effects/MoleComboBreakEffectData.gd" id="4_combo"]
+
+[sub_resource type="Resource" id="Resource_8ywbo"]
+script = ExtResource("3_argju")
+_sounds = Array[AudioStream]([ExtResource("2_sdces")])
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_combo"]
 script = ExtResource("4_combo")
@@ -13,4 +20,5 @@ metadata/_custom_type_script = "uid://son6wg4f7otr"
 script = ExtResource("1_mole")
 _displayName = "Negative"
 _icon = ExtResource("3_ja0uo")
+_dieSound = SubResource("Resource_8ywbo")
 _hitEffects = Array[ExtResource("3_effect")]([SubResource("Resource_combo")])
