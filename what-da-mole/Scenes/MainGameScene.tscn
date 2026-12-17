@@ -60,6 +60,10 @@
 [ext_resource type="Resource" uid="uid://c5iscdphwiavb" path="res://Data/Dialogues/StartTuto2.tres" id="44_wnrib"]
 [ext_resource type="Resource" uid="uid://cdow63ebu4qc4" path="res://Data/Moles/NormalMole.tres" id="45_normalmole"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="50_ucurr"]
+[ext_resource type="Resource" uid="uid://bekdw7370o584" path="res://Data/Moles/ExplosiveMole.tres" id="51_6pp8o"]
+[ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="51_dnbxr"]
+[ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="54_6pp8o"]
+[ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="54_smy5w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0j25"]
 shader = ExtResource("5_u8ayb")
@@ -364,6 +368,7 @@ metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_5apnv"]
 script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_u8ayb"]
@@ -383,6 +388,7 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_n7mh4"]
 script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_qp7i2"]
@@ -408,6 +414,7 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_mduyb"]
 script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_x5f0u"]
@@ -424,26 +431,39 @@ metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 script = ExtResource("36_u8ayb")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
+[sub_resource type="Resource" id="Resource_utvoi"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_6pp8o")
+_spawnRate = 0.2
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
 [sub_resource type="Resource" id="Resource_clow6"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 15
 _moleTime = 1.85
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_wf5gv")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_wf5gv"), SubResource("Resource_utvoi")])
 _moleNumberMin = 3
 _moleNumberMax = 5
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_sbuid"]
 script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_8ywbo"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_dnbxr")
+_spawnRate = 0.1
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_f5ox4"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 15
 _moleTime = 1.8
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_sbuid")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_sbuid"), SubResource("Resource_8ywbo")])
 _moleNumberMin = 3
-_moleNumberMax = 5
+_moleNumberMax = 4
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_6m3ah"]
@@ -451,37 +471,73 @@ script = ExtResource("36_u8ayb")
 _moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
+[sub_resource type="Resource" id="Resource_sdces"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_dnbxr")
+_spawnRate = 0.3
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_argju"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_6pp8o")
+_spawnRate = 0.09
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_8ik77"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_smy5w")
+_spawnRate = 0.2
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_w7t2w"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_6pp8o")
+_spawnRate = 0.16
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
 [sub_resource type="Resource" id="Resource_e8xrv"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 15
 _moleTime = 1.75
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_6m3ah")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_6m3ah"), SubResource("Resource_sdces"), SubResource("Resource_argju"), SubResource("Resource_8ik77"), SubResource("Resource_w7t2w")])
 _moleNumberMin = 3
-_moleNumberMax = 5
-metadata/_custom_type_script = "uid://dvkc5bni44c2n"
-
-[sub_resource type="Resource" id="Resource_7qgn2"]
-script = ExtResource("36_u8ayb")
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_cqtn5"]
-script = ExtResource("35_rtikl")
-_wavesNumber = 20
-_moleTime = 1.75
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_7qgn2")])
-_moleNumberMin = 3
-_moleNumberMax = 5
+_moleNumberMax = 6
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_n7chd"]
 script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_fl12n"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_smy5w")
+_spawnRate = 0.15000000000000002
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_6rldo"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_6pp8o")
+_spawnRate = 0.1
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_rbb3l"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_dnbxr")
+_spawnRate = 0.15000000000000002
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_l4eeq"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_6pp8o")
+_spawnRate = 0.11
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_mm4bl"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 20
 _moleTime = 1.75
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_n7chd")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_n7chd"), SubResource("Resource_fl12n"), SubResource("Resource_6rldo"), SubResource("Resource_rbb3l"), SubResource("Resource_l4eeq")])
 _moleNumberMin = 4
 _moleNumberMax = 6
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
@@ -491,32 +547,105 @@ script = ExtResource("36_u8ayb")
 _moleData = ExtResource("45_normalmole")
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
+[sub_resource type="Resource" id="Resource_ybf0x"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_smy5w")
+_spawnRate = 0.2
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_4xvre"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_6pp8o")
+_spawnRate = 0.1
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_dglet"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_dnbxr")
+_spawnRate = 0.2
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_qslqd"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_6pp8o")
+_spawnRate = 0.12
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
 [sub_resource type="Resource" id="Resource_dvaf0"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 20
 _moleTime = 1.5
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_eoaft")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_eoaft"), SubResource("Resource_ybf0x"), SubResource("Resource_4xvre"), SubResource("Resource_dglet"), SubResource("Resource_qslqd")])
 _moleNumberMin = 5
 _moleNumberMax = 7
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_pm5p5"]
 script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_4o3l2"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_smy5w")
+_spawnRate = 0.2
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_j2naf"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_dnbxr")
+_spawnRate = 0.22
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_t768w"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_6pp8o")
+_spawnRate = 0.1
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_wu6bs"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 15
 _moleTime = 1.5
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_pm5p5")])
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_pm5p5"), SubResource("Resource_4o3l2"), SubResource("Resource_j2naf"), SubResource("Resource_t768w")])
 _moleNumberMin = 5
 _moleNumberMax = 7
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_8mlbl"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_smxyc"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_smy5w")
+_spawnRate = 0.23
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_lp33l"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_6pp8o")
+_spawnRate = 0.23
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_yeuru"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_dnbxr")
+_spawnRate = 0.23
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_ves4n"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_6pp8o")
+_spawnRate = 0.21000000000000002
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [sub_resource type="Resource" id="Resource_j46x5"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 5
 _moleTime = 2.5
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_8mlbl"), SubResource("Resource_smxyc"), SubResource("Resource_lp33l"), SubResource("Resource_yeuru"), SubResource("Resource_ves4n")])
 _moleNumberMin = 9
 _moleNumberMax = 12
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
@@ -854,7 +983,7 @@ _tapSound = SubResource("Resource_1ulx3")
 
 [node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid") instance=ExtResource("38_u8ayb")]
 _grid = NodePath("../Grid")
-_beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_cqtn5"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5")])
+_beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5")])
 _spawnEnabled = true
 
 [node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner", "a") instance=ExtResource("37_8iax6")]
@@ -877,7 +1006,7 @@ libraries/ = SubResource("AnimationLibrary_u8ayb")
 
 [node name="BulleDialloge" parent="." unique_id=1938475612 instance=ExtResource("41_bulle")]
 z_index = 100
-position = Vector2(1166, 220)
+position = Vector2(1263, 190)
 scale = Vector2(0.3, 0.3)
 _bulleDialoguePnjOffset = Vector2(0, 0)
 
