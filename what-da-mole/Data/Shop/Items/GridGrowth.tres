@@ -9,12 +9,11 @@
 script = ExtResource("2_uivtf")
 _growColumn = true
 _growRow = true
-metadata/_custom_type_script = "res://Scripts/Shop/Effects/GridEffectData.gd"
 
 [resource]
 script = ExtResource("4_x1m58")
 _displayName = "Grid extension"
-_description = "Ajoute 1 ligne et 1 colonne à la grille."
+_description = "Add 1 row & column"
 _icon = ExtResource("3_8hai1")
-_price = 20
+_price = 520
 _effects = Array[ExtResource("1_6afgj")]([SubResource("Resource_grid")])

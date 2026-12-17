@@ -6,4 +6,4 @@
 [node name="SoundPlayerManager" type="Node" unique_id=1094942958]
 script = ExtResource("1_e2yny")
 _ambianceSounds = ExtResource("2_i4ecb")
-_ambianceGain = -5.0
+_ambianceGain = -12.0

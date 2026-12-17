@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://bekdw7370o584"]
+
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Texture2D" uid="uid://coj0wu4gvkcl5" path="res://Assets/Sprite_taupe/Explosion.png" id="3_c12kc"]
+[ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="3_effect"]
+[ext_resource type="AudioStream" uid="uid://dyxy5v0rlmn2v" path="res://Assets/Sounds/SFX/SFX_MOLE_EXPLOSION.wav" id="3_xm3py"]
+[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="4_4ma40"]
+[ext_resource type="Script" uid="uid://dxqd7bua18tfo" path="res://Scripts/Mole/Effects/MoleCrossExplosionEffectData.gd" id="4_explosion"]
+
+[sub_resource type="Resource" id="Resource_explosion"]
+script = ExtResource("4_explosion")
+metadata/_custom_type_script = "uid://dxqd7bua18tfo"
+
+[sub_resource type="Resource" id="Resource_q6ydy"]
+script = ExtResource("4_4ma40")
+_sounds = Array[AudioStream]([ExtResource("3_xm3py")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[resource]
+script = ExtResource("1_mole")
+_displayName = "Explosive"
+_icon = ExtResource("3_c12kc")
+_dieSound = SubResource("Resource_q6ydy")
+_deathEffects = Array[ExtResource("3_effect")]([SubResource("Resource_explosion")])

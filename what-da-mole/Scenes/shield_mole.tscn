@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://csgwqfgpc7gax"]
+
+[ext_resource type="Texture2D" uid="uid://cavpc2la7qphp" path="res://Assets/FX_Texture/FX_Texture_taupe/croix.png" id="1_eys5c"]
+
+[node name="Shield_mole" type="Node2D" unique_id=622635933]
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1585305238]
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasGroup" unique_id=1639711909]
+self_modulate = Color(1, 1, 1, 0.60784316)
+z_index = 500
+position = Vector2(453, 556)
+rotation = -3.1416235
+texture = ExtResource("1_eys5c")

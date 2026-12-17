@@ -13,7 +13,11 @@
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
 [ext_resource type="AudioStream" uid="uid://lifu3wghbqx5" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS_3.wav" id="6_u2eam"]
 [ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="9_eopuq"]
-[ext_resource type="Texture2D" uid="uid://b8gwj5ut0qpfy" path="res://Assets/Sprite_taupe/Alien.png" id="9_x4nw8"]
+[ext_resource type="PackedScene" uid="uid://cb0nxg6u2ppa" path="res://Assets/FX_scenes/explosion_bombe.tscn" id="13_4mg83"]
+[ext_resource type="PackedScene" uid="uid://csgwqfgpc7gax" path="res://Scenes/shield_mole.tscn" id="14_u2eam"]
+[ext_resource type="Texture2D" uid="uid://rq7mr1n4yc0s" path="res://Assets/Sprite_taupe/TaupeV.png" id="14_vmtkg"]
+[ext_resource type="Texture2D" uid="uid://bka74en5jy0hq" path="res://Assets/FX_Texture/FX_Texture_taupe/circle.png" id="17_lx8o4"]
+[ext_resource type="Texture2D" uid="uid://cifhd31xhhijs" path="res://Assets/FX_Texture/FX_Texture_taupe/Point.png" id="18_mkwve"]
 
 [sub_resource type="Resource" id="Resource_3nbxp"]
 script = ExtResource("2_4aqsr")
@@ -43,7 +47,7 @@ shader_parameter/fps = 4.0
 shader_parameter/noise = SubResource("NoiseTexture2D_jhj3k")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5djgr"]
-size = Vector2(10000, 11000)
+size = Vector2(7466.661, 6518.515)
 
 [sub_resource type="Animation" id="Animation_imh38"]
 length = 0.001
@@ -69,7 +73,83 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.15, 0.15)]
+"values": [Vector2(0.05, 0.05)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shield:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.25, 0.25)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shield:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shield:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, -38.38)]
+}
+
+[sub_resource type="Animation" id="Animation_lx8o4"]
+resource_name = "Squish_shield"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shield:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(0.3, 0.05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shield:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shield:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-2, -39.875), Vector2(-2, -3.615)]
 }
 
 [sub_resource type="Animation" id="Animation_eopuq"]
@@ -82,10 +162,10 @@ tracks/0/path = NodePath("Alien:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.033333335, 0.053880304, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -42), Vector2(0, -15.125)]
+"values": [Vector2(0, -42), Vector2(0, -8.46), Vector2(0, -27.195), Vector2(0, -8.46)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -94,10 +174,10 @@ tracks/1/path = NodePath("Alien:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.033333335, 0.053880304, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.15, 0.15), Vector2(0.5, 0.05)]
+"values": [Vector2(0.05, 0.05), Vector2(0.08, 0.01), Vector2(0.07, 0.03), Vector2(0.13, 0.01)]
 }
 
 [sub_resource type="Animation" id="Animation_x4nw8"]
@@ -110,10 +190,10 @@ tracks/0/path = NodePath("Alien:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.20014301, 0.2417682, 0.3),
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -7), Vector2(0, -78.215), Vector2(0, -23.875), Vector2(0, -42)]
+"values": [Vector2(0, -9.8), Vector2(0, -61.575), Vector2(0, -26.585), Vector2(0, -42)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -122,46 +202,109 @@ tracks/1/path = NodePath("Alien:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.20014301, 0.2417682, 0.3),
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.25, 0.03), Vector2(0.08, 0.25), Vector2(0.2, 0.08), Vector2(0.15, 0.15)]
+"values": [Vector2(0.07, 0.01), Vector2(0.03, 0.07), Vector2(0.05, 0.03), Vector2(0.05, 0.05)]
+}
+
+[sub_resource type="Animation" id="Animation_vmtkg"]
+resource_name = "spawn_2"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Alien:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -9.8), Vector2(0, -61.575), Vector2(0, -26.585), Vector2(0, -42)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Alien:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14954065, 0.22352393, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.07, 0.01), Vector2(0.03, 0.07), Vector2(0.05, 0.03), Vector2(0.05, 0.05)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_eopuq"]
 _data = {
 &"RESET": SubResource("Animation_imh38"),
+&"Squish_shield": SubResource("Animation_lx8o4"),
 &"death": SubResource("Animation_eopuq"),
-&"spawn": SubResource("Animation_x4nw8")
+&"spawn": SubResource("Animation_x4nw8"),
+&"spawn_2": SubResource("Animation_vmtkg")
 }
 
-[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim")]
+[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim", "_sprite", "ShieldTank")]
+z_index = 4
 script = ExtResource("1_u6efl")
 Anim = NodePath("AnimationPlayer")
+_sprite = NodePath("Alien")
 fx_array = Array[PackedScene]([ExtResource("2_eopuq"), ExtResource("3_imh38")])
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
 _desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
+explo_fx = ExtResource("13_4mg83")
+ShieldSupport = ExtResource("14_u2eam")
+ShieldTank = NodePath("Shield")
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1355600532]
-z_index = 2
+z_index = 1
 material = SubResource("ShaderMaterial_gpa3x")
 position = Vector2(0, -42)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("9_x4nw8")
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("14_vmtkg")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Alien" unique_id=193070032]
-scale = Vector2(0.3, 0.45000002)
+position = Vector2(-50, -150)
+scale = Vector2(1.125, 1.6875001)
 input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Alien/StaticBody2D" unique_id=1097226807]
-position = Vector2(-11.111103, 96.29645)
-scale = Vector2(0.100000046, 0.10000005)
+position = Vector2(-8.888954, 248.88892)
+scale = Vector2(0.100000046, 0.100000046)
 shape = SubResource("RectangleShape2D_5djgr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=5351202]
 libraries/ = SubResource("AnimationLibrary_eopuq")
 
-[connection signal="input_event" from="Alien/StaticBody2D" to="." method="_on_static_body_2d_input_event"]
+[node name="Shield" type="Sprite2D" parent="." unique_id=578650577]
+visible = false
+self_modulate = Color(0.02745098, 0.8980392, 0.8627451, 0.84313726)
+z_index = 5
+position = Vector2(-2, -38.38)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("17_lx8o4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield" unique_id=37946384]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Shield" unique_id=652550527]
+self_modulate = Color(0.27977931, 0.74426, 0.9360627, 0.35686275)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("18_mkwve")

@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cb0nxg6u2ppa"]
+
+[ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="1_cnxu6"]
+[ext_resource type="Texture2D" uid="uid://dnh6h88332rhk" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud.png" id="2_qcxv5"]
+[ext_resource type="Texture2D" uid="uid://cwncbagg57m7k" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud2.png" id="3_kxx8n"]
+[ext_resource type="Texture2D" uid="uid://ddhhsv8k126w" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud3.png" id="4_dmqsb"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_gq8w2"]
+frames = 3
+frame_0/texture = ExtResource("2_qcxv5")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("3_kxx8n")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("4_dmqsb")
+frame_2/duration = 0.1
+
+[sub_resource type="Curve" id="Curve_ucurr"]
+_data = [Vector2(0.5492537, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dpb0l"]
+curve = SubResource("Curve_ucurr")
+
+[sub_resource type="Gradient" id="Gradient_smy5w"]
+offsets = PackedFloat32Array(0, 0.07119741, 1)
+colors = PackedColorArray(0.9426502, 0.4558882, 0.052314304, 1, 0.98626107, 0.7189116, 7.70092e-07, 1, 0.9625326, 0.33614615, 0.7138199, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_smy5w"]
+gradient = SubResource("Gradient_smy5w")
+
+[sub_resource type="Curve" id="Curve_smy5w"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 24.615387), 0.0, 0.0, 0, 0, Vector2(1, -15.384613), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_smy5w"]
+curve = SubResource("Curve_smy5w")
+
+[sub_resource type="Curve" id="Curve_6pp8o"]
+_data = [Vector2(0, 0.81538457), 0.0, 0.0, 0, 0, Vector2(0.2835821, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_6pp8o"]
+curve = SubResource("Curve_6pp8o")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ucurr"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 9.999997
+radial_accel_max = 9.999997
+radial_accel_curve = SubResource("CurveTexture_smy5w")
+scale_min = 0.29999998
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_6pp8o")
+color_ramp = SubResource("GradientTexture1D_smy5w")
+alpha_curve = SubResource("CurveTexture_dpb0l")
+
+[node name="Explosion_bombe" type="Node2D" unique_id=2094143994 node_paths=PackedStringArray("emitters")]
+script = ExtResource("1_cnxu6")
+emitters = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D3"), NodePath("GPUParticles2D2"), NodePath("GPUParticles2D4"), NodePath("GPUParticles2D5")]
+lifeTime = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1210253911]
+z_index = 4096
+position = Vector2(-137, -2)
+emitting = false
+texture = SubResource("AnimatedTexture_gq8w2")
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_ucurr")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="." unique_id=701088970]
+z_index = 4096
+position = Vector2(131, 0)
+emitting = false
+texture = SubResource("AnimatedTexture_gq8w2")
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_ucurr")
+
+[node name="GPUParticles2D5" type="GPUParticles2D" parent="." unique_id=219606265]
+z_index = 4096
+position = Vector2(-1, 89)
+emitting = false
+texture = SubResource("AnimatedTexture_gq8w2")
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_ucurr")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="." unique_id=904077077]
+z_index = 4096
+position = Vector2(-5, -94)
+emitting = false
+texture = SubResource("AnimatedTexture_gq8w2")
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_ucurr")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1100947139]
+z_index = 4096
+emitting = false
+texture = SubResource("AnimatedTexture_gq8w2")
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_ucurr")
