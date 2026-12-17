@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://cb0nxg6u2ppa" path="res://Assets/FX_scenes/explosion_bombe.tscn" id="13_4mg83"]
 [ext_resource type="PackedScene" uid="uid://csgwqfgpc7gax" path="res://Scenes/shield_mole.tscn" id="14_u2eam"]
 [ext_resource type="Texture2D" uid="uid://rq7mr1n4yc0s" path="res://Assets/Sprite_taupe/TaupeV.png" id="14_vmtkg"]
+[ext_resource type="Texture2D" uid="uid://bka74en5jy0hq" path="res://Assets/FX_Texture/FX_Texture_taupe/circle.png" id="17_lx8o4"]
+[ext_resource type="Texture2D" uid="uid://cifhd31xhhijs" path="res://Assets/FX_Texture/FX_Texture_taupe/Point.png" id="18_mkwve"]
 
 [sub_resource type="Resource" id="Resource_3nbxp"]
 script = ExtResource("2_4aqsr")
@@ -72,6 +74,82 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0.05, 0.05)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shield:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.25, 0.25)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Shield:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Shield:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, -38.38)]
+}
+
+[sub_resource type="Animation" id="Animation_lx8o4"]
+resource_name = "Squish_shield"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shield:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(0.3, 0.05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shield:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shield:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-2, -39.875), Vector2(-2, -3.615)]
 }
 
 [sub_resource type="Animation" id="Animation_eopuq"]
@@ -175,12 +253,13 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_eopuq"]
 _data = {
 &"RESET": SubResource("Animation_imh38"),
+&"Squish_shield": SubResource("Animation_lx8o4"),
 &"death": SubResource("Animation_eopuq"),
 &"spawn": SubResource("Animation_x4nw8"),
 &"spawn_2": SubResource("Animation_vmtkg")
 }
 
-[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim", "_sprite")]
+[node name="Mole" type="Node2D" unique_id=935970459 node_paths=PackedStringArray("Anim", "_sprite", "ShieldTank")]
 z_index = 4
 script = ExtResource("1_u6efl")
 Anim = NodePath("AnimationPlayer")
@@ -192,7 +271,8 @@ _lifeCooldown = 2.0
 _desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
 explo_fx = ExtResource("13_4mg83")
-Shield = ExtResource("14_u2eam")
+ShieldSupport = ExtResource("14_u2eam")
+ShieldTank = NodePath("Shield")
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1355600532]
 z_index = 1
@@ -213,3 +293,18 @@ shape = SubResource("RectangleShape2D_5djgr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=5351202]
 libraries/ = SubResource("AnimationLibrary_eopuq")
+
+[node name="Shield" type="Sprite2D" parent="." unique_id=578650577]
+visible = false
+self_modulate = Color(0.02745098, 0.8980392, 0.8627451, 0.84313726)
+z_index = 5
+position = Vector2(-2, -38.38)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("17_lx8o4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield" unique_id=37946384]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Shield" unique_id=652550527]
+self_modulate = Color(0.27977931, 0.74426, 0.9360627, 0.35686275)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("18_mkwve")

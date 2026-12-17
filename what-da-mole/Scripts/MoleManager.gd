@@ -23,7 +23,9 @@ class_name MoleManager
 @export var _ticketNumberBase: int = 1
 @export var _isNegaMole: bool = false
 @export var explo_fx : PackedScene
-@export var Shield : PackedScene
+@export var ShieldSupport : PackedScene
+@export var ShieldTank : Node2D
+
 
 var _isDead: bool = false
 var _hasEscaped: bool = false
@@ -100,6 +102,9 @@ func TakeDamage(damage: int) -> void:
 				effect.OnHit(self, damage, _eventManager)
 
 	_healthPoints -= maxi(damage, 1)
+	if (_healthPoints == 1):
+		Anim.play("Squish_shield")
+		pass
 	if (_healthPoints <= 0):
 		Die()
 	else:
@@ -212,8 +217,17 @@ func ApplyMoleDataVisuals() -> void:
 			#add_child(shieldinstance)
 			#pass
 	#
+	#if (_moleData != null):
+#
+		#return
+		
+		
 	if (_moleData == null):
 		return
+		
+	if (_moleData._displayName == "Tank"):
+		ShieldTank.visible = true
+		pass
 
 	if (_sprite != null):
 		if (_moleData._icon != null):
