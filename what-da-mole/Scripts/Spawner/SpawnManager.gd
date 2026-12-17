@@ -95,7 +95,8 @@ func ProcessWave():
 			pass
 
 		# if more than last beat then endgame (win)
-		if (_beatIndexCurrent >= _beatList.size()):
+		if (_beatIndexCurrent >= _beatList.size() || GameManager._ticketNumberCurrent <= 0):
+			_spawnEnabled = false
 			return
 		else:
 			match _beatList[_beatIndexCurrent - 1]._beatGridGrowingType:
