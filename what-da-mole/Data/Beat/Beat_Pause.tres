@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [resource]
 script = ExtResource("4_de88g")
 _wavesNumber = 1
-_delayBetweenWaves = 6.0
+_delayBetweenWaves = 250.0
 _moleTime = 0.0
 _moleComposition = Array[ExtResource("1_n7mh4")]([SubResource("Resource_rywc3")])
 _moleNumberMin = 0
