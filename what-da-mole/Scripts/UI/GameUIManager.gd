@@ -107,10 +107,16 @@ func _on_game_manager_e_combo_update() -> void:
 	print("r_comboProgressBar.value : " + str(r_comboProgressBar.value))
 	if(r_comboProgressBar.value >= 60):
 		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/3.png")
+		%Fenetre_fx._playfx(5)
+		%Fenetre_fx._playfx(6)
+		%Fenetre_fx._playfx(7)
 	elif (r_comboProgressBar.value >= 40):
 		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/2.png")
+		%Fenetre_fx._playfx(5)
+		%Fenetre_fx._playfx(6)
 	elif (r_comboProgressBar.value >= 20):
 		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/1.png")
+		%Fenetre_fx._playfx(5)
 	elif (r_comboProgressBar.value >= 0):
 		a.texture = null
 

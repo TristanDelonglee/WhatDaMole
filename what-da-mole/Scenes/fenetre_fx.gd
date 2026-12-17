@@ -21,7 +21,7 @@ func _ready() -> void:
 		pass
 	pass
 
-func _playfx(nmbr: int, corr: Vector2, a=1):
+func _playfx(nmbr: int, corr: Vector2= Vector2(0.0,0.0), a=1):
 	var instance = fx_array[nmbr].instantiate()
 	instance.position = corr
 	if "emitting" in instance:
