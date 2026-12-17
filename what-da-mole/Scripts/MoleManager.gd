@@ -142,6 +142,7 @@ func Die():
 		print(_moleData._displayName)
 		for effect in _moleData._deathEffects:
 			if (effect != null):
+				print("On death effect")
 				effect.OnDeath(self, _eventManager)
 		pass
 	pass

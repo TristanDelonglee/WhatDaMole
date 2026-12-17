@@ -59,6 +59,7 @@
 [ext_resource type="Resource" uid="uid://cw64af5nl05cg" path="res://Data/Dialogues/StartTuto1.tres" id="43_1ulx3"]
 [ext_resource type="Resource" uid="uid://c5iscdphwiavb" path="res://Data/Dialogues/StartTuto2.tres" id="44_wnrib"]
 [ext_resource type="Resource" uid="uid://cdow63ebu4qc4" path="res://Data/Moles/NormalMole.tres" id="45_normalmole"]
+[ext_resource type="PackedScene" uid="uid://bslpr3yjm0y40" path="res://Prefabs/MoleEventManager.tscn" id="45_ucurr"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="50_ucurr"]
 [ext_resource type="Resource" uid="uid://bekdw7370o584" path="res://Data/Moles/ExplosiveMole.tres" id="51_6pp8o"]
 [ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="51_dnbxr"]
@@ -981,8 +982,9 @@ shadow_size_percent = 0.25
 shop_zone = NodePath("../ShopZone")
 _tapSound = SubResource("Resource_1ulx3")
 
-[node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid") instance=ExtResource("38_u8ayb")]
+[node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid", "_moleEventManager") instance=ExtResource("38_u8ayb")]
 _grid = NodePath("../Grid")
+_moleEventManager = NodePath("../MoleEventManager")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5")])
 _spawnEnabled = true
 _startDelay = 10.0
@@ -1028,3 +1030,7 @@ offset_left = 1566.0
 offset_top = 546.0
 offset_right = 1929.0
 offset_bottom = 1065.0
+
+[node name="MoleEventManager" parent="." unique_id=1872972971 node_paths=PackedStringArray("_grid", "_fxWindow") instance=ExtResource("45_ucurr")]
+_grid = NodePath("../Grid")
+_fxWindow = NodePath("../Fenetre_fx")

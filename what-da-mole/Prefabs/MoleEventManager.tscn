@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bslpr3yjm0y40"]
+
+[ext_resource type="Script" uid="uid://cpkydylygaim8" path="res://Scripts/Mole/MoleEventManager.gd" id="1_vgvxk"]
+
+[node name="MoleEventManager" type="Node" unique_id=1872972971 node_paths=PackedStringArray("_grid", "_fxWindow")]
+script = ExtResource("1_vgvxk")
+_grid = NodePath("")
+_fxWindow = NodePath("")

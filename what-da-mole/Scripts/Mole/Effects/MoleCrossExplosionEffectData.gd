@@ -10,6 +10,7 @@ extends MoleEffectData
 
 func OnDeath(mole: MoleManager, context: MoleEventManager) -> void:
 	if (_explodeOnDeath):
+		print("Explosion")
 		_Explode(mole, context)
 	pass
 
