@@ -53,7 +53,7 @@ idle_texture = ExtResource("2_toass")
 strike_texture = ExtResource("3_kouor")
 follow_smoothness = 20.0
 shadow_target_size = 3.0
-shadow_size_percent = 10.0
+shadow_size_percent = 100.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1866437712]
 
@@ -68,7 +68,7 @@ texture = ExtResource("3_toass")
 [node name="Pivot" type="Node2D" parent="." unique_id=1832365244]
 
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1355089078]
-z_index = 1000
+z_index = 4096
 z_as_relative = false
 position = Vector2(47, -36)
 scale = Vector2(0.3, 0.3)

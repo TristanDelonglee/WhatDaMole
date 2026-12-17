@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_abc12")
-scroll_speed = 75.0
+scroll_speed = 250.0
 
 [node name="Background" type="ColorRect" parent="." unique_id=1884175355]
 layout_mode = 1
