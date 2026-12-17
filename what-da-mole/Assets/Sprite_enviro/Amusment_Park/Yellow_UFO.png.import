@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyuk80gwxk66j"
-path="res://.godot/imported/IMG_4420.png-780f477e5d8f3bac77f1360495b13541.ctex"
+path="res://.godot/imported/Yellow_UFO.png-646126d9ff352a718ad7fa887d94959d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprite_enviro/Amusment_Park/IMG_4420.png"
-dest_files=["res://.godot/imported/IMG_4420.png-780f477e5d8f3bac77f1360495b13541.ctex"]
+source_file="res://Assets/Sprite_enviro/Amusment_Park/Yellow_UFO.png"
+dest_files=["res://.godot/imported/Yellow_UFO.png-646126d9ff352a718ad7fa887d94959d.ctex"]
 
 [params]
 

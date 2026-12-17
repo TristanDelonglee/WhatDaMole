@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ct3w3vu016bt4"
-path="res://.godot/imported/IMG_4419.png-6382cbde6d948dc113ca2f4b8101bc6e.ctex"
+uid="uid://f4o24jogew6t"
+path="res://.godot/imported/Orange_UFO.png-1467eecc27a5ec60a95ae349e1a313e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprite_enviro/Amusment_Park/IMG_4419.png"
-dest_files=["res://.godot/imported/IMG_4419.png-6382cbde6d948dc113ca2f4b8101bc6e.ctex"]
+source_file="res://Assets/Sprite_enviro/Amusment_Park/Orange_UFO.png"
+dest_files=["res://.godot/imported/Orange_UFO.png-1467eecc27a5ec60a95ae349e1a313e6.ctex"]
 
 [params]
 
