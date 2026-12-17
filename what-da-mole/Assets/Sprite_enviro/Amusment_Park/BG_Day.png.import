@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://tljnnn12y5jm"
-path="res://.godot/imported/IMG_4464.png-0911fde4b57af4c94d453b2df3ffde2d.ctex"
+path="res://.godot/imported/BG_Day.png-676609fd0be13efa7d23b2eaae3b3715.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprite_enviro/Amusment_Park/IMG_4464.png"
-dest_files=["res://.godot/imported/IMG_4464.png-0911fde4b57af4c94d453b2df3ffde2d.ctex"]
+source_file="res://Assets/Sprite_enviro/Amusment_Park/BG_Day.png"
+dest_files=["res://.godot/imported/BG_Day.png-676609fd0be13efa7d23b2eaae3b3715.ctex"]
 
 [params]
 

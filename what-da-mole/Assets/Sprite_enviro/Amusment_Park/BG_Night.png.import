@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djv7i6xk5rtk4"
-path="res://.godot/imported/BackGround.png-5d0c4e61ebefdc96eef553a29791472b.ctex"
+uid="uid://cukt0njcrh68r"
+path="res://.godot/imported/BG_Night.png-d20b205ad8edf9ba521fd12310edc05e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprite_enviro/Amusment_Park/BackGround.png"
-dest_files=["res://.godot/imported/BackGround.png-5d0c4e61ebefdc96eef553a29791472b.ctex"]
+source_file="res://Assets/Sprite_enviro/Amusment_Park/BG_Night.png"
+dest_files=["res://.godot/imported/BG_Night.png-d20b205ad8edf9ba521fd12310edc05e.ctex"]
 
 [params]
 
