@@ -930,13 +930,15 @@ offset_right = 1837.335
 offset_bottom = 325.9053
 
 [node name="PlayerTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
-modulate = Color(1, 0.7921569, 0.34901962, 0.6862745)
+modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
 layout_mode = 0
 offset_left = -46.33496
 offset_top = -5.904999
 offset_right = 174.66504
 offset_bottom = 78.11
-theme_override_colors/font_color = Color(1, 0.69803923, 0.40784314, 1)
+theme_override_colors/font_color = Color(0.269472, 0.32364795, 0.5878973, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
 theme_override_fonts/font = ExtResource("12_udpgo")
 text = "0"
 label_settings = SubResource("LabelSettings_cfpa1")
