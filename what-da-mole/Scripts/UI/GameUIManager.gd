@@ -17,13 +17,15 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var _timerType: TimerTypes
 var state: String = "game"
 
+var ticket_remaining_dettached
+
 
 func _ready() -> void:
 	spawner.wavenature.connect(_updatestate)
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(GameManager._playerTickets)
 	if (r_playerPourcentageTicketsLabel && r_playerPourcentageTicketsProgressBar):
-		r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /1600 tickets remaining"
+		r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /" + str(GameManager._TICKET_NUMBER) +" tickets remaining"
 		r_playerPourcentageTicketsProgressBar.value = 100
 
 	_setup_fallback_combo_ui()
@@ -98,7 +100,10 @@ func _on_game_manager_e_combo_update() -> void:
 		r_comboProgressBar.min_value = 0.0
 		r_comboProgressBar.max_value = GameManager.GetComboMax()
 		r_comboProgressBar.value = GameManager.GetComboCurrent()
-
+	#if r_comboProgressBar >  :
+		#
+		#pass
+		#
 	if r_comboMultiplierLabel:
 		r_comboMultiplierLabel.text = "Combo : x" + str(GameManager.GetComboMultiplier())
 
@@ -119,7 +124,7 @@ func _on_game_manager_e_ticket_update() -> void:
 		@warning_ignore("NARROWING_CONVERSION")
 		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 100)
 		if state == "game" :
-			r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /1600 tickets remaining"
+			r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /" + str(GameManager._TICKET_NUMBER) +" tickets remaining"
 			r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	pass

@@ -114,6 +114,7 @@ func _modify_combo(delta_value: float) -> void:
 	_comboCurrent = clampf(_comboCurrent + delta_value, 0.0, _comboMax)
 	if not is_equal_approx(previous, _comboCurrent):
 		e_comboUpdate.emit()
+		#Pi mettre code feedback combo ici je dirai
 
 
 func GetComboMultiplier() -> int:
