@@ -29,11 +29,14 @@ func _ready() -> void:
 	_beatIndexCurrent = 0
 	_cooldownCurrent = _beatList[_beatIndexCurrent]._delayBetweenWaves + _delayBetweenWavesShopIncrease
 	_remainWave = _beatList[_beatIndexCurrent]._wavesNumber
+	GameManager.e_endGame.connect(LockSpawn)
 	pass
 
 func _process(delta: float) -> void:
+	if(!_spawnEnabled): return
+	
 	ProcessStartDelay(delta)
-	if (_spawnEnabled && _startDelay <= 0):
+	if (_startDelay <= 0):
 		ProcessSpawn(delta)
 	pass
 
@@ -48,7 +51,6 @@ func ProcessSpawn(delta: float):
 		return
 	
 	if (_beatIndexCurrent >= _beatList.size()):
-		_spawnEnabled = false
 		GameManager.EndGame()
 		return
 
@@ -135,6 +137,11 @@ func GetRandomMole() -> MoleRateData:
 func ResetCooldown():
 	_cooldownCurrent = _beatList[_beatIndexCurrent]._delayBetweenWaves + _delayBetweenWavesShopIncrease
 	pass
+
+func LockSpawn():
+	_spawnEnabled = false
+	pass
+
 
 # Shop
 func IncreaseSpawnDelay(delay: float) -> void:
