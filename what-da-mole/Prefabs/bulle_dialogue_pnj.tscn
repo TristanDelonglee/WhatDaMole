@@ -5,10 +5,10 @@
 [ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Assets/Fonts/Minecraft.ttf" id="3_kcxdp"]
 
 [node name="BulleDialoguePnj" type="MarginContainer" unique_id=239429720]
-offset_left = 354.0
+offset_left = 572.0
 offset_top = -643.0
 offset_right = 2235.0
-offset_bottom = -345.0
+offset_bottom = -294.0
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1499610216]
 layout_mode = 2

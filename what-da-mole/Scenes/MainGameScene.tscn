@@ -49,6 +49,12 @@
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="38_gb1ci"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="38_rtikl"]
 [ext_resource type="PackedScene" uid="uid://be8nrnt7rhy7j" path="res://Prefabs/spawner.tscn" id="38_u8ayb"]
+[ext_resource type="Script" uid="uid://dp3boxqsc6yxm" path="res://Scripts/UI/Dialogue/DialogueEventManager.gd" id="39_dlgmgr"]
+[ext_resource type="Script" uid="uid://mig7imu1npvw" path="res://Scripts/UI/Dialogue/DialogueData.gd" id="40_dlgdata"]
+[ext_resource type="PackedScene" uid="uid://bvynbivm7alam" path="res://Prefabs/BulleDialloge.tscn" id="41_bulle"]
+[ext_resource type="PackedScene" uid="uid://ln8alngf8hf8" path="res://Prefabs/bulles_info_shop.tscn" id="42_shopinfo"]
+[ext_resource type="Resource" uid="uid://cw64af5nl05cg" path="res://Data/Dialogues/StartTuto1.tres" id="43_1ulx3"]
+[ext_resource type="Resource" uid="uid://c5iscdphwiavb" path="res://Data/Dialogues/StartTuto2.tres" id="44_wnrib"]
 [ext_resource type="AudioStream" uid="uid://b2hq5uklhvq88" path="res://Assets/Sounds/SFX/Hammer/SFX_HAMMER_TAP_3.wav" id="39_6rud6"]
 [ext_resource type="Resource" uid="uid://bmwt5tse8tv0b" path="res://Data/Beat/Beat_Pause_Croissance.tres" id="41_wnrib"]
 [ext_resource type="Resource" uid="uid://bhrhfvqeblmq6" path="res://Data/Beat/Beat_spawn_gentil.tres" id="42_wg5sl"]
@@ -549,6 +555,26 @@ _data = {
 &"ouverture": SubResource("Animation_rtikl")
 }
 
+[sub_resource type="Resource" id="Resource_tuto_shop"]
+script = ExtResource("40_dlgdata")
+_speaker = 0
+_text = "Spend your hard earn tickets in my shop, that might prove useful"
+_displayDuration = 4.0
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
+[sub_resource type="Resource" id="Resource_victory"]
+script = ExtResource("40_dlgdata")
+_text = "Victoire ! Tu as récolté tous les tickets nécessaires !"
+_displayDuration = 5.0
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
+[sub_resource type="Resource" id="Resource_defeat"]
+script = ExtResource("40_dlgdata")
+_speaker = 0
+_text = "Défaite... Le temps est écoulé, réessaie !"
+_displayDuration = 5.0
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
 [node name="MainGameScene" type="Node2D" unique_id=865383631]
 
 [node name="Decors" type="Node2D" parent="." unique_id=1707372586]
@@ -691,11 +717,12 @@ position = Vector2(-5.5088196, 2)
 scale = Vector2(1.0284615, 1)
 texture = ExtResource("12_0qxbg")
 
-[node name="Shop" type="Node2D" parent="Decors" unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager")]
+[node name="Shop" type="Node2D" parent="Decors" unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager", "_descriptionBubble")]
 z_index = 50
 script = ExtResource("27_1hbj2")
 _slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
 _eventManager = NodePath("ShopEventManager")
+_descriptionBubble = NodePath("BullesInfoShop")
 _buySound = SubResource("Resource_3m183")
 _errorSound = SubResource("Resource_gs06k")
 
@@ -733,6 +760,11 @@ _colisionOffset = Vector2(86.31, -4.66)
 _colisionScaleOffset = Vector2(0.9, 1.635)
 mirror_sprite_label = true
 _label_content_Offset = Vector2(-44.565, -54.775)
+
+[node name="BullesInfoShop" parent="Decors/Shop" unique_id=1938475614 instance=ExtResource("42_shopinfo")]
+z_index = 60
+scale = Vector2(0.5, 0.5)
+_slotOffset = Vector2(-450, -60)
 
 [node name="Machine" type="Sprite2D" parent="Decors" unique_id=1552261132]
 position = Vector2(966, 552)
@@ -839,6 +871,20 @@ MainGameScene = NodePath("..")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=544891357]
 libraries/ = SubResource("AnimationLibrary_u8ayb")
 
+[node name="BulleDialloge" parent="." unique_id=1938475612 instance=ExtResource("41_bulle")]
+z_index = 100
+position = Vector2(1166, 220)
+scale = Vector2(0.3, 0.3)
+_bulleDialoguePnjOffset = Vector2(0, 0)
+
+[node name="DialogueEventManager" type="Node" parent="." unique_id=1938475613 node_paths=PackedStringArray("_bubbleManager", "_shopManager")]
+script = ExtResource("39_dlgmgr")
+_bubbleManager = NodePath("../BulleDialloge")
+_shopManager = NodePath("../Decors/Shop")
+_tutoStart = Array[ExtResource("40_dlgdata")]([ExtResource("43_1ulx3"), ExtResource("44_wnrib")])
+_tutoShop = Array[ExtResource("40_dlgdata")]([SubResource("Resource_tuto_shop")])
+_victory = Array[ExtResource("40_dlgdata")]([SubResource("Resource_victory")])
+_defeat = Array[ExtResource("40_dlgdata")]([SubResource("Resource_defeat")])
 [node name="ShopZone" type="Control" parent="." unique_id=1691670150]
 visible = false
 layout_mode = 3

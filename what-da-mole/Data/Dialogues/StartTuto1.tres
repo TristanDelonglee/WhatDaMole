@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cw64af5nl05cg"]
+
+[ext_resource type="Script" uid="uid://mig7imu1npvw" path="res://Scripts/UI/Dialogue/DialogueData.gd" id="1_bmwy4"]
+
+[resource]
+script = ExtResource("1_bmwy4")
+_speaker = 0
+_text = "Welcome dear visitor! Do you wish to try your luck at this humble Whack-a-Mole? That will take but a moment."
+_displayDuration = 4.0
+_bubbleDialogueScale = Vector2(1, 1)
+metadata/_custom_type_script = "uid://mig7imu1npvw"
