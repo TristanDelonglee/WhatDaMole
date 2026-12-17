@@ -59,10 +59,10 @@ func GetMoleCompositionTotalRate() -> float:
 		totalRate += n._spawnRate
 	return totalRate
 
-func GetMoleByRate(rate: float) -> Resource:
+func GetMoleByRate(rate: float) -> MoleRateData:
 	var currentRate: float = 0
 	for n in _moleComposition:
 		currentRate += n._spawnRate
 		if (rate <= currentRate):
-			return n._molePrefab
+			return n
 	return null

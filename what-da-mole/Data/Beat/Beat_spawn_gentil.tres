@@ -1,18 +1,27 @@
 [gd_resource type="Resource" script_class="BeatData" format=3 uid="uid://bhrhfvqeblmq6"]
 
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="1_emlx7"]
-[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="2_1gsht"]
 [ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="2_54w40"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="3_1gsht"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="3_maq6a"]
+[ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="4_maq6a"]
+[ext_resource type="Resource" uid="uid://cdow63ebu4qc4" path="res://Data/Moles/NormalMole.tres" id="4_normal"]
 
 [sub_resource type="Resource" id="Resource_maq6a"]
 script = ExtResource("1_emlx7")
+_moleData = ExtResource("4_normal")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_q14m2"]
+script = ExtResource("1_emlx7")
+_moleData = ExtResource("4_maq6a")
+_spawnRate = 0.3
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
 [resource]
 script = ExtResource("3_1gsht")
-_wavesNumber = 3
-_moleComposition = Array[ExtResource("1_emlx7")]([SubResource("Resource_maq6a")])
+_wavesNumber = 4
+_moleComposition = Array[ExtResource("1_emlx7")]([SubResource("Resource_maq6a"), SubResource("Resource_q14m2")])
 _moleNumberMin = 5
 _moleNumberMax = 5
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://rcvulbagwmhb"]
+
+[ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="1_2y1n3"]
+[ext_resource type="AudioStream" uid="uid://cjx7uo4x27pep" path="res://Assets/Sounds/SFX/SFX_MOLE_RARE_ARRIVES.wav" id="1_ccjei"]
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Texture2D" uid="uid://djp1sh58w4ndd" path="res://Assets/Sprite_taupe/TaupeShiny.png" id="2_2joxm"]
+[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="2_t4y6f"]
+[ext_resource type="AudioStream" uid="uid://b2amef01u120b" path="res://Assets/Sounds/SFX/SFX_MOLE_RARE_DEAD.wav" id="4_00u6h"]
+
+[sub_resource type="Resource" id="Resource_dfd4r"]
+script = ExtResource("2_t4y6f")
+_sounds = Array[AudioStream]([ExtResource("1_ccjei")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[sub_resource type="Resource" id="Resource_v2s78"]
+script = ExtResource("2_t4y6f")
+_sounds = Array[AudioStream]([ExtResource("4_00u6h")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[resource]
+script = ExtResource("1_mole")
+_displayName = "Rare"
+_icon = ExtResource("2_2joxm")
+_ticketMultiplier = 4.0
+_appearSound = SubResource("Resource_dfd4r")
+_dieSound = SubResource("Resource_v2s78")

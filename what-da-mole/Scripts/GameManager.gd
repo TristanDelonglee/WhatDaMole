@@ -6,7 +6,7 @@ extends Node
 var mouse_sensitivity: float = 1.0
 
 @export_category("Game Statistiques")
-@export var _TICKET_NUMBER: int 
+@export var _TICKET_NUMBER: int
 @export var _playerTickets: int
 
 @export_category("Game References")
@@ -40,6 +40,7 @@ signal e_comboUpdate
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_playerTickets = 0
 	_comboCurrent = 0.0
 
@@ -60,8 +61,12 @@ func _process(delta: float) -> void:
 func TicketGain(ticketAmount: int):
 	if (_ticketGainSound != null):
 		SoundPlayerManager.PlaySound(_ticketGainSound)
-	_playerTickets += ticketAmount
-	_ticketNumberCurrent -= ticketAmount
+	if(_ticketNumberCurrent - ticketAmount < 0):
+		_playerTickets += _ticketNumberCurrent
+		_ticketNumberCurrent = 0
+	else:
+		_playerTickets += ticketAmount
+		_ticketNumberCurrent -= ticketAmount
 
 	e_ticketUpdate.emit()
 
@@ -106,7 +111,7 @@ func PenalizeComboMiss() -> void:
 
 
 func PenalizeComboNegaMole() -> void:
-	_modify_combo(-_comboPenaltyNegaMole)
+	_modify_combo(-_comboCurrent)
 
 
 func _modify_combo(delta_value: float) -> void:
@@ -114,6 +119,7 @@ func _modify_combo(delta_value: float) -> void:
 	_comboCurrent = clampf(_comboCurrent + delta_value, 0.0, _comboMax)
 	if not is_equal_approx(previous, _comboCurrent):
 		e_comboUpdate.emit()
+		#Pi mettre code feedback combo ici je dirai
 
 
 func GetComboMultiplier() -> int:

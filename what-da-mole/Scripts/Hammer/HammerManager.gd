@@ -9,7 +9,6 @@ class_name HammerManager
 @onready var anim_player: AnimationPlayer = $Pivot/AnimationPlayer
 @onready var sfx: AudioStreamPlayer2D = $Pivot/AudioStreamPlayer2D
 @onready var shadow_sprite: Sprite2D = $Area2D/CollisionShape2D/Sprite2D
-@export var color_rect : ColorRect
 
 # Décalage du marteau par rapport au curseur au repos
 @export var idle_offset: Vector2 = Vector2(90.0, -50.0)
@@ -28,7 +27,7 @@ class_name HammerManager
 @export var hammer_damage: int = 1
 # Rayon de base en pixels
 @export var base_radius: float = 16.0
-# Multiplicateur de taille de la zone d'impact, de l'ombre et du ColorRect
+# Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0:
 	set(value):
 		shadow_target_size = value
@@ -51,8 +50,6 @@ var state_elapsed: float = 0.0
 
 var shadow_circle: CircleShape2D
 var shadow_sprite_base_scale: Vector2 = Vector2.ONE
-var color_rect_base_scale: Vector2 = Vector2.ONE
-var color_rect_base_pos: Vector2 = Vector2.ZERO
 
 # Position virtuelle du curseur à l'écran (pilotée par GameManager.mouse_sensitivity)
 var virtual_mouse_screen_pos: Vector2 = Vector2.ZERO
@@ -60,16 +57,13 @@ var is_warping_mouse: bool = false
 
 func _ready() -> void:
 	virtual_mouse_screen_pos = get_viewport().get_mouse_position()
-	# Masque le curseur système sans le piéger dans la fenêtre
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	# Affiche le curseur système partout sauf dans MainGameScene (sans le piéger)
+	_update_mouse_visibility()
+	_update_mouse_visibility.call_deferred()
 	shadow_area.scale = Vector2.ONE
 
 	if shadow_sprite:
 		shadow_sprite_base_scale = shadow_sprite.scale
-	if color_rect:
-		color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		color_rect_base_scale = color_rect.scale
-		color_rect_base_pos = color_rect.position
 
 	if hammer_sprite:
 		if idle_texture == null:
@@ -79,12 +73,22 @@ func _ready() -> void:
 
 	_setup_shadow_shape()
 	_apply_impact_size()
-	_set_color_rect_progress(1.0)
 
 
 func _exit_tree() -> void:
 	# Réaffiche le curseur système si on quitte la scène de jeu (ex. : retour au menu)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+func _update_mouse_visibility() -> void:
+	if not is_inside_tree():
+		return
+	var current_scene := get_tree().current_scene
+	print(current_scene.name)
+	if current_scene != null and current_scene.name == "MainGameScene":
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
 # Met à jour la position du curseur et synchronise le curseur système pour les boutons UI
@@ -153,15 +157,7 @@ func _process(delta: float) -> void:
 			# Ramène progressivement le marteau vers sa position au repos
 			pivot.global_position = return_start_pos.lerp(rest_pos, progress)
 
-			# L'ombre rétrécit
-			var current_factor := lerpf(max_shadow_factor, min_shadow_factor, progress)
-			_apply_visual_scales(current_factor)
-
-			# Fait évoluer le paramètre "progress" du ShaderMaterial de 0 à 1
-			_set_color_rect_progress(progress)
-
 			if progress >= 1.0:
-				_set_color_rect_progress(1.0)
 				if anim_player:
 					anim_player.speed_scale = 1.0
 				if hammer_sprite and idle_texture:
@@ -169,16 +165,10 @@ func _process(delta: float) -> void:
 				current_state = State.FOLLOW
 
 
-# Applique la taille de l'ombre tout en maintenant le ColorRect enfant à la taille shadow_target_size
-func _apply_visual_scales(current_shadow_factor: float) -> void:
+# Applique la taille de l'ombre
+func _apply_visual_scales(_current_shadow_factor: float) -> void:
 	if shadow_sprite:
-		shadow_sprite.scale = shadow_sprite_base_scale * current_shadow_factor
-
-	if color_rect:
-		var safe_factor := maxf(current_shadow_factor, 0.0001)
-		var compensation := shadow_target_size / safe_factor
-		color_rect.scale = color_rect_base_scale * compensation
-		color_rect.position = color_rect_base_pos * compensation
+		shadow_sprite.scale = shadow_sprite_base_scale * 3
 
 
 # Prépare ou récupère la forme circulaire de shadow_area
@@ -216,12 +206,6 @@ func _apply_impact_size() -> void:
 		_apply_visual_scales(shadow_target_size * shadow_size_percent)
 	else:
 		_apply_visual_scales(shadow_target_size)
-
-
-# Met à jour le paramètre "progress" du ShaderMaterial du ColorRect
-func _set_color_rect_progress(value: float) -> void:
-	if color_rect and color_rect.material is ShaderMaterial:
-		(color_rect.material as ShaderMaterial).set_shader_parameter("progress", value)
 
 
 # Bloque tout nouveau clic tant que le marteau n'a pas fini son retour ou si on clique sur la boutique
@@ -272,7 +256,8 @@ func _is_shop_node(node: Node) -> bool:
 	return false
 
 # Démarre la frappe
-func _start_strike(target_pos: Vector2) -> void:
+# Démarre la frappe
+func _start_strike(target_pos: Vector2, is_gameplay_hit: bool = true) -> void:
 	strike_target = target_pos
 	pivot.global_position = target_pos + strike_offset
 	shadow_area.global_position = target_pos
@@ -280,24 +265,28 @@ func _start_strike(target_pos: Vector2) -> void:
 	state_elapsed = 0.0
 	current_state = State.STRIKING
 
-	# Initialise l'ombre à sa taille réduite et le shader du ColorRect à 0
+	# Initialise l'ombre à sa taille réduite
 	_apply_visual_scales(shadow_target_size * shadow_size_percent)
-	_set_color_rect_progress(0.0)
 
 	# Change le sprite de Idle Texture en Strike Texture
 	if hammer_sprite and strike_texture:
 		hammer_sprite.texture = strike_texture
 
-	# Détecte et avertit toutes les taupes présentes dans l'Area2D
-	_notify_targets_at(target_pos)
+	# Détecte les taupes uniquement en partie (évite de pénaliser le combo dans le menu)
+	if is_gameplay_hit:
+		_notify_targets_at(target_pos)
 
 	if anim_player and anim_player.has_animation("hit"):
 		anim_player.speed_scale = 1.0
 		anim_player.stop()
 		anim_player.play("hit")
 
-	%Fenetre_fx._playfx(4, virtual_mouse_screen_pos)
-	%Fenetre_fx._smallshake()
+	# Évite une erreur si %Fenetre_fx n'existe pas dans la scène du menu
+	var fenetre_fx := get_node_or_null("%Fenetre_fx")
+	if fenetre_fx != null:
+		fenetre_fx._playfx(4, virtual_mouse_screen_pos)
+		fenetre_fx._smallshake()
+
 	if (_tapSound != null):
 		SoundPlayerManager.PlaySound(_tapSound)
 
@@ -373,3 +362,9 @@ func IncreaseHammerSize(size: float) -> void:
 
 func IncreaseReturnDuration(duration: float) -> void:
 	return_duration += duration
+
+# Déclenche l'animation de frappe depuis un bouton du menu
+func strike_menu_button() -> void:
+	if current_state != State.FOLLOW:
+		return
+	_start_strike(_get_virtual_mouse_world_pos(), false)

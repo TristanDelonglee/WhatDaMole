@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://ln8alngf8hf8"]
 
 [ext_resource type="Texture2D" uid="uid://c5h4ut7upyl2s" path="res://pixil-frame-0 (6).png" id="1_hfpht"]
+[ext_resource type="Script" uid="uid://dy62kn7a6vcbj" path="res://Scripts/Shop/ShopDescriptionBubble.gd" id="1_shopdesc"]
 [ext_resource type="Texture2D" uid="uid://8v6wvib5r71y" path="res://pixil-frame-0 (15).png" id="2_w70f0"]
 [ext_resource type="FontFile" uid="uid://cs28jcm0nrwrm" path="res://Assets/Fonts/Minecraft.ttf" id="3_4xja0"]
 
-[node name="BullesInfoShop" type="MarginContainer" unique_id=2008196388]
-offset_right = 1881.0
-offset_bottom = 298.0
+[node name="BullesInfoShop" type="MarginContainer" unique_id=2008196388 node_paths=PackedStringArray("_label")]
+offset_right = 650.0
+offset_bottom = 250.0
+script = ExtResource("1_shopdesc")
+_label = NodePath("MarginContainer/RichTextLabel")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1567793207]
 layout_mode = 2
@@ -43,6 +46,8 @@ layout_mode = 2
 size_flags_vertical = 20
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_4xja0")
+theme_override_fonts/bold_font = ExtResource("3_4xja0")
 theme_override_font_sizes/normal_font_size = 50
-text = "In nouo populo, inquit, ubi omnis repentina atque ex uirtute nobilitas est, erit1 locus forti ac strenuo uiro ; regnauit Tatius Sabinus, arcessitus est in regnum Numa a Curibus2, et Ancus Sabina matre ortus nobilisque una imagine3 Numae erat.\". Facile persuadet ut cupido honorum4 et "
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
 fit_content = true

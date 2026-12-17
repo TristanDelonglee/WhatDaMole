@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cpvqvymst1p6i"]
+
+[ext_resource type="Script" uid="uid://mig7imu1npvw" path="res://Scripts/UI/Dialogue/DialogueData.gd" id="1_15tn5"]
+
+[resource]
+script = ExtResource("1_15tn5")
+_speaker = 0
+_text = "Spend your hard earn tickets in my shop, that might prove useful."
+_displayDuration = 7.0
+metadata/_custom_type_script = "uid://mig7imu1npvw"

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="1_6afgj"]
 [ext_resource type="Script" uid="uid://bggq52cknmbek" path="res://Scripts/Shop/Effects/GridEffectData.gd" id="2_uivtf"]
 [ext_resource type="Texture2D" uid="uid://l8y243yudp51" path="res://Assets/sprite_peluches/IMG_4341.webp" id="3_8hai1"]
-[ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="3_uivtf"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="4_x1m58"]
 
 [sub_resource type="Resource" id="Resource_grid"]
@@ -11,14 +10,10 @@ script = ExtResource("2_uivtf")
 _growColumn = true
 _growRow = true
 
-[sub_resource type="Resource" id="Resource_admdk"]
-script = ExtResource("3_uivtf")
-metadata/_custom_type_script = "uid://c8fbensp4rb4o"
-
 [resource]
 script = ExtResource("4_x1m58")
 _displayName = "Grid extension"
-_description = "Ajoute 1 ligne et 1 colonne à la grille."
+_description = "Add 1 row & column"
 _icon = ExtResource("3_8hai1")
-_price = 20
-_effects = Array[ExtResource("1_6afgj")]([SubResource("Resource_grid"), SubResource("Resource_admdk")])
+_price = 520
+_effects = Array[ExtResource("1_6afgj")]([SubResource("Resource_grid")])
