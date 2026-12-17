@@ -3,6 +3,7 @@ extends Area2D
 class_name ShopSlot
 
 signal e_slotClicked(slot: ShopSlot)
+signal e_slotHovered(slot: ShopSlot, isHovered: bool)
 
 @export_category("References")
 @export var _sprite: Sprite2D
@@ -130,9 +131,11 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shapeIdx: int) -> void
 func _on_mouse_entered() -> void:
 	if (_sprite != null && HasItem()):
 		_sprite.scale = _baseScale * _hoverScale
+	e_slotHovered.emit(self, true)
 	pass
 
 func _on_mouse_exited() -> void:
 	if (_sprite != null):
 		_sprite.scale = _baseScale
+	e_slotHovered.emit(self, false)
 	pass

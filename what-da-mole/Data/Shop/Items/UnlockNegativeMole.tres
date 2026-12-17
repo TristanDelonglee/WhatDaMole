@@ -13,8 +13,7 @@ _spawnWeight = 0.5
 
 [resource]
 script = ExtResource("5_kclby")
-_id = &"unlock_mole"
-_displayName = "Nouvelle taupe"
+_displayName = "New mole"
 _description = "Add negatives mole."
 _icon = ExtResource("4_o1f0e")
 _price = 25

@@ -42,6 +42,7 @@
 [ext_resource type="Script" uid="uid://dp3boxqsc6yxm" path="res://Scripts/UI/Dialogue/DialogueEventManager.gd" id="39_dlgmgr"]
 [ext_resource type="Script" uid="uid://mig7imu1npvw" path="res://Scripts/UI/Dialogue/DialogueData.gd" id="40_dlgdata"]
 [ext_resource type="PackedScene" uid="uid://bvynbivm7alam" path="res://Prefabs/BulleDialloge.tscn" id="41_bulle"]
+[ext_resource type="PackedScene" uid="uid://ln8alngf8hf8" path="res://Prefabs/bulles_info_shop.tscn" id="42_shopinfo"]
 [ext_resource type="Resource" uid="uid://cw64af5nl05cg" path="res://Data/Dialogues/StartTuto1.tres" id="43_1ulx3"]
 [ext_resource type="Resource" uid="uid://c5iscdphwiavb" path="res://Data/Dialogues/StartTuto2.tres" id="44_wnrib"]
 
@@ -326,11 +327,12 @@ position = Vector2(-5.5088196, 2)
 scale = Vector2(1.0284615, 1)
 texture = ExtResource("12_0qxbg")
 
-[node name="Shop" type="Node2D" parent="Decors" unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager")]
+[node name="Shop" type="Node2D" parent="Decors" unique_id=276491085 node_paths=PackedStringArray("_slots", "_eventManager", "_descriptionBubble")]
 z_index = 50
 script = ExtResource("27_1hbj2")
 _slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
 _eventManager = NodePath("ShopEventManager")
+_descriptionBubble = NodePath("BullesInfoShop")
 
 [node name="ShopEventManager" type="Node" parent="Decors/Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
 script = ExtResource("27_event")
@@ -363,6 +365,11 @@ _labelOffset = Vector2(88.59, 0)
 _colisionOffset = Vector2(-1.15, 1.305)
 mirror_sprite_label = true
 _label_content_Offset = Vector2(-44.565, -54.775)
+
+[node name="BullesInfoShop" parent="Decors/Shop" unique_id=1938475614 instance=ExtResource("42_shopinfo")]
+z_index = 60
+scale = Vector2(0.5, 0.5)
+_slotOffset = Vector2(-450, -60)
 
 [node name="Machine" type="Sprite2D" parent="Decors" unique_id=1552261132]
 position = Vector2(966, 552)
