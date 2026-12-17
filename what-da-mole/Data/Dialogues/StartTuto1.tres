@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_bmwy4")
 _speaker = 0
-_text = "Welcome dear visitor! Do you wish to try your luck at this humble Whack-a-Mole? That will take but a moment."
-_displayDuration = 7.0
+_text = "Welcome! Have you come to test your mettle on me?!"
+_displayDuration = 4.0
 metadata/_custom_type_script = "uid://mig7imu1npvw"

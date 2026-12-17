@@ -61,8 +61,12 @@ func _process(delta: float) -> void:
 func TicketGain(ticketAmount: int):
 	if (_ticketGainSound != null):
 		SoundPlayerManager.PlaySound(_ticketGainSound)
-	_playerTickets += ticketAmount
-	_ticketNumberCurrent -= ticketAmount
+	if(_ticketNumberCurrent - ticketAmount < 0):
+		_playerTickets += _ticketNumberCurrent
+		_ticketNumberCurrent = 0
+	else:
+		_playerTickets += ticketAmount
+		_ticketNumberCurrent -= ticketAmount
 
 	e_ticketUpdate.emit()
 

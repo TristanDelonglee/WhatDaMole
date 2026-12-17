@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_hvkoq")
 _speaker = 0
-_text = "Hit them...moles to earn some tickets."
-_displayDuration = 4.0
+_text = "I have a great many tickets for you to win. Worry not, you will not deplete me anytime soon!"
+_displayDuration = 8.0
 metadata/_custom_type_script = "uid://mig7imu1npvw"
