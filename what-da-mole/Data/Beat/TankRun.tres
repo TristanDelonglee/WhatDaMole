@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BeatData" format=3 uid="uid://cyiqtotb4gdrb"]
+
+[ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="1_o8bqb"]
+[ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="2_6145d"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="3_hsc6v"]
+[ext_resource type="Script" uid="uid://c0payxn2218lk" path="res://Scripts/Spawner/MoleNumberRateData.gd" id="4_txcb6"]
+[ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="5_xntmr"]
+
+[sub_resource type="Resource" id="Resource_d3o10"]
+script = ExtResource("1_o8bqb")
+_moleData = ExtResource("2_6145d")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[resource]
+script = ExtResource("5_xntmr")
+_wavesNumber = 1
+_moleTime = 2.5
+_moleComposition = Array[ExtResource("1_o8bqb")]([SubResource("Resource_d3o10")])
+_moleNumberMin = 16
+_moleNumberMax = 16
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
