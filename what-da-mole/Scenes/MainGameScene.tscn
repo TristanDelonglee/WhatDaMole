@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d2rppekoj2ne8"]
 
 [ext_resource type="Texture2D" uid="uid://cukt0njcrh68r" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Night.png" id="1_wg5sl"]
-[ext_resource type="Texture2D" uid="uid://ddgc070oiso5p" path="res://Assets/Sprite_enviro/Amusment_Park/Wheel.png" id="2_0qxbg"]
 [ext_resource type="Texture2D" uid="uid://3j6ar66qq43l" path="res://Assets/Sprite_enviro/placeholder_shop-bocal.png" id="2_oev7u"]
 [ext_resource type="Texture2D" uid="uid://cklapol4401od" path="res://Assets/Sprite_enviro/BG_bocal.png" id="3_bv0vi"]
 [ext_resource type="Texture2D" uid="uid://1wtbyoctksbb" path="res://Assets/Sprite_enviro/combojauge.png" id="3_udpgo"]
@@ -237,55 +236,55 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("../Node2D/Wheel:scale")
+tracks/15/path = NodePath("../BG_Morning:modulate")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.41322693, 0.41322693)]
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/16/type = "value"
 tracks/16/imported = false
 tracks/16/enabled = true
-tracks/16/path = NodePath("../Node2D/Wheel:rotation")
+tracks/16/path = NodePath("../BG_Morning:self_modulate")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("../BG_Morning:modulate")
+tracks/17/path = NodePath("../BG_Afternoon:modulate")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/18/type = "value"
 tracks/18/imported = false
 tracks/18/enabled = true
-tracks/18/path = NodePath("../BG_Morning:self_modulate")
+tracks/18/path = NodePath("../BG_Afternoon:self_modulate")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
-tracks/19/path = NodePath("../BG_Afternoon:modulate")
+tracks/19/path = NodePath(".:modulate")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
@@ -297,7 +296,7 @@ tracks/19/keys = {
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("../BG_Afternoon:self_modulate")
+tracks/20/path = NodePath(".:self_modulate")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
@@ -309,19 +308,19 @@ tracks/20/keys = {
 tracks/21/type = "value"
 tracks/21/imported = false
 tracks/21/enabled = true
-tracks/21/path = NodePath(".:modulate")
+tracks/21/path = NodePath("../BG_Afternoon:rotation")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 0)]
+"values": [0.0]
 }
 tracks/22/type = "value"
 tracks/22/imported = false
 tracks/22/enabled = true
-tracks/22/path = NodePath(".:self_modulate")
+tracks/22/path = NodePath("../BG_Day:modulate")
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
@@ -333,70 +332,46 @@ tracks/22/keys = {
 tracks/23/type = "value"
 tracks/23/imported = false
 tracks/23/enabled = true
-tracks/23/path = NodePath("../BG_Afternoon:rotation")
+tracks/23/path = NodePath("../BG_Day:self_modulate")
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/24/type = "value"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("../BG_Day:modulate")
+tracks/24/path = NodePath("../Node2D/Wheel02:rotation")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0)]
+"values": [0.0, 3.1415927, 3.1415927]
 }
 tracks/25/type = "value"
 tracks/25/imported = false
 tracks/25/enabled = true
-tracks/25/path = NodePath("../BG_Day:self_modulate")
+tracks/25/path = NodePath("../Node2D/Wheel03:rotation")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0)]
+"values": [0.0, 3.1415927, 3.1415927]
 }
 tracks/26/type = "value"
 tracks/26/imported = false
 tracks/26/enabled = true
-tracks/26/path = NodePath("../Node2D/Wheel02:rotation")
+tracks/26/path = NodePath("../Node2D/Wheel04:rotation")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0, 5, 10),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 3.1415927, 3.1415927]
-}
-tracks/27/type = "value"
-tracks/27/imported = false
-tracks/27/enabled = true
-tracks/27/path = NodePath("../Node2D/Wheel03:rotation")
-tracks/27/interp = 1
-tracks/27/loop_wrap = true
-tracks/27/keys = {
-"times": PackedFloat32Array(0, 5, 10),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 3.1415927, 3.1415927]
-}
-tracks/28/type = "value"
-tracks/28/imported = false
-tracks/28/enabled = true
-tracks/28/path = NodePath("../Node2D/Wheel04:rotation")
-tracks/28/interp = 1
-tracks/28/loop_wrap = true
-tracks/28/keys = {
 "times": PackedFloat32Array(0, 5, 10),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
@@ -592,30 +567,6 @@ tracks/14/keys = {
 resource_name = "new_animation_2"
 length = 10.0
 loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../Node2D/Wheel:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.34332296, 0.34332296)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../Node2D/Wheel:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 5, 10),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 3.1415927, 6.2831855]
-}
 
 [sub_resource type="Animation" id="Animation_6rud6"]
 resource_name = "new_animation_3"
@@ -651,10 +602,10 @@ tracks/2/path = NodePath("../BG_Afternoon:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(95.899994, 105.433334, 194.46666, 202.73334),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(95.899994, 105.433334, 151.83333, 168.16667, 185.96666, 202.73334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.6012226, 0.6012232, 0.60122275, 1), Color(0.58103293, 0.581033, 0.58103275, 1), Color(1, 1, 1, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -912,7 +863,7 @@ _moleNumberMin = 2
 _moleNumberMax = 3
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
-[node name="MainGameScene" type="Node2D" unique_id=865383631]
+[node name="MainGameScene2" type="Node2D" unique_id=865383631]
 metadata/_edit_vertical_guides_ = [-261.0]
 
 [node name="Decors" type="Node2D" parent="." unique_id=1707372586]
@@ -923,14 +874,6 @@ metadata/_edit_vertical_guides_ = [-261.0]
 position = Vector2(959, 154)
 rotation = -0.0023831448
 scale = Vector2(0.26626936, 0.26626936)
-
-[node name="Wheel" type="Sprite2D" parent="Decors/Node2D" unique_id=2054895653]
-visible = false
-modulate = Color(1, 0.80784315, 1, 0.4862745)
-z_index = 1
-position = Vector2(462.02673, -36.454983)
-scale = Vector2(0.41322693, 0.41322693)
-texture = ExtResource("2_0qxbg")
 
 [node name="Blue_UFO" type="Sprite2D" parent="Decors/Node2D" unique_id=861693233]
 modulate = Color(1, 1, 1, 0.3529412)
@@ -1013,6 +956,7 @@ scale = Vector2(0.36006102, 0.36006102)
 texture = ExtResource("9_lqyj6")
 
 [node name="BG_Morning" type="Sprite2D" parent="Decors" unique_id=1350979836]
+z_index = -1
 position = Vector2(959, 154)
 scale = Vector2(0.266, 0.266)
 texture = ExtResource("8_ubgc4")
@@ -1020,6 +964,7 @@ texture = ExtResource("8_ubgc4")
 [node name="BG_Day" type="Sprite2D" parent="Decors" unique_id=864823017]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 1, 1, 0)
+z_index = -1
 position = Vector2(959, 154)
 scale = Vector2(0.266, 0.266)
 texture = ExtResource("10_r7gjv")
@@ -1027,6 +972,7 @@ texture = ExtResource("10_r7gjv")
 [node name="BG_Afternoon" type="Sprite2D" parent="Decors" unique_id=994297320]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 1, 1, 0)
+z_index = -1
 position = Vector2(959, 154)
 scale = Vector2(0.26626933, 0.26626933)
 texture = ExtResource("11_lqyj6")
@@ -1035,6 +981,7 @@ texture = ExtResource("11_lqyj6")
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 1, 1, 0)
 top_level = true
+z_index = -1
 position = Vector2(959, 154)
 scale = Vector2(0.26626936, 0.26626936)
 texture = ExtResource("1_wg5sl")
