@@ -38,10 +38,14 @@
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="21_mxo32"]
 [ext_resource type="Texture2D" uid="uid://sttqx8sumsr6" path="res://Assets/Sprite_enviro/visage_speaking.png" id="22_1hbj2"]
 [ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="22_t753w"]
+[ext_resource type="AudioStream" uid="uid://x33tkk176wv2" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_1.wav" id="25_lithi"]
+[ext_resource type="AudioStream" uid="uid://c8f7d0866ix7l" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_2.wav" id="26_0cyhq"]
 [ext_resource type="Script" uid="uid://dqvspkiicxwus" path="res://Scripts/Shop/ShopManager.gd" id="27_1hbj2"]
+[ext_resource type="AudioStream" uid="uid://cb3n4w3a13v01" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_3.wav" id="27_3jye6"]
 [ext_resource type="Texture2D" uid="uid://dgnk41pkfrk7a" path="res://Assets/sprite_peluches/IMG_4344.webp" id="27_a54ei"]
 [ext_resource type="Script" uid="uid://c3sy3676lcjm5" path="res://Scripts/Shop/ShopEventManager.gd" id="27_event"]
 [ext_resource type="Texture2D" uid="uid://bndkaq7g41vrx" path="res://Assets/sprite_peluches/IMG_4345.webp" id="28_1hbj2"]
+[ext_resource type="AudioStream" uid="uid://bscldye8cqhq2" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_4.wav" id="28_88hxu"]
 [ext_resource type="PackedScene" uid="uid://dq7ukfaei7rhw" path="res://Prefabs/ShopSlot.tscn" id="28_slot"]
 [ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="29_bv0vi"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="29_itemdata"]
@@ -785,9 +789,9 @@ _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
-[sub_resource type="Resource" id="Resource_m15sb"]
+[sub_resource type="Resource" id="Resource_e80iy"]
 script = ExtResource("19_wnrib")
-_sounds = Array[AudioStream]([ExtResource("20_jsp78"), ExtResource("21_w0j25"), ExtResource("22_x5f0u"), ExtResource("23_clow6")])
+_sounds = Array[AudioStream]([ExtResource("25_lithi"), ExtResource("26_0cyhq"), ExtResource("27_3jye6"), ExtResource("28_88hxu")])
 _bus = &"UI"
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
@@ -1389,6 +1393,12 @@ _data = {
 &"ouverture": SubResource("Animation_rtikl")
 }
 
+[sub_resource type="Resource" id="Resource_f3qum"]
+script = ExtResource("40_dlgdata")
+_speaker = 0
+_text = "Watch out for the Dark-Mole; hitting it resets your combo to 0!"
+metadata/_custom_type_script = "uid://mig7imu1npvw"
+
 [sub_resource type="Resource" id="Resource_hvkoq"]
 script = ExtResource("40_dlgdata")
 _speaker = 0
@@ -1666,7 +1676,7 @@ _slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
 _eventManager = NodePath("ShopEventManager")
 _descriptionBubble = NodePath("BullesInfoShop")
 _buySound = SubResource("Resource_3m183")
-_unlockSound = SubResource("Resource_m15sb")
+_unlockSound = SubResource("Resource_e80iy")
 _errorSound = SubResource("Resource_gs06k")
 
 [node name="ShopEventManager" type="Node" parent="Decors/Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
