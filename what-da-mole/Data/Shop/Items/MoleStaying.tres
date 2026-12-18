@@ -16,6 +16,6 @@ script = ExtResource("2_gt5si")
 _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
 _icon = ExtResource("3_hb3yb")
-_price = 700
+_price = 250
 _effects = Array[ExtResource("1_2u588")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
