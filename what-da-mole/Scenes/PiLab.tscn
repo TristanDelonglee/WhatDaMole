@@ -239,7 +239,6 @@ mouse_filter = 2
 
 [node name="Bonk" parent="Fenetre_fx" unique_id=421146213 instance=ExtResource("5_jirx8")]
 visible = false
-lifetime = 0.5
 explosiveness = 0.1
 
 [node name="Spawn" parent="Fenetre_fx" unique_id=554613243 instance=ExtResource("6_myp8c")]
