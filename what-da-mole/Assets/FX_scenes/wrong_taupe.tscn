@@ -1,40 +1,7 @@
 [gd_scene format=3 uid="uid://c26nvasrfxd7x"]
 
 [ext_resource type="Script" uid="uid://c4j7wyonwwgg8" path="res://Scripts/Pi/Particle_parents.gd" id="1_anxn3"]
-[ext_resource type="Texture2D" uid="uid://dnh6h88332rhk" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud.png" id="2_2t2dh"]
-[ext_resource type="Texture2D" uid="uid://cwncbagg57m7k" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud2.png" id="3_vcp5n"]
-[ext_resource type="Texture2D" uid="uid://ddhhsv8k126w" path="res://Assets/FX_Texture/FX_Texture_taupe/Cloud3.png" id="4_xm7re"]
 [ext_resource type="Texture2D" uid="uid://dbneeatfsq7ts" path="res://Assets/FX_Texture/FX_Texture_taupe/Crossred.png" id="5_a6h7p"]
-
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_phe81"]
-frames = 3
-frame_0/texture = ExtResource("2_2t2dh")
-frame_0/duration = 0.2
-frame_1/texture = ExtResource("3_vcp5n")
-frame_1/duration = 0.1
-frame_2/texture = ExtResource("4_xm7re")
-frame_2/duration = 0.2
-
-[sub_resource type="Curve" id="Curve_1ywpi"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 0), 3.7683194, 3.7683194, 0, 0, Vector2(0.390625, 0.5377359), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.8897721, 0.0, 0, 0]
-point_count = 4
-
-[sub_resource type="CurveTexture" id="CurveTexture_h4thl"]
-curve = SubResource("Curve_1ywpi")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7l53p"]
-particle_flag_disable_z = true
-spread = 180.0
-initial_velocity_min = 100.0
-initial_velocity_max = 300.0
-angular_velocity_min = 99.999985
-angular_velocity_max = 99.999985
-gravity = Vector3(0, 98, 0)
-scale_curve = SubResource("CurveTexture_h4thl")
-hue_variation_min = -0.95
-hue_variation_max = -0.63
-anim_speed_min = 3.52
-anim_speed_max = 6.7799997
 
 [sub_resource type="Curve" id="Curve_8aeyg"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -55,10 +22,12 @@ curve = SubResource("Curve_b3rh7")
 particle_flag_disable_z = true
 direction = Vector3(0, 0, 0)
 spread = 180.0
-initial_velocity_min = 500.0
-initial_velocity_max = 500.0
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
 angular_velocity_curve = SubResource("CurveTexture_1ywpi")
 gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
 scale_curve = SubResource("CurveTexture_uir0e")
 
 [sub_resource type="Curve" id="Curve_jirx8"]
@@ -69,9 +38,9 @@ point_count = 3
 curve = SubResource("Curve_jirx8")
 
 [sub_resource type="Curve" id="Curve_uir0e"]
-_limits = [-360.0, 360.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
+_limits = [-30.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.367, 16), 0.0, 0.0, 0, 0, Vector2(0.451, -12), 0.0, 0.0, 0, 0, Vector2(0.7014925, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
 
 [sub_resource type="CurveTexture" id="CurveTexture_b3rh7"]
 curve = SubResource("Curve_uir0e")
@@ -87,27 +56,24 @@ curve = SubResource("Curve_6doqv")
 particle_flag_disable_z = true
 direction = Vector3(0, 0, 0)
 spread = 180.0
+angular_velocity_min = 0.9999839
+angular_velocity_max = 0.9999839
 angular_velocity_curve = SubResource("CurveTexture_b3rh7")
 gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
 scale_curve = SubResource("CurveTexture_myp8c")
 alpha_curve = SubResource("CurveTexture_aicjj")
 
 [node name="wrongTaupe" type="Node2D" unique_id=1497194416 node_paths=PackedStringArray("emitters")]
-position = Vector2(355, 223)
+z_index = 500
 script = ExtResource("1_anxn3")
-emitters = [NodePath("Explosion2"), NodePath("Explosion1"), NodePath("GPUParticles2D")]
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=968290292]
-emitting = false
-amount = 20
-texture = SubResource("AnimatedTexture_phe81")
-lifetime = 0.5
-one_shot = true
-process_material = SubResource("ParticleProcessMaterial_7l53p")
+emitters = [NodePath("Explosion2"), NodePath("Explosion1")]
+lifeTime = 5
 
 [node name="Explosion1" type="GPUParticles2D" parent="." unique_id=848828631]
 emitting = false
-amount = 30
+amount = 15
 texture = ExtResource("5_a6h7p")
 lifetime = 0.5
 one_shot = true
