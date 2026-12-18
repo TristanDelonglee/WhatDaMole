@@ -10,6 +10,7 @@
 [sub_resource type="Resource" id="Resource_dfd4r"]
 script = ExtResource("2_t4y6f")
 _sounds = Array[AudioStream]([ExtResource("1_ccjei")])
+_bus = &"SFX"
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
