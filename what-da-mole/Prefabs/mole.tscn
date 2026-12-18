@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
 [ext_resource type="PackedScene" uid="uid://c26nvasrfxd7x" path="res://Assets/FX_scenes/wrong_taupe.tscn" id="6_mkwve"]
 [ext_resource type="AudioStream" uid="uid://lifu3wghbqx5" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS_3.wav" id="6_u2eam"]
+[ext_resource type="Texture2D" uid="uid://ckxfnnp4tmvva" path="res://Assets/Sprite_taupe/TaupeShieldSansShield.png" id="7_kyyy4"]
 [ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="9_eopuq"]
 [ext_resource type="PackedScene" uid="uid://cb0nxg6u2ppa" path="res://Assets/FX_scenes/explosion_bombe.tscn" id="13_4mg83"]
 [ext_resource type="PackedScene" uid="uid://csgwqfgpc7gax" path="res://Scenes/shield_mole.tscn" id="14_u2eam"]
@@ -78,42 +79,6 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0.05, 0.05)]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Shield:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.25, 0.25)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Shield:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Shield:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-2, -38.38)]
-}
 
 [sub_resource type="Animation" id="Animation_lx8o4"]
 resource_name = "Squish_shield"
@@ -121,38 +86,26 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Shield:scale")
+tracks/0/path = NodePath("Alien:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.11018785, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.25, 0.25), Vector2(0.3, 0.05)]
+"values": [Vector2(0, -42), Vector2(0, -6.185), Vector2(0, -52.8), Vector2(0, -42)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Shield:modulate")
+tracks/1/path = NodePath("Alien:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.11018785, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Shield:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-2, -39.875), Vector2(-2, -3.615)]
+"values": [Vector2(0.05, 0.05), Vector2(0.07, 0.01), Vector2(0.04, 0.06), Vector2(0.05, 0.05)]
 }
 
 [sub_resource type="Animation" id="Animation_eopuq"]
@@ -272,6 +225,7 @@ explo_fx = ExtResource("13_4mg83")
 ShieldSupport = ExtResource("14_u2eam")
 ShieldTank = NodePath("Shield")
 Wrong_fx = ExtResource("6_mkwve")
+tank_sprite = ExtResource("7_kyyy4")
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
@@ -300,10 +254,11 @@ libraries/ = SubResource("AnimationLibrary_eopuq")
 
 [node name="Shield" type="Sprite2D" parent="." unique_id=578650577]
 visible = false
+modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.02745098, 0.8980392, 0.8627451, 0.84313726)
 z_index = 5
-position = Vector2(-2, -38.38)
-scale = Vector2(0.25, 0.25)
+position = Vector2(-2, -3.6150017)
+scale = Vector2(0.3, 0.049999997)
 texture = ExtResource("17_lx8o4")
 
 [node name="Sprite2D" type="Sprite2D" parent="Shield" unique_id=37946384]

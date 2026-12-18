@@ -11,6 +11,7 @@ class_name MoleManager
 @export var ShieldSupport : PackedScene
 @export var ShieldTank : Node2D
 @export var Wrong_fx : PackedScene
+@export var tank_sprite : CompressedTexture2D
 
 @export_category("Sounds")
 @export var _appearSound: SoundData
@@ -107,7 +108,10 @@ func TakeDamage(damage: int) -> void:
 
 	_healthPoints -= maxi(damage, 1)
 	if (_healthPoints == 1):
-		Anim.play("Squish_shield")
+		if (_moleData != null && _moleData._displayName == "Tank"):
+			Anim.play("Squish_shield")
+			_sprite.texture = tank_sprite
+			pass
 		pass
 	if (_healthPoints <= 0):
 		Die()
@@ -232,8 +236,9 @@ func ApplyMoleDataVisuals() -> void:
 		return
 		
 	if (_moleData._displayName == "Tank"):
-		ShieldTank.visible = true
+		
 		pass
+	
 
 	if (_sprite != null):
 		if (_moleData._icon != null):
