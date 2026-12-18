@@ -8,9 +8,13 @@ class_name ShopManager
 
 @export_category("Sounds")
 @export var _buySound: SoundData
+@export var _unlockSound: SoundData
 @export var _errorSound: SoundData
 
+@export var _unlockSoundAlreadyPlayed: bool
+
 func _ready() -> void:
+	_unlockSoundAlreadyPlayed = false
 	for slot in _slots:
 		if (slot == null):
 			continue
@@ -26,14 +30,20 @@ func _ready() -> void:
 	RefreshAffordability()
 	pass
 
-func RefreshAffordability() -> void:
+func RefreshAffordability() -> bool:
+	var isAfforded : bool = false
 	for slot in _slots:
 		if (slot == null):
 			continue
 		var item := slot.GetCurrentItem()
 		if (item != null):
-			slot.SetAffordable(GameManager.CanAfford(item._price))
-	pass
+			var afford : bool = GameManager.CanAfford(item._price)
+			if(afford):
+				isAfforded = true
+			slot.SetAffordable(afford)
+
+	return (!_unlockSoundAlreadyPlayed && isAfforded)
+	
 
 func _on_slot_clicked(slot: ShopSlot) -> void:
 	var item := slot.GetCurrentItem()
@@ -66,5 +76,8 @@ func _on_slot_hovered(slot: ShopSlot, isHovered: bool) -> void:
 	pass
 
 func _on_game_manager_e_ticket_update() -> void:
-	RefreshAffordability()
+	if(RefreshAffordability()):
+		print("unlock sound")
+		_unlockSoundAlreadyPlayed = true
+		SoundPlayerManager.PlaySound(_unlockSound)
 	pass
