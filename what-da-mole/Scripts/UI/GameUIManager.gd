@@ -7,14 +7,16 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var r_playerTicketsLabel: Label
 @export var r_playerPourcentageTicketsLabel: Label
 @export var r_playerPourcentageTicketsProgressBar: TextureProgressBar
-@export var r_endLabel: Label
 @export var tasticket: Sprite2D
 @export var spawner: Node
 @export var r_comboProgressBar: Range
 @export var r_comboMultiplierLabel: Label
 @export var a :Sprite2D
 @export var label_combos : Array[Label]
-@export var _endMenu : Control
+
+@export var r_endMenu : Control
+@export var r_endText : Label
+@export var r_endLabel: Label
 
 
 @export var _retryButton : Button
@@ -30,8 +32,8 @@ var ticket_remaining_dettached
 
 
 func _ready() -> void:
-	_endMenu.visible = false
-	SoundPlayerManager._startAmbiance = true
+	r_endMenu.visible = false
+	# SoundPlayerManager._startAmbiance = true
 	spawner.wavenature.connect(_updatestate)
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
@@ -65,16 +67,28 @@ func ProcessTimer():
 	if (!r_timerLabel):
 		return
 	if (_timerType == TimerTypes.REMAINING):
-		r_timerLabel.text = str(snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 0.001))
+		var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+		r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
 	else:
-		r_timerLabel.text = str(snapped(GameManager._gameDurationCurrent, 0.001))
+		var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+		r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
 
 
 func EndGame() -> void:
-	# r_timerLabel.text = "end"
-	#r_endLabel.visible = true
-	print("End game")
-	_endMenu.visible = true
+	var gameDuration = GameManager.GetTimer()
+	if(gameDuration <= 0):
+		r_endText.text = "Victory"
+	else:
+		r_endText.text = "Defeat"
+
+	r_timerLabel.text = str(gameDuration / 60) + ":" + str(int(gameDuration) % 60)
+	r_endLabel.visible = true
+	# AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
+	# AudioServer.set_bus_mute(AudioServer.get_bus_index("UI"), true)
+	# AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), true)
+	# AudioServer.set_bus_mute(AudioServer.get_bus_index("Ambiance"), true)
+
+	r_endMenu.visible = true
 
 
 # Crée une barre et un label temporaires si aucun nœud n'est assigné dans l'inspecteur

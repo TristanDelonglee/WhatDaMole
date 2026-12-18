@@ -13,7 +13,6 @@ var _isStartedAmbiance : bool = false
 func _ready() -> void:
 	_startAmbiance = false
 	_isStartedAmbiance = false
-	GameManager.e_endGame.connect(EndAmbiance)
 	pass
 
 func _process(delta: float) -> void:
@@ -30,6 +29,7 @@ func _process(delta: float) -> void:
 
 
 func PlayAmbiance():
+	print("Play ambiance")
 	if _ambianceSounds == null:
 		push_warning("SoundPlayerManager: _ambianceSounds null")
 		return
@@ -47,6 +47,8 @@ func PlayAmbiance():
 
 # Warning : need to be modify in SoundData script too
 func PlaySound(soundData: SoundData) -> void:
+	if(GameManager._isEnd || GameManager._gameDurationCurrent <= 0 || GameManager._ticketNumberCurrent <= 0): return
+	print("Play sound")
 	if soundData == null or soundData._sounds.is_empty():
 		push_warning("SoundPlayerManager: SoundData null or no sounds")
 		return
@@ -64,8 +66,4 @@ func PlaySound(soundData: SoundData) -> void:
 
 	player.finished.connect(player.queue_free)
 	player.play()
-	pass
-
-func EndAmbiance():
-	_ambiancePlayer.stop()
 	pass
