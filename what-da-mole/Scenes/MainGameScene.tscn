@@ -1111,19 +1111,6 @@ _icon = ExtResource("27_a54ei")
 _price = 1100
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_jx37x")])
 
-[sub_resource type="Resource" id="Resource_chsxa"]
-script = ExtResource("22_t753w")
-_stat = 1
-metadata/_custom_type_script = "uid://c8fbensp4rb4o"
-
-[sub_resource type="Resource" id="Resource_knfu3"]
-script = ExtResource("29_itemdata")
-_displayName = "Hammer Size Upgrade"
-_description = "Increase the area of effect of your hammer"
-_icon = ExtResource("29_bv0vi")
-_price = 1
-_effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_chsxa")])
-
 [sub_resource type="Resource" id="Resource_k3e4a"]
 script = ExtResource("29_itemdata")
 _displayName = "Mole Up Time Upgrade"
@@ -1938,7 +1925,7 @@ _label_content_Offset = Vector2(-94.4, -56.965)
 [node name="ShopSlot3" parent="Decors/Shop" unique_id=187761044 instance=ExtResource("28_slot")]
 position = Vector2(1666, 978)
 input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_knfu3"), SubResource("Resource_k3e4a"), SubResource("Resource_px2am"), SubResource("Resource_fxgio"), SubResource("Resource_vrah5"), SubResource("Resource_hewv4"), SubResource("Resource_w57l0"), SubResource("Resource_ww34y"), SubResource("Resource_hnvjd"), SubResource("Resource_l8brb"), SubResource("Resource_kri4j"), SubResource("Resource_mx7db"), SubResource("Resource_skoq2")])
+_itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_k3e4a"), SubResource("Resource_px2am"), SubResource("Resource_fxgio"), SubResource("Resource_vrah5"), SubResource("Resource_hewv4"), SubResource("Resource_w57l0"), SubResource("Resource_ww34y"), SubResource("Resource_hnvjd"), SubResource("Resource_l8brb"), SubResource("Resource_kri4j"), SubResource("Resource_mx7db"), SubResource("Resource_skoq2")])
 _labelOffset = Vector2(88.59, 0)
 _colisionOffset = Vector2(86.31, -4.66)
 _colisionScaleOffset = Vector2(0.9, 1.635)
