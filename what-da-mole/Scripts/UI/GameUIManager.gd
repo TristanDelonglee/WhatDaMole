@@ -14,6 +14,12 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var r_comboMultiplierLabel: Label
 @export var a :Sprite2D
 @export var label_combos : Array[Label]
+@export var _endMenu : Control
+
+
+@export var _retryButton : Button
+@export var _menuButton : Button
+@export var _quitButton : Button
 
 var ticketPourcentageCompletion: int = ((GameManager._playerTickets) / float(GameManager._TICKET_NUMBER) * 100)
 @export_category("UI Parameters")
@@ -24,6 +30,8 @@ var ticket_remaining_dettached
 
 
 func _ready() -> void:
+	_endMenu.visible = false
+	SoundPlayerManager._startAmbiance = true
 	spawner.wavenature.connect(_updatestate)
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
@@ -66,6 +74,7 @@ func EndGame() -> void:
 	# r_timerLabel.text = "end"
 	#r_endLabel.visible = true
 	print("End game")
+	_endMenu.visible = true
 
 
 # Crée une barre et un label temporaires si aucun nœud n'est assigné dans l'inspecteur
@@ -200,3 +209,15 @@ func _on_game_manager_e_ticket_update() -> void:
 			#r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	pass
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
+	pass # Replace with function body.
+
+func _on_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/MainMenu_test.tscn")
+	pass # Replace with function body.
+
+func _on_retry_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/MainGameScene.tscn")
+	pass # Replace with function body.

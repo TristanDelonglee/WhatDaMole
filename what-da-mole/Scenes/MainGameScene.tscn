@@ -81,6 +81,8 @@
 [ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="54_6pp8o"]
 [ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="54_smy5w"]
 [ext_resource type="Resource" uid="uid://guleuv3ayn2x" path="res://Data/Beat/Bombrun.tres" id="62_cqtn5"]
+[ext_resource type="Texture2D" uid="uid://42pjovymm712" path="res://pixil-frame-0 (12).png" id="82_kgsdy"]
+[ext_resource type="Texture2D" uid="uid://c2ou8e8gvxxqb" path="res://pixil-frame-0 (14).png" id="83_pah7u"]
 
 [sub_resource type="Animation" id="Animation_xbyje"]
 length = 300.3667
@@ -1247,6 +1249,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_x5f0u"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 1
+_delayBetweenWaves = 12.0
 _moleTime = 1.0
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_mduyb")])
 _moleNumberMin = 0
@@ -1605,6 +1608,10 @@ _text = "WE ARE CLOSED!!!
 Too bad for you..."
 _displayDuration = 5.0
 metadata/_custom_type_script = "uid://mig7imu1npvw"
+
+[sub_resource type="LabelSettings" id="LabelSettings_kgsdy"]
+font_size = 50
+font_color = Color(0, 0, 0, 1)
 
 [node name="MainGameScene" type="Node2D" unique_id=865383631]
 metadata/_edit_vertical_guides_ = [-261.0]
@@ -2081,7 +2088,8 @@ _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubRe
 _spawnEnabled = true
 _startDelay = 11.0
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner", "a", "label_combos") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_timerLabel", "r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner", "a", "label_combos", "_endMenu", "_retryButton", "_menuButton", "_quitButton") instance=ExtResource("37_8iax6")]
+r_timerLabel = NodePath("../Control/VBoxContainer/TimeLabel")
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
@@ -2090,6 +2098,10 @@ tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
 spawner = NodePath("../Spawner")
 a = NodePath("../Decors/jaugecombo")
 label_combos = [NodePath("../Decors/Combo/Label"), NodePath("../Decors/Combo/Label2")]
+_endMenu = NodePath("../Control")
+_retryButton = NodePath("../Control/VBoxContainer/RetryButton")
+_menuButton = NodePath("../Control/VBoxContainer/MenuButton")
+_quitButton = NodePath("../Control/VBoxContainer/QuitButton")
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(779, 736)
@@ -2129,3 +2141,79 @@ offset_bottom = 1065.0
 [node name="MoleEventManager" parent="." unique_id=1872972971 node_paths=PackedStringArray("_grid", "_fxWindow") instance=ExtResource("45_ucurr")]
 _grid = NodePath("../Grid")
 _fxWindow = NodePath("../Fenetre_fx")
+
+[node name="Control" type="Control" parent="." unique_id=1367085833]
+z_index = 4096
+layout_mode = 3
+anchors_preset = 0
+offset_left = -803.0
+offset_top = 1180.0
+offset_right = -763.0
+offset_bottom = 1220.0
+
+[node name="EndBulle" type="MarginContainer" parent="Control" unique_id=1269396811]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 1413.0
+offset_top = -983.0
+offset_right = 2074.0
+offset_bottom = -294.15002
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control/EndBulle" unique_id=501413552]
+layout_mode = 2
+texture = ExtResource("82_kgsdy")
+patch_margin_left = 45
+patch_margin_top = 45
+patch_margin_right = 45
+patch_margin_bottom = 45
+
+[node name="TextureRect" type="TextureRect" parent="Control/EndBulle/NinePatchRect" unique_id=526774495]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -374.00098
+offset_top = -248.55
+offset_right = -0.00024414063
+offset_bottom = 63.450012
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("83_pah7u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=512769502]
+layout_mode = 0
+offset_left = 1532.0
+offset_top = -947.0
+offset_right = 1742.0
+offset_bottom = -635.0
+scale = Vector2(1.9536844, 1.9536844)
+alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Control/VBoxContainer" unique_id=398675769]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "0:25"
+label_settings = SubResource("LabelSettings_kgsdy")
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Control/VBoxContainer" unique_id=508753927]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Retry"
+
+[node name="MenuButton" type="Button" parent="Control/VBoxContainer" unique_id=980362605]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Menu"
+
+[node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=1958449977]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Quit"
+
+[connection signal="pressed" from="Control/VBoxContainer/RetryButton" to="GameUIManager" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/MenuButton" to="GameUIManager" method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/QuitButton" to="GameUIManager" method="_on_quit_button_pressed"]
