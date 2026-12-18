@@ -4,13 +4,30 @@ extends Node
 @export var _ambianceSounds : AudioStream
 @export var _ambianceGain: float = 0.0
 @export var _ambianceBus: StringName = &"Ambiance"
+@export var _ambianceCooldownToDelete : float = 500
 
 var _ambiancePlayer : AudioStreamPlayer
+var _startAmbiance : bool = false
+var _isStartedAmbiance : bool = false
 
 func _ready() -> void:
-	PlayAmbiance()
+	_startAmbiance = false
+	_isStartedAmbiance = false
 	GameManager.e_endGame.connect(EndAmbiance)
 	pass
+
+func _process(delta: float) -> void:
+	if(_ambianceCooldownToDelete > 0):
+		_ambianceCooldownToDelete -= delta
+	
+	if(_ambianceCooldownToDelete <= 0 && _ambiancePlayer):
+		_ambiancePlayer.stop()
+		_ambiancePlayer.is_queued_for_deletion()
+
+	if(!_isStartedAmbiance && _startAmbiance):
+		PlayAmbiance()
+		_isStartedAmbiance = true
+
 
 func PlayAmbiance():
 	if _ambianceSounds == null:

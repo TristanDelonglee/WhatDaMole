@@ -24,6 +24,7 @@ var ticket_remaining_dettached
 
 
 func _ready() -> void:
+	SoundPlayerManager._startAmbiance = true
 	spawner.wavenature.connect(_updatestate)
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
