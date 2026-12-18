@@ -40,8 +40,7 @@ func _ready() -> void:
 	if (r_playerPourcentageTicketsLabel && r_playerPourcentageTicketsProgressBar):
 		r_playerPourcentageTicketsLabel.text = str(GameManager._playerTickets) + " tickets"
 		r_playerPourcentageTicketsProgressBar.value = 100
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN   
-	_setup_fallback_combo_ui()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_on_game_manager_e_combo_update()
 
 	GameManager.e_ticketUpdate.connect(_on_game_manager_e_ticket_update)
@@ -66,12 +65,16 @@ func _process(delta: float) -> void:
 func ProcessTimer():
 	if (!r_timerLabel):
 		return
-	if (_timerType == TimerTypes.REMAINING):
-		var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
-		r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
-	else:
-		var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
-		r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
+		
+	# var gameDurationText = GameManager._GAME_DURATION - GameManager._gameDurationCurrent
+	# print(gameDurationText)
+	# r_timerLabel.text = str(gameDurationText / 60) + ":" + str(gameDurationText % 60)
+	# if (_timerType == TimerTypes.REMAINING):
+	# 	var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+	# 	r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
+	# else:
+	# 	var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+	# 	r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
 
 
 func EndGame() -> void:
@@ -84,36 +87,6 @@ func EndGame() -> void:
 	var gameDurationText: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
 	r_endLabel.text = str(gameDurationText / 60) + ":" + str(gameDurationText % 60)
 	r_endMenu.visible = true
-
-
-# Crée une barre et un label temporaires si aucun nœud n'est assigné dans l'inspecteur
-func _setup_fallback_combo_ui() -> void:
-	if r_comboProgressBar != null and r_comboMultiplierLabel != null:
-		return
-
-	var canvas := CanvasLayer.new()
-	canvas.layer = 10
-	add_child(canvas)
-
-	var container := HBoxContainer.new()
-	container.position = Vector2(24.0, 24.0)
-	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	canvas.add_child(container)
-
-	if r_comboProgressBar == null:
-		var bar := ProgressBar.new()
-		bar.custom_minimum_size = Vector2(220.0, 24.0)
-		bar.show_percentage = false
-		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		container.add_child(bar)
-		r_comboProgressBar = bar
-
-	if r_comboMultiplierLabel == null:
-		var label := Label.new()
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		container.add_child(label)
-		r_comboMultiplierLabel = label
-
 
 # events
 func _on_game_manager_e_combo_update() -> void:

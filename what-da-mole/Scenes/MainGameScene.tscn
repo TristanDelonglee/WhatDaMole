@@ -2046,13 +2046,27 @@ offset_top = 75.905
 offset_right = 1837.335
 offset_bottom = 325.9053
 
-[node name="PlayerTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
-modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
+[node name="VBoxContainer" type="VBoxContainer" parent="Decors/Control" unique_id=1990284321]
 layout_mode = 0
-offset_left = -46.33496
-offset_top = -5.904999
-offset_right = 174.66504
-offset_bottom = 78.11
+offset_left = -33.33496
+offset_right = 167.0
+offset_bottom = 124.0
+
+[node name="Label2" type="Label" parent="Decors/Control/VBoxContainer" unique_id=425544402]
+modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.269472, 0.32364795, 0.5878973, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("12_udpgo")
+text = "Victory :"
+label_settings = SubResource("LabelSettings_cfpa1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerTicketLabel" type="Label" parent="Decors/Control/VBoxContainer" unique_id=1312448563]
+modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.269472, 0.32364795, 0.5878973, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 7
@@ -2132,8 +2146,8 @@ _spawnEnabled = true
 _startDelay = 15.0
 
 [node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_timerLabel", "r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "tasticket", "spawner", "a", "label_combos", "r_endMenu", "r_endText", "r_endLabel", "_retryButton", "_menuButton", "_quitButton") instance=ExtResource("37_8iax6")]
-r_timerLabel = NodePath("../Control2/Label")
-r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
+r_timerLabel = NodePath("../Control2/timerLabel")
+r_playerTicketsLabel = NodePath("../Decors/Control/VBoxContainer/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
 tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
@@ -2146,6 +2160,7 @@ r_endLabel = NodePath("../Control/VBoxContainer/TimeLabel2")
 _retryButton = NodePath("../Control/VBoxContainer/RetryButton")
 _menuButton = NodePath("../Control/VBoxContainer/MenuButton")
 _quitButton = NodePath("../Control/VBoxContainer/QuitButton")
+_timerType = 1
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(779, 736)
@@ -2282,15 +2297,18 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="Control2" unique_id=1880805200]
+[node name="timerLabel" type="Label" parent="Control2" unique_id=1094849381]
+visible = false
 layout_mode = 0
-offset_left = 27.0
-offset_top = 18.0
-offset_right = 356.0
-offset_bottom = 87.0
-theme_override_font_sizes/font_size = 50
-text = "00:00"
-vertical_alignment = 2
+offset_left = 96.0
+offset_top = 29.0
+offset_right = 414.0
+offset_bottom = 145.0
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("12_udpgo")
+text = "0:00"
+label_settings = SubResource("LabelSettings_cfpa1")
+vertical_alignment = 1
 
 [connection signal="pressed" from="Control/VBoxContainer/RetryButton" to="GameUIManager" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/MenuButton" to="GameUIManager" method="_on_menu_button_pressed"]
