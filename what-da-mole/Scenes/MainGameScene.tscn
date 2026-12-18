@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://cyuk80gwxk66j" path="res://Assets/Sprite_enviro/Amusment_Park/IMG_4420.png" id="8_lqyj6"]
 [ext_resource type="Texture2D" uid="uid://b1ebx7ug0wrpd" path="res://Assets/Sprite_enviro/visage_neutre.png" id="8_t753w"]
 [ext_resource type="Texture2D" uid="uid://de61dse4lny5g" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Morning.png" id="8_ubgc4"]
-[ext_resource type="Texture2D" uid="uid://ca4vuoal81le4" path="res://Assets/Sprite_enviro/ecran_ticketrestant.png" id="9_1ulx3"]
 [ext_resource type="Texture2D" uid="uid://tljnnn12y5jm" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Day.png" id="10_r7gjv"]
 [ext_resource type="Texture2D" uid="uid://h42aknq5whvw" path="res://Assets/Sprite_enviro/Under_bar.png" id="10_wnrib"]
 [ext_resource type="Texture2D" uid="uid://cemoxtkn3p7a1" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Afternoon.png" id="11_lqyj6"]
@@ -34,15 +33,11 @@
 [ext_resource type="PackedScene" uid="uid://by03b3fo4gsni" path="res://Prefabs/fenetre_fx.tscn" id="18_5t7ax"]
 [ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="19_wnrib"]
 [ext_resource type="Texture2D" uid="uid://c7j1pb3yq7gmp" path="res://Assets/Sprite_enviro/visage_hit.png" id="20_a54ei"]
-[ext_resource type="AudioStream" uid="uid://x33tkk176wv2" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_1.wav" id="20_jsp78"]
 [ext_resource type="AudioStream" uid="uid://b6h75oa4s8wt4" path="res://Assets/Sounds/UI/UI_SHOP_NOWAY.wav" id="20_wg5sl"]
 [ext_resource type="Texture2D" uid="uid://qgxkq3ugdxoe" path="res://Assets/Sprite_enviro/visage_sold.png" id="21_1hbj2"]
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="21_mxo32"]
-[ext_resource type="AudioStream" uid="uid://c8f7d0866ix7l" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_2.wav" id="21_w0j25"]
 [ext_resource type="Texture2D" uid="uid://sttqx8sumsr6" path="res://Assets/Sprite_enviro/visage_speaking.png" id="22_1hbj2"]
 [ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="22_t753w"]
-[ext_resource type="AudioStream" uid="uid://cb3n4w3a13v01" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_3.wav" id="22_x5f0u"]
-[ext_resource type="AudioStream" uid="uid://bscldye8cqhq2" path="res://Assets/Sounds/UI/UI_SHOP_NEW_UPDATE_4.wav" id="23_clow6"]
 [ext_resource type="Script" uid="uid://dqvspkiicxwus" path="res://Scripts/Shop/ShopManager.gd" id="27_1hbj2"]
 [ext_resource type="Texture2D" uid="uid://dgnk41pkfrk7a" path="res://Assets/sprite_peluches/IMG_4344.webp" id="27_a54ei"]
 [ext_resource type="Script" uid="uid://c3sy3676lcjm5" path="res://Scripts/Shop/ShopEventManager.gd" id="27_event"]
@@ -51,7 +46,9 @@
 [ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="29_bv0vi"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="29_itemdata"]
 [ext_resource type="Resource" uid="uid://tgytayc8pmft" path="res://Data/Shop/Items/GridGrowth.tres" id="30_dpb0l"]
+[ext_resource type="Texture2D" uid="uid://bd1fldckxovud" path="res://Assets/Sprite_enviro/coincoin.png" id="33_847gb"]
 [ext_resource type="Resource" uid="uid://bjlh085usf3yd" path="res://Data/Shop/Items/MoreTickets.tres" id="33_spawn"]
+[ext_resource type="Texture2D" uid="uid://7f8a03bx53kl" path="res://Assets/Sprite_enviro/coin.png" id="34_sj22o"]
 [ext_resource type="Script" uid="uid://dvkc5bni44c2n" path="res://Scripts/Spawner/BeatData.gd" id="35_rtikl"]
 [ext_resource type="Script" uid="uid://dqj4ex3q0ncxj" path="res://Scripts/Spawner/MoleRateData.gd" id="36_u8ayb"]
 [ext_resource type="PackedScene" uid="uid://bldgr6doqhver" path="res://Prefabs/game_ui_manager.tscn" id="37_8iax6"]
@@ -1051,6 +1048,10 @@ _price = 900
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_mxo32")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_847gb"]
+shader = ExtResource("5_u8ayb")
+shader_parameter/speed = Vector2(0, -0.05)
+
 [sub_resource type="LabelSettings" id="LabelSettings_cfpa1"]
 font_size = 60
 
@@ -1388,12 +1389,6 @@ _data = {
 &"ouverture": SubResource("Animation_rtikl")
 }
 
-[sub_resource type="Resource" id="Resource_f3qum"]
-script = ExtResource("40_dlgdata")
-_speaker = 0
-_text = "Watch out for the Dark-Mole; hitting it resets your combo to 0!"
-metadata/_custom_type_script = "uid://mig7imu1npvw"
-
 [sub_resource type="Resource" id="Resource_hvkoq"]
 script = ExtResource("40_dlgdata")
 _speaker = 0
@@ -1608,13 +1603,11 @@ color = Color(0.09803922, 0.101960786, 0.24313726, 0.75686276)
 [node name="Ecran_ticket" type="Sprite2D" parent="Decors" unique_id=1367575771]
 position = Vector2(781.5, 318)
 scale = Vector2(0.7770193, 1)
-texture = ExtResource("9_1ulx3")
 
 [node name="Texture" type="Sprite2D" parent="Decors/Ecran_ticket" unique_id=1917521976]
-material = SubResource("ShaderMaterial_w0j25")
-position = Vector2(5, 22.000002)
-scale = Vector2(4.425, 0.885)
-texture = ExtResource("6_gb1ci")
+position = Vector2(-13.513147, -1)
+scale = Vector2(1.01, 1.1)
+texture = ExtResource("11_wg5sl")
 
 [node name="Control" type="Control" parent="Decors/Ecran_ticket" unique_id=802183216]
 layout_mode = 3
@@ -1629,6 +1622,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="Decors/Ecran_ticket/Control" unique_id=693705389]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1645,9 +1639,10 @@ texture_progress = ExtResource("11_wg5sl")
 
 [node name="CenterContainer" type="CenterContainer" parent="Decors/Ecran_ticket/Control" unique_id=1688882999]
 layout_mode = 0
-offset_left = -70.49121
-offset_right = 758.317
-offset_bottom = 104.5
+offset_left = 29.573952
+offset_top = -2.5
+offset_right = 858.3822
+offset_bottom = 102.0
 
 [node name="jeanjacques" type="Label" parent="Decors/Ecran_ticket/Control/CenterContainer" unique_id=112332369]
 layout_mode = 2
@@ -1718,6 +1713,67 @@ _slotOffset = Vector2(-450, -60)
 position = Vector2(966, 552)
 texture = ExtResource("13_a54ei")
 
+[node name="Combo" type="Node2D" parent="Decors" unique_id=714881176]
+
+[node name="Coin_Combo2" type="Sprite2D" parent="Decors/Combo" unique_id=648336911]
+position = Vector2(1396, 373)
+texture = ExtResource("33_847gb")
+
+[node name="Coin_Combo2" type="Sprite2D" parent="Decors/Combo/Coin_Combo2" unique_id=331401509]
+material = SubResource("ShaderMaterial_847gb")
+position = Vector2(-1.7881393e-07, 0)
+scale = Vector2(0.145, 0.5)
+skew = -0.37524578
+texture = ExtResource("12_0qxbg")
+
+[node name="Coin_Combo" type="Sprite2D" parent="Decors/Combo/Coin_Combo2" unique_id=485992301]
+position = Vector2(-3, 0)
+texture = ExtResource("34_sj22o")
+
+[node name="Coin_Combo3" type="Sprite2D" parent="Decors/Combo" unique_id=1678873305]
+position = Vector2(132, 376)
+texture = ExtResource("33_847gb")
+flip_h = true
+
+[node name="Coin_Combo2" type="Sprite2D" parent="Decors/Combo/Coin_Combo3" unique_id=535957365]
+material = SubResource("ShaderMaterial_847gb")
+position = Vector2(-1.7881393e-07, 0)
+scale = Vector2(0.145, 0.5)
+skew = -0.37524578
+texture = ExtResource("12_0qxbg")
+flip_h = true
+
+[node name="Coin_Combo" type="Sprite2D" parent="Decors/Combo/Coin_Combo3" unique_id=858518952]
+position = Vector2(3, 0)
+texture = ExtResource("34_sj22o")
+flip_h = true
+
+[node name="Label" type="Label" parent="Decors/Combo" unique_id=938211089]
+offset_left = 104.0
+offset_top = 362.0
+offset_right = 144.0
+offset_bottom = 394.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.043046966, 0.15438336, 0.42416573, 1)
+theme_override_fonts/font = ExtResource("12_udpgo")
+theme_override_font_sizes/font_size = 32
+text = "X1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Decors/Combo" unique_id=755263928]
+offset_left = 1381.0
+offset_top = 359.0
+offset_right = 1421.0
+offset_bottom = 391.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.043046966, 0.15438336, 0.42416573, 1)
+theme_override_fonts/font = ExtResource("12_udpgo")
+theme_override_font_sizes/font_size = 32
+text = "X1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="lumiere_ecran" type="Sprite2D" parent="Decors" unique_id=858769141]
 visible = false
 self_modulate = Color(1, 1, 1, 0.1764706)
@@ -1733,7 +1789,8 @@ position = Vector2(770, 739)
 texture = ExtResource("16_0rdo3")
 
 [node name="Highlight_orange" type="Sprite2D" parent="Decors" unique_id=1784442833]
-position = Vector2(759, 359)
+visible = false
+position = Vector2(764, 351)
 texture = ExtResource("17_r7gjv")
 
 [node name="Control" type="Control" parent="Decors" unique_id=856008220]
@@ -1806,7 +1863,7 @@ _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubRe
 _spawnEnabled = true
 _startDelay = 15.0
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner", "a") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner", "a", "label_combos") instance=ExtResource("37_8iax6")]
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
@@ -1814,12 +1871,13 @@ r_endLabel = NodePath("../Decors/Control/EndLabel")
 tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
 spawner = NodePath("../Spawner")
 a = NodePath("../Decors/jaugecombo")
+label_combos = [NodePath("../Decors/Combo/Label"), NodePath("../Decors/Combo/Label2")]
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(779, 736)
 MainGameScene = NodePath("..")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=645539103]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2058741980]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=544891357]
 libraries/ = SubResource("AnimationLibrary_u8ayb")

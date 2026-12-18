@@ -13,8 +13,9 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var r_comboProgressBar: Range
 @export var r_comboMultiplierLabel: Label
 @export var a :Sprite2D
+@export var label_combos : Array[Label]
 
-
+var ticketPourcentageCompletion: int = ((GameManager._playerTickets) / float(GameManager._TICKET_NUMBER) * 100)
 @export_category("UI Parameters")
 @export var _timerType: TimerTypes
 var state: String = "game"
@@ -25,9 +26,9 @@ var ticket_remaining_dettached
 func _ready() -> void:
 	spawner.wavenature.connect(_updatestate)
 	if (r_playerTicketsLabel):
-		r_playerTicketsLabel.text = str(GameManager._playerTickets)
+		r_playerTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
 	if (r_playerPourcentageTicketsLabel && r_playerPourcentageTicketsProgressBar):
-		r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /" + str(GameManager._TICKET_NUMBER) +" tickets remaining"
+		r_playerPourcentageTicketsLabel.text = str(GameManager._playerTickets) + " tickets"
 		r_playerPourcentageTicketsProgressBar.value = 100
 
 	_setup_fallback_combo_ui()
@@ -108,26 +109,94 @@ func _on_game_manager_e_combo_update() -> void:
 			%Fenetre_fx._playfx(n + 5)
 		
 	if r_comboMultiplierLabel:
-		r_comboMultiplierLabel.text = "Combo : x" + str(GameManager.GetComboMultiplier())
+		r_comboMultiplierLabel.text = "x" + str(GameManager.GetComboMultiplier())
+		
+		for n in label_combos :
+			var oldvalue = n.text
+			if oldvalue !=  "x" + str(GameManager.GetComboMultiplier()) :
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x1":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(0.6,0.6), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.1,1.1), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x2":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(1.2,1.2), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x3":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(1.4,1.4), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x4":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(1.6,1.6), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x5":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(1.8,1.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x6":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(2.0,2.0), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x7":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(2.2,2.2), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x8":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(2.4,2.4), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x9":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(2.4,2.4), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+				if "x" + str(GameManager.GetComboMultiplier()) ==  "x10":
+					var tween = get_tree().create_tween()
+					tween.tween_property(n, 'scale', Vector2(2.4,2.4), 0.1)
+					tween.tween_property(n, 'scale', Vector2(0.8,0.8), 0.1)
+					tween.tween_property(n, 'scale', Vector2(1.0,1.0), 0.3)
+				pass
+			n.text = "x" + str(GameManager.GetComboMultiplier())
+			pass
 
 
 func _on_game_manager_e_ticket_update() -> void:
+	ticketPourcentageCompletion = ((GameManager._playerTickets) / float(GameManager._TICKET_NUMBER) * 100)
 	if (r_playerTicketsLabel):
-		r_playerTicketsLabel.text = str(GameManager._playerTickets)
-		
+		#r_playerTicketsLabel.text = str((GameManager._playerTickets/ GameManager._TICKET_NUMBER)*100)+ "%"
+		r_playerTicketsLabel.text = str(ticketPourcentageCompletion)+ "%"
 		if tasticket.position.y >= 9.0:
 			var tween = get_tree().create_tween()
 			#var a = tasticket.position.y - GameManager._playerTickets * 0.1
 			#print(a)
-			tween.tween_property(tasticket, 'position', Vector2(6.0, 285.0 - (GameManager._playerTickets * 0.5)), 0.5)
+			tween.tween_property(tasticket, 'position', Vector2(6.0, 285.0 - (GameManager._playerTickets * 0.05)), 0.5)
 			#print(285.0 - (GameManager._playerTickets * 0.5))
 			pass
 	
 	if (r_playerPourcentageTicketsLabel):
 		@warning_ignore("NARROWING_CONVERSION")
-		var ticketPourcentageCompletion: int = ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 100)
+		
 		if state == "game" :
-			r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /" + str(GameManager._TICKET_NUMBER) +" tickets left"
-			r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
+			r_playerPourcentageTicketsLabel.text = str(GameManager._playerTickets) + " tickets"
+			#r_playerPourcentageTicketsLabel.text = str(GameManager._ticketNumberCurrent) + " /" + str(GameManager._TICKET_NUMBER) +" tickets left"
+			#r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	pass
