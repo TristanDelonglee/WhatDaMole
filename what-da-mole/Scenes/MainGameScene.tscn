@@ -69,6 +69,10 @@
 [ext_resource type="Resource" uid="uid://c5iscdphwiavb" path="res://Data/Dialogues/StartTuto2.tres" id="44_wnrib"]
 [ext_resource type="Resource" uid="uid://cdow63ebu4qc4" path="res://Data/Moles/NormalMole.tres" id="45_normalmole"]
 [ext_resource type="PackedScene" uid="uid://bslpr3yjm0y40" path="res://Prefabs/MoleEventManager.tscn" id="45_ucurr"]
+[ext_resource type="Texture2D" uid="uid://cvpkhb26ivow4" path="res://Assets/sprite_peluches/Plush_Speedy.png" id="47_0cyhq"]
+[ext_resource type="Texture2D" uid="uid://cvwihn6ah66k" path="res://Assets/sprite_peluches/Plush_ExplodeTickets.png" id="48_3jye6"]
+[ext_resource type="Texture2D" uid="uid://r0veui462cl6" path="res://Assets/sprite_peluches/Plush_Explosion.png" id="49_3jye6"]
+[ext_resource type="Texture2D" uid="uid://bqu6d1fqyvkos" path="res://Assets/sprite_peluches/Plush_Stun.png" id="49_88hxu"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="50_ucurr"]
 [ext_resource type="Resource" uid="uid://bekdw7370o584" path="res://Data/Moles/ExplosiveMole.tres" id="51_6pp8o"]
 [ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="51_dnbxr"]
@@ -1969,6 +1973,26 @@ offset_right = -603.16
 offset_bottom = 69.095
 text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="PlushSpeedy" type="Sprite2D" parent="Decors/Control" unique_id=1224592628]
+position = Vector2(-1360.335, 140.095)
+scale = Vector2(0.044004146, 0.044004146)
+texture = ExtResource("47_0cyhq")
+
+[node name="PlushExplodeTickets" type="Sprite2D" parent="Decors/Control" unique_id=258712658]
+position = Vector2(-1290.335, 145.095)
+scale = Vector2(0.038878378, 0.038878378)
+texture = ExtResource("48_3jye6")
+
+[node name="PlushExplosion" type="Sprite2D" parent="Decors/Control" unique_id=137611640]
+position = Vector2(-483.33496, 198.095)
+scale = Vector2(-0.029376317, 0.02591266)
+texture = ExtResource("49_3jye6")
+
+[node name="PlushStun" type="Sprite2D" parent="Decors" unique_id=1215152993]
+position = Vector2(168, 244.00002)
+scale = Vector2(0.042047, 0.042047)
+texture = ExtResource("49_88hxu")
 
 [node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop", "anim", "fade_screen") instance=ExtResource("18_5t7ax")]
 unique_name_in_owner = true
