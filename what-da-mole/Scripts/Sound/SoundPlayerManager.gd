@@ -4,7 +4,7 @@ extends Node
 @export var _ambianceSounds : AudioStream
 @export var _ambianceGain: float = 0.0
 @export var _ambianceBusName: StringName = &"Ambiance"
-@export var _ambianceCooldownToDelete : float = 500
+@export var _ambianceCooldownToDelete : float = 360
 
 var _ambiancePlayer : AudioStreamPlayer
 var _startAmbiance : bool = false
@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 		_ambiancePlayer.is_queued_for_deletion()
 
 	if(!_isStartedAmbiance && _startAmbiance):
-		PlayAmbiance()
+		
 		_isStartedAmbiance = true
 
 
@@ -67,3 +67,8 @@ func PlaySound(soundData: SoundData) -> void:
 	player.finished.connect(player.queue_free)
 	player.play()
 	pass
+
+func Reset():
+	_startAmbiance = false
+	_isStartedAmbiance = false
+	_ambianceCooldownToDelete = 360

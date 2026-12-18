@@ -81,13 +81,8 @@ func EndGame() -> void:
 	else:
 		r_endText.text = "Defeat"
 
-	r_timerLabel.text = str(gameDuration / 60) + ":" + str(int(gameDuration) % 60)
-	r_endLabel.visible = true
-	# AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
-	# AudioServer.set_bus_mute(AudioServer.get_bus_index("UI"), true)
-	# AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), true)
-	# AudioServer.set_bus_mute(AudioServer.get_bus_index("Ambiance"), true)
-
+	var gameDurationText: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+	r_endLabel.text = str(gameDurationText / 60) + ":" + str(gameDurationText % 60)
 	r_endMenu.visible = true
 
 
@@ -228,9 +223,13 @@ func _on_quit_button_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_menu_button_pressed() -> void:
+	GameManager.Reset()
+	SoundPlayerManager.Reset()
 	get_tree().change_scene_to_file("res://Scenes/MainMenu_test.tscn")
 	pass # Replace with function body.
 
 func _on_retry_button_pressed() -> void:
+	GameManager.Reset()
+	SoundPlayerManager.Reset()
 	get_tree().change_scene_to_file("res://Scenes/MainGameScene.tscn")
 	pass # Replace with function body.

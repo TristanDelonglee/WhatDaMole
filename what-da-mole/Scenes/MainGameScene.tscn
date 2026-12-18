@@ -2071,6 +2071,7 @@ text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="Timer" type="Control" parent="Decors" unique_id=1429964146]
+visible = false
 z_index = 1000
 layout_mode = 3
 anchors_preset = 0
@@ -2128,8 +2129,7 @@ _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubRe
 _spawnEnabled = true
 _startDelay = 15.0
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_timerLabel", "r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "tasticket", "spawner", "a", "label_combos", "r_endMenu", "r_endText", "r_endLabel", "_retryButton", "_menuButton", "_quitButton") instance=ExtResource("37_8iax6")]
-r_timerLabel = NodePath("../Control2/Label")
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "tasticket", "spawner", "a", "label_combos", "r_endMenu", "r_endText", "r_endLabel", "_retryButton", "_menuButton", "_quitButton") instance=ExtResource("37_8iax6")]
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
@@ -2183,7 +2183,7 @@ _grid = NodePath("../Grid")
 _fxWindow = NodePath("../Fenetre_fx")
 
 [node name="Control" type="Control" parent="." unique_id=1367085833]
-z_index = 4096
+z_index = 4000
 layout_mode = 3
 anchors_preset = 0
 offset_left = -803.0
@@ -2274,6 +2274,7 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="Control2" type="Control" parent="." unique_id=178896905]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

@@ -150,3 +150,10 @@ func GetGlobalTickets() -> int:
 
 func GetPlayerTickets() -> int:
 	return _playerTickets
+
+func Reset():
+	_isEnd = false
+	_playerTickets = 0
+	_comboCurrent = 0.0
+	_ticketNumberCurrent = _TICKET_NUMBER
+	_gameDurationCurrent = _GAME_DURATION

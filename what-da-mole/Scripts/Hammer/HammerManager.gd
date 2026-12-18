@@ -421,14 +421,7 @@ func IncreaseDamage(amount: int) -> void:
 	hammer_damage += amount
 
 func IncreaseHammerSize(size: float) -> void:
-	var previous_size: float = shadow_target_size
-	var delta_size: float = size * shop_size_upgrade_multiplier
-	if size > 0.0:
-		delta_size = maxf(delta_size, shop_size_min_step)
-	# Le setter de shadow_target_size appelle automatiquement _apply_impact_size()
-	shadow_target_size = maxf(shadow_target_size + delta_size, 0.1)
-	_play_shadow_upgrade_pop()
-	print("Ombre : %.2f -> %.2f | Marteau : x%.2f" % [previous_size, shadow_target_size, _get_hammer_scale_factor()])
+	self.scale = Vector2(self.scale.x + size, self.scale.y + size)
 
 func IncreaseReturnDuration(duration: float) -> void:
 	return_duration += duration
