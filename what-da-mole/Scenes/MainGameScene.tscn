@@ -75,6 +75,7 @@
 [ext_resource type="Script" uid="uid://bggq52cknmbek" path="res://Scripts/Shop/Effects/GridEffectData.gd" id="47_qp7i2"]
 [ext_resource type="Texture2D" uid="uid://l8y243yudp51" path="res://Assets/sprite_peluches/IMG_4341.webp" id="48_n7chd"]
 [ext_resource type="Script" uid="uid://c0qcaaqrkl0l8" path="res://Scripts/Shop/Effects/UnlockMoleEffectData.gd" id="50_2n6oi"]
+[ext_resource type="Script" uid="uid://ctod73gs5q4gx" path="res://Scenes/timer.gd" id="50_3jye6"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="50_ucurr"]
 [ext_resource type="Resource" uid="uid://bekdw7370o584" path="res://Data/Moles/ExplosiveMole.tres" id="51_6pp8o"]
 [ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="51_dnbxr"]
@@ -1119,7 +1120,7 @@ _icon = ExtResource("27_a54ei")
 _price = 1100
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_jx37x")])
 
-[sub_resource type="Resource" id="Resource_k3e4a"]
+[sub_resource type="Resource" id="Resource_chsxa"]
 script = ExtResource("29_itemdata")
 _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
@@ -1792,10 +1793,12 @@ position = Vector2(1707, 218)
 texture = ExtResource("3_bv0vi")
 
 [node name="jaugecomboBG" type="Sprite2D" parent="Decors" unique_id=853742107]
+visible = false
 position = Vector2(747, 660)
 texture = ExtResource("3_udpgo")
 
 [node name="jaugecombo" type="Sprite2D" parent="Decors" unique_id=229273205]
+visible = false
 position = Vector2(747, 660)
 texture = ExtResource("3_udpgo")
 
@@ -1939,7 +1942,7 @@ _label_content_Offset = Vector2(-94.4, -56.965)
 [node name="ShopSlot3" parent="Decors/Shop" unique_id=187761044 instance=ExtResource("28_slot")]
 position = Vector2(1666, 978)
 input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_k3e4a"), SubResource("Resource_px2am"), SubResource("Resource_fxgio"), SubResource("Resource_vrah5"), SubResource("Resource_hewv4"), SubResource("Resource_w57l0"), SubResource("Resource_ww34y"), SubResource("Resource_hnvjd"), SubResource("Resource_l8brb"), SubResource("Resource_kri4j"), SubResource("Resource_mx7db"), SubResource("Resource_skoq2")])
+_itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_chsxa"), SubResource("Resource_px2am"), SubResource("Resource_fxgio"), SubResource("Resource_vrah5"), SubResource("Resource_hewv4"), SubResource("Resource_w57l0"), SubResource("Resource_ww34y"), SubResource("Resource_hnvjd"), SubResource("Resource_l8brb"), SubResource("Resource_kri4j"), SubResource("Resource_mx7db"), SubResource("Resource_skoq2")])
 _labelOffset = Vector2(88.59, 0)
 _colisionOffset = Vector2(86.31, -4.66)
 _colisionScaleOffset = Vector2(0.9, 1.635)
@@ -2043,29 +2046,13 @@ offset_top = 75.905
 offset_right = 1837.335
 offset_bottom = 325.9053
 
-[node name="PlayerTicketLabel2" type="Label" parent="Decors/Control" unique_id=343783450]
-modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
-layout_mode = 0
-offset_left = -44.24
-offset_top = -2.52
-offset_right = 176.76
-offset_bottom = 81.495
-theme_override_colors/font_color = Color(0.269472, 0.32364795, 0.5878973, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("12_udpgo")
-text = "VICTORY:"
-label_settings = SubResource("LabelSettings_cfpa1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="PlayerTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
 modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
 layout_mode = 0
-offset_left = -46.335
-offset_top = 55.9
-offset_right = 174.66501
-offset_bottom = 139.91501
+offset_left = -46.33496
+offset_top = -5.904999
+offset_right = 174.66504
+offset_bottom = 78.11
 theme_override_colors/font_color = Color(0.269472, 0.32364795, 0.5878973, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 7
@@ -2133,8 +2120,6 @@ color = Color(0, 0, 0, 1)
 z_index = 4096
 idle_offset = Vector2(200, -100)
 return_duration = 0.25
-hitbox_generosity = 1.2
-hammer_growth_ratio = 0.08
 shadow_size_percent = 0.25
 shop_zone = NodePath("../ShopZone")
 _tapSound = SubResource("Resource_1ulx3")
@@ -2144,9 +2129,10 @@ _grid = NodePath("../Grid")
 _moleEventManager = NodePath("../MoleEventManager")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("62_cqtn5"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_q872u"), SubResource("Resource_q872u"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5"), SubResource("Resource_m15sb")])
 _spawnEnabled = true
-_startDelay = 11.0
+_startDelay = 15.0
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "tasticket", "spawner", "a", "label_combos", "r_endMenu", "r_endText", "r_endLabel", "_retryButton", "_menuButton", "_quitButton") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_timerLabel", "r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "tasticket", "spawner", "a", "label_combos", "r_endMenu", "r_endText", "r_endLabel", "_retryButton", "_menuButton", "_quitButton") instance=ExtResource("37_8iax6")]
+r_timerLabel = NodePath("../Control2/Label")
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
@@ -2291,7 +2277,6 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="Control2" type="Control" parent="." unique_id=178896905]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -2299,10 +2284,10 @@ offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="Control2" unique_id=1880805200]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 174.0
-offset_right = 345.0
-offset_bottom = 300.0
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 356.0
+offset_bottom = 87.0
 theme_override_font_sizes/font_size = 50
 text = "00:00"
 vertical_alignment = 2
