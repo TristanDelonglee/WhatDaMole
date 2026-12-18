@@ -79,6 +79,7 @@
 [ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="51_dnbxr"]
 [ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="54_6pp8o"]
 [ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="54_smy5w"]
+[ext_resource type="Resource" uid="uid://guleuv3ayn2x" path="res://Data/Beat/Bombrun.tres" id="62_cqtn5"]
 [ext_resource type="Resource" uid="uid://boisuy4h5kc8h" path="res://Data/Dialogues/StartTuto3.tres" id="65_ucurr"]
 [ext_resource type="Resource" uid="uid://cpvqvymst1p6i" path="res://Data/Dialogues/ShopTuto.tres" id="66_gqhe7"]
 
@@ -1146,6 +1147,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_clow6"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 16
+_delayBetweenWaves = 1.7
 _moleTime = 1.85
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_wf5gv"), SubResource("Resource_utvoi")])
 _moleNumberMin = 3
@@ -1166,48 +1168,25 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_f5ox4"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 16
+_delayBetweenWaves = 1.7
 _moleTime = 1.8
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_sbuid"), SubResource("Resource_8ywbo")])
 _moleNumberMin = 3
 _moleNumberMax = 4
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
-[sub_resource type="Resource" id="Resource_6m3ah"]
-script = ExtResource("36_u8ayb")
-_moleData = ExtResource("45_normalmole")
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_sdces"]
+[sub_resource type="Resource" id="Resource_d3o10"]
 script = ExtResource("36_u8ayb")
 _moleData = ExtResource("51_dnbxr")
-_spawnRate = 0.3
 metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 
-[sub_resource type="Resource" id="Resource_argju"]
-script = ExtResource("36_u8ayb")
-_moleData = ExtResource("54_6pp8o")
-_spawnRate = 0.09
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_8ik77"]
-script = ExtResource("36_u8ayb")
-_moleData = ExtResource("54_smy5w")
-_spawnRate = 0.2
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_w7t2w"]
-script = ExtResource("36_u8ayb")
-_moleData = ExtResource("51_6pp8o")
-_spawnRate = 0.21
-metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
-
-[sub_resource type="Resource" id="Resource_e8xrv"]
+[sub_resource type="Resource" id="Resource_q872u"]
 script = ExtResource("35_rtikl")
-_wavesNumber = 16
-_moleTime = 1.75
-_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_6m3ah"), SubResource("Resource_sdces"), SubResource("Resource_argju"), SubResource("Resource_8ik77"), SubResource("Resource_w7t2w")])
-_moleNumberMin = 8
-_moleNumberMax = 13
+_wavesNumber = 1
+_moleTime = 2.5
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_d3o10")])
+_moleNumberMin = 16
+_moleNumberMax = 16
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_n7chd"]
@@ -1242,6 +1221,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_mm4bl"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 20
+_delayBetweenWaves = 1.7
 _moleTime = 1.75
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_n7chd"), SubResource("Resource_fl12n"), SubResource("Resource_6rldo"), SubResource("Resource_rbb3l"), SubResource("Resource_l4eeq")])
 _moleNumberMin = 5
@@ -1280,6 +1260,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_dvaf0"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 20
+_delayBetweenWaves = 1.5
 _moleTime = 1.5
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_eoaft"), SubResource("Resource_ybf0x"), SubResource("Resource_4xvre"), SubResource("Resource_dglet"), SubResource("Resource_qslqd")])
 _moleNumberMin = 7
@@ -1312,10 +1293,50 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_wu6bs"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 16
+_delayBetweenWaves = 1.5
 _moleTime = 1.5
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_pm5p5"), SubResource("Resource_4o3l2"), SubResource("Resource_j2naf"), SubResource("Resource_t768w")])
 _moleNumberMin = 7
 _moleNumberMax = 12
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
+[sub_resource type="Resource" id="Resource_6m3ah"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("45_normalmole")
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_sdces"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_dnbxr")
+_spawnRate = 0.3
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_argju"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_6pp8o")
+_spawnRate = 0.09
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_8ik77"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("54_smy5w")
+_spawnRate = 0.2
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_w7t2w"]
+script = ExtResource("36_u8ayb")
+_moleData = ExtResource("51_6pp8o")
+_spawnRate = 0.21
+metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
+
+[sub_resource type="Resource" id="Resource_e8xrv"]
+script = ExtResource("35_rtikl")
+_wavesNumber = 16
+_delayBetweenWaves = 1.7
+_moleTime = 1.75
+_moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_6m3ah"), SubResource("Resource_sdces"), SubResource("Resource_argju"), SubResource("Resource_8ik77"), SubResource("Resource_w7t2w")])
+_moleNumberMin = 8
+_moleNumberMax = 13
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
 [sub_resource type="Resource" id="Resource_8mlbl"]
@@ -1356,6 +1377,10 @@ _moleNumberMin = 12
 _moleNumberMax = 16
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"
 
+[sub_resource type="Resource" id="Resource_m15sb"]
+script = ExtResource("35_rtikl")
+metadata/_custom_type_script = "uid://dvkc5bni44c2n"
+
 [sub_resource type="Animation" id="Animation_gb1ci"]
 length = 0.001
 tracks/0/type = "value"
@@ -1392,12 +1417,6 @@ _data = {
 &"RESET": SubResource("Animation_gb1ci"),
 &"ouverture": SubResource("Animation_rtikl")
 }
-
-[sub_resource type="Resource" id="Resource_f3qum"]
-script = ExtResource("40_dlgdata")
-_speaker = 0
-_text = "Watch out for the Dark-Mole; hitting it resets your combo to 0!"
-metadata/_custom_type_script = "uid://mig7imu1npvw"
 
 [sub_resource type="Resource" id="Resource_hvkoq"]
 script = ExtResource("40_dlgdata")
@@ -1869,7 +1888,7 @@ _tapSound = SubResource("Resource_1ulx3")
 [node name="Spawner" parent="." unique_id=755214594 node_paths=PackedStringArray("_grid", "_moleEventManager") instance=ExtResource("38_u8ayb")]
 _grid = NodePath("../Grid")
 _moleEventManager = NodePath("../MoleEventManager")
-_beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5")])
+_beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("62_cqtn5"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_q872u"), SubResource("Resource_q872u"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5"), SubResource("Resource_m15sb")])
 _spawnEnabled = true
 _startDelay = 15.0
 
@@ -1887,7 +1906,7 @@ label_combos = [NodePath("../Decors/Combo/Label"), NodePath("../Decors/Combo/Lab
 position = Vector2(779, 736)
 MainGameScene = NodePath("..")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2058741980]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1421615399]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=544891357]
 libraries/ = SubResource("AnimationLibrary_u8ayb")
@@ -1904,7 +1923,7 @@ _bubbleManager = NodePath("../BulleDialloge")
 _shopManager = NodePath("../Decors/Shop")
 _tutoStart = Array[ExtResource("40_dlgdata")]([ExtResource("43_1ulx3"), ExtResource("44_wnrib"), ExtResource("65_ucurr")])
 _tutoShop = Array[ExtResource("40_dlgdata")]([ExtResource("66_gqhe7")])
-_tutoMoleNegative = Array[ExtResource("40_dlgdata")]([SubResource("Resource_f3qum")])
+_tutoMoleNegative = Array[ExtResource("40_dlgdata")]([SubResource("Resource_hvkoq")])
 _tutoMoleTank = Array[ExtResource("40_dlgdata")]([SubResource("Resource_hvkoq")])
 _closeSoon = Array[ExtResource("40_dlgdata")]([SubResource("Resource_5p8bx")])
 _victory = Array[ExtResource("40_dlgdata")]([SubResource("Resource_victory")])
