@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://ca4vuoal81le4" path="res://Assets/Sprite_enviro/ecran_ticketrestant.png" id="9_1ulx3"]
 [ext_resource type="Texture2D" uid="uid://tljnnn12y5jm" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Day.png" id="10_r7gjv"]
 [ext_resource type="Texture2D" uid="uid://h42aknq5whvw" path="res://Assets/Sprite_enviro/Under_bar.png" id="10_wnrib"]
-[ext_resource type="Texture2D" uid="uid://cemoxtkn3p7a1" path="res://Assets/Sprite_enviro/Amusment_Park/Bg_Afternoon.png" id="11_lqyj6"]
+[ext_resource type="Texture2D" uid="uid://cemoxtkn3p7a1" path="res://Assets/Sprite_enviro/Amusment_Park/BG_Afternoon.png" id="11_lqyj6"]
 [ext_resource type="Texture2D" uid="uid://d1f1o1sifsrtt" path="res://Assets/Sprite_enviro/ecran.png" id="11_wg5sl"]
 [ext_resource type="Texture2D" uid="uid://dasmd37bx8g3e" path="res://Assets/Sprite_enviro/CRT.png" id="12_0qxbg"]
 [ext_resource type="FontFile" uid="uid://2ws31bjm2ugk" path="res://Assets/Fonts/vantorize-demo/Vantorize-Demo-Regular.otf" id="12_udpgo"]
@@ -783,18 +783,21 @@ _data = {
 [sub_resource type="Resource" id="Resource_3m183"]
 script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("17_t753w"), ExtResource("18_1ulx3")])
+_bus = &"UI"
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
-[sub_resource type="Resource" id="Resource_f3qum"]
+[sub_resource type="Resource" id="Resource_m15sb"]
 script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("20_jsp78"), ExtResource("21_w0j25"), ExtResource("22_x5f0u"), ExtResource("23_clow6")])
+_bus = &"UI"
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_gs06k"]
 script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("20_wg5sl")])
+_bus = &"UI"
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
@@ -1668,7 +1671,7 @@ _slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
 _eventManager = NodePath("ShopEventManager")
 _descriptionBubble = NodePath("BullesInfoShop")
 _buySound = SubResource("Resource_3m183")
-_unlockSound = SubResource("Resource_f3qum")
+_unlockSound = SubResource("Resource_m15sb")
 _errorSound = SubResource("Resource_gs06k")
 
 [node name="ShopEventManager" type="Node" parent="Decors/Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
@@ -1816,7 +1819,7 @@ a = NodePath("../Decors/jaugecombo")
 position = Vector2(779, 736)
 MainGameScene = NodePath("..")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320529814]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=645539103]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=544891357]
 libraries/ = SubResource("AnimationLibrary_u8ayb")
