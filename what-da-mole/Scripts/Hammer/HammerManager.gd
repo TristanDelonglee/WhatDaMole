@@ -52,9 +52,9 @@ class_name HammerManager
 		if is_node_ready():
 			_apply_impact_size()
 # Multiplicateur appliqué au bonus de taille reçu depuis le shop
-@export var shop_size_upgrade_multiplier: float = 2.0
+@export var shop_size_upgrade_multiplier: float = 0.8
 # Gain minimal de taille garanti à chaque achat positif dans le shop
-@export var shop_size_min_step: float = 0.4
+@export var shop_size_min_step: float = 0
 # Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0:
 	set(value):
@@ -421,8 +421,14 @@ func IncreaseDamage(amount: int) -> void:
 	hammer_damage += amount
 
 func IncreaseHammerSize(size: float) -> void:
+	#self.scale = Vector2(self.scale.x + size, self.scale.y + size)
 	var previous_size: float = shadow_target_size
+	
 	var delta_size: float = size * shop_size_upgrade_multiplier
+	print("delta size: %f", delta_size)
+	print("size: %f", size)
+	print("shop_size_upgrade_multiplier: %f", shop_size_upgrade_multiplier)
+	
 	if size > 0.0:
 		delta_size = maxf(delta_size, shop_size_min_step)
 	# Le setter de shadow_target_size appelle automatiquement _apply_impact_size()
