@@ -52,9 +52,9 @@ class_name HammerManager
 		if is_node_ready():
 			_apply_impact_size()
 # Multiplicateur appliqué au bonus de taille reçu depuis le shop
-@export var shop_size_upgrade_multiplier: float = 2.0
+@export var shop_size_upgrade_multiplier: float = 0.8
 # Gain minimal de taille garanti à chaque achat positif dans le shop
-@export var shop_size_min_step: float = 0.4
+@export var shop_size_min_step: float = 0
 # Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0:
 	set(value):
