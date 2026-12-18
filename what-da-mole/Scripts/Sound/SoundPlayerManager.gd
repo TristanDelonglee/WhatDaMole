@@ -4,7 +4,7 @@ extends Node
 @export var _ambianceSounds : AudioStream
 @export var _ambianceGain: float = 0.0
 @export var _ambianceBusName: StringName = &"Ambiance"
-@export var _ambianceCooldownToDelete : float = 500
+@export var _ambianceCooldownToDelete : float = 360
 
 var _ambiancePlayer : AudioStreamPlayer
 var _startAmbiance : bool = false
@@ -13,7 +13,6 @@ var _isStartedAmbiance : bool = false
 func _ready() -> void:
 	_startAmbiance = false
 	_isStartedAmbiance = false
-	GameManager.e_endGame.connect(EndAmbiance)
 	pass
 
 func _process(delta: float) -> void:
@@ -21,15 +20,16 @@ func _process(delta: float) -> void:
 		_ambianceCooldownToDelete -= delta
 	
 	if(_ambianceCooldownToDelete <= 0 && _ambiancePlayer):
-		_ambiancePlayer.stop()
+		# _ambiancePlayer.stop()
 		_ambiancePlayer.is_queued_for_deletion()
 
 	if(!_isStartedAmbiance && _startAmbiance):
-		PlayAmbiance()
+		
 		_isStartedAmbiance = true
 
 
 func PlayAmbiance():
+	print("Play ambiance")
 	if _ambianceSounds == null:
 		push_warning("SoundPlayerManager: _ambianceSounds null")
 		return
@@ -47,6 +47,8 @@ func PlayAmbiance():
 
 # Warning : need to be modify in SoundData script too
 func PlaySound(soundData: SoundData) -> void:
+	if(GameManager._isEnd || GameManager._gameDurationCurrent <= 0 || GameManager._ticketNumberCurrent <= 0): return
+	print("Play sound")
 	if soundData == null or soundData._sounds.is_empty():
 		push_warning("SoundPlayerManager: SoundData null or no sounds")
 		return
@@ -66,6 +68,7 @@ func PlaySound(soundData: SoundData) -> void:
 	player.play()
 	pass
 
-func EndAmbiance():
-	_ambiancePlayer.stop()
-	pass
+func Reset():
+	_startAmbiance = false
+	_isStartedAmbiance = false
+	_ambianceCooldownToDelete = 360

@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://3j6ar66qq43l" path="res://Assets/Sprite_enviro/placeholder_shop-bocal.png" id="2_oev7u"]
 [ext_resource type="Texture2D" uid="uid://cklapol4401od" path="res://Assets/Sprite_enviro/BG_bocal.png" id="3_bv0vi"]
 [ext_resource type="Texture2D" uid="uid://1wtbyoctksbb" path="res://Assets/Sprite_enviro/combojauge.png" id="3_udpgo"]
-[ext_resource type="Texture2D" uid="uid://b8d3kotfg2vd2" path="res://Assets/Sprite_enviro/Amusment_Park/IMG_4416.png" id="4_ouvry"]
+[ext_resource type="Texture2D" uid="uid://b8d3kotfg2vd2" path="res://Assets/Sprite_enviro/Amusment_Park/Blue_UFO.png" id="4_ouvry"]
 [ext_resource type="Script" uid="uid://c7dkq5q2cuarg" path="res://Scripts/Pi/visage_ovni.gd" id="4_rtikl"]
 [ext_resource type="Texture2D" uid="uid://d06n7pejgisf5" path="res://Assets/Sprite_enviro/tas_ticket.png" id="4_yc23p"]
 [ext_resource type="Shader" uid="uid://cgy8blj76lh2y" path="res://Assets/shaders/Panning.gdshader" id="5_u8ayb"]
 [ext_resource type="Texture2D" uid="uid://f4o24jogew6t" path="res://Assets/Sprite_enviro/Amusment_Park/Red_UFO.png" id="5_ubgc4"]
-[ext_resource type="Texture2D" uid="uid://bewlpl5rle2ck" path="res://Assets/Sprite_enviro/Amusment_Park/IMG_4418.png" id="6_0rdo3"]
+[ext_resource type="Texture2D" uid="uid://bewlpl5rle2ck" path="res://Assets/Sprite_enviro/Amusment_Park/Green_UFO.png" id="6_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://dyb2sx2hn5hi8" path="res://Assets/Sprite_enviro/texture_visage_ovni.png" id="6_gb1ci"]
 [ext_resource type="Texture2D" uid="uid://cm3yi3eg3el68" path="res://Assets/Sprite_enviro/Amusment_Park/Wheel_01.png" id="7_0rdo3"]
 [ext_resource type="Texture2D" uid="uid://b3tlt8wprvcur" path="res://Assets/Sprite_enviro/texture_visage_ovni_light.png" id="7_mxo32"]
@@ -75,6 +75,7 @@
 [ext_resource type="Script" uid="uid://bggq52cknmbek" path="res://Scripts/Shop/Effects/GridEffectData.gd" id="47_qp7i2"]
 [ext_resource type="Texture2D" uid="uid://l8y243yudp51" path="res://Assets/sprite_peluches/IMG_4341.webp" id="48_n7chd"]
 [ext_resource type="Script" uid="uid://c0qcaaqrkl0l8" path="res://Scripts/Shop/Effects/UnlockMoleEffectData.gd" id="50_2n6oi"]
+[ext_resource type="Script" uid="uid://ctod73gs5q4gx" path="res://Scenes/timer.gd" id="50_3jye6"]
 [ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="50_ucurr"]
 [ext_resource type="Resource" uid="uid://bekdw7370o584" path="res://Data/Moles/ExplosiveMole.tres" id="51_6pp8o"]
 [ext_resource type="Resource" uid="uid://b71n12t1hf84d" path="res://Data/Moles/TankMole.tres" id="51_dnbxr"]
@@ -83,6 +84,11 @@
 [ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="54_6pp8o"]
 [ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="54_smy5w"]
 [ext_resource type="Resource" uid="uid://guleuv3ayn2x" path="res://Data/Beat/Bombrun.tres" id="62_cqtn5"]
+[ext_resource type="Texture2D" uid="uid://42pjovymm712" path="res://pixil-frame-0 (12).png" id="82_kgsdy"]
+[ext_resource type="Texture2D" uid="uid://c2ou8e8gvxxqb" path="res://pixil-frame-0 (14).png" id="83_pah7u"]
+[ext_resource type="Texture2D" uid="uid://dn7sam54ec3d1" path="res://Assets/UI Menu/Buttons/Retry.png" id="84_pah7u"]
+[ext_resource type="Texture2D" uid="uid://dubmi71fuf05a" path="res://Assets/UI Menu/Buttons/Menu.png" id="85_qp7i2"]
+[ext_resource type="Texture2D" uid="uid://cjpiai3vng41j" path="res://Assets/UI Menu/Buttons/Quit.png" id="86_n7chd"]
 
 [sub_resource type="Animation" id="Animation_xbyje"]
 length = 300.3667
@@ -977,6 +983,7 @@ _description = "Reduce the time between hits from your hammer"
 _icon = ExtResource("52_2mohm")
 _price = 75
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_8iax6")])
+metadata/_custom_type_script = "uid://dww023kskit8m"
 
 [sub_resource type="Resource" id="Resource_mxo32"]
 script = ExtResource("22_t753w")
@@ -996,6 +1003,7 @@ metadata/_custom_type_script = "uid://dww023kskit8m"
 [sub_resource type="Resource" id="Resource_r7gjv"]
 script = ExtResource("22_t753w")
 _stat = 1
+_value = 0.2
 metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 
 [sub_resource type="Resource" id="Resource_g4p7c"]
@@ -1005,6 +1013,7 @@ _description = "Increase the area of effect of your hammer"
 _icon = ExtResource("29_bv0vi")
 _price = 175
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_r7gjv")])
+metadata/_custom_type_script = "uid://dww023kskit8m"
 
 [sub_resource type="Resource" id="Resource_gasbk"]
 script = ExtResource("22_t753w")
@@ -1111,7 +1120,7 @@ _icon = ExtResource("27_a54ei")
 _price = 1100
 _effects = Array[ExtResource("21_mxo32")]([SubResource("Resource_jx37x")])
 
-[sub_resource type="Resource" id="Resource_k3e4a"]
+[sub_resource type="Resource" id="Resource_chsxa"]
 script = ExtResource("29_itemdata")
 _displayName = "Mole Up Time Upgrade"
 _description = "The Moles stay up there just a bit more"
@@ -1229,6 +1238,7 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="Resource" id="Resource_1ulx3"]
 script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("37_wg5sl"), ExtResource("38_0qxbg"), ExtResource("39_6rud6")])
+_bus = &"SFX"
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 _gainDb = -2.0
@@ -1288,6 +1298,7 @@ metadata/_custom_type_script = "uid://dqj4ex3q0ncxj"
 [sub_resource type="Resource" id="Resource_x5f0u"]
 script = ExtResource("35_rtikl")
 _wavesNumber = 1
+_delayBetweenWaves = 12.0
 _moleTime = 1.0
 _moleComposition = Array[ExtResource("36_u8ayb")]([SubResource("Resource_mduyb")])
 _moleNumberMin = 0
@@ -1631,6 +1642,10 @@ Too bad for you..."
 _displayDuration = 5.0
 metadata/_custom_type_script = "uid://mig7imu1npvw"
 
+[sub_resource type="LabelSettings" id="LabelSettings_kgsdy"]
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+
 [node name="MainGameScene" type="Node2D" unique_id=865383631]
 metadata/_edit_vertical_guides_ = [-261.0]
 
@@ -1778,10 +1793,12 @@ position = Vector2(1707, 218)
 texture = ExtResource("3_bv0vi")
 
 [node name="jaugecomboBG" type="Sprite2D" parent="Decors" unique_id=853742107]
+visible = false
 position = Vector2(747, 660)
 texture = ExtResource("3_udpgo")
 
 [node name="jaugecombo" type="Sprite2D" parent="Decors" unique_id=229273205]
+visible = false
 position = Vector2(747, 660)
 texture = ExtResource("3_udpgo")
 
@@ -1925,7 +1942,7 @@ _label_content_Offset = Vector2(-94.4, -56.965)
 [node name="ShopSlot3" parent="Decors/Shop" unique_id=187761044 instance=ExtResource("28_slot")]
 position = Vector2(1666, 978)
 input_pickable = true
-_itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_k3e4a"), SubResource("Resource_px2am"), SubResource("Resource_fxgio"), SubResource("Resource_vrah5"), SubResource("Resource_hewv4"), SubResource("Resource_w57l0"), SubResource("Resource_ww34y"), SubResource("Resource_hnvjd"), SubResource("Resource_l8brb"), SubResource("Resource_kri4j"), SubResource("Resource_mx7db"), SubResource("Resource_skoq2")])
+_itemQueue = Array[ExtResource("29_itemdata")]([SubResource("Resource_chsxa"), SubResource("Resource_px2am"), SubResource("Resource_fxgio"), SubResource("Resource_vrah5"), SubResource("Resource_hewv4"), SubResource("Resource_w57l0"), SubResource("Resource_ww34y"), SubResource("Resource_hnvjd"), SubResource("Resource_l8brb"), SubResource("Resource_kri4j"), SubResource("Resource_mx7db"), SubResource("Resource_skoq2")])
 _labelOffset = Vector2(88.59, 0)
 _colisionOffset = Vector2(86.31, -4.66)
 _colisionScaleOffset = Vector2(0.9, 1.635)
@@ -2029,29 +2046,13 @@ offset_top = 75.905
 offset_right = 1837.335
 offset_bottom = 325.9053
 
-[node name="PlayerTicketLabel2" type="Label" parent="Decors/Control" unique_id=343783450]
-modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
-layout_mode = 0
-offset_left = -44.24
-offset_top = -2.52
-offset_right = 176.76
-offset_bottom = 81.495
-theme_override_colors/font_color = Color(0.269472, 0.32364795, 0.5878973, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("12_udpgo")
-text = "VICTORY:"
-label_settings = SubResource("LabelSettings_cfpa1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="PlayerTicketLabel" type="Label" parent="Decors/Control" unique_id=1312448563]
 modulate = Color(0.060846552, 0.06340816, 0.21803817, 0.8980392)
 layout_mode = 0
-offset_left = -46.335
-offset_top = 55.9
-offset_right = 174.66501
-offset_bottom = 139.91501
+offset_left = -46.33496
+offset_top = -5.904999
+offset_right = 174.66504
+offset_bottom = 78.11
 theme_override_colors/font_color = Color(0.269472, 0.32364795, 0.5878973, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 7
@@ -2070,6 +2071,29 @@ offset_right = -603.16
 offset_bottom = 69.095
 text = "THE END"
 label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="Timer" type="Control" parent="Decors" unique_id=1429964146]
+visible = false
+z_index = 1000
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1450.0
+offset_top = 150.0
+offset_right = 1490.0
+offset_bottom = 190.0
+script = ExtResource("50_3jye6")
+duration = 420.0
+radius = 40.0
+fill_color = Color(0.2949007, 0.3302466, 0.91197854, 1)
+warning_threshold = 30.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Decors/Timer" unique_id=1687417525]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 223.0
+offset_right = 86.0
+offset_bottom = 302.0
+rounded = true
 
 [node name="Fenetre_fx" parent="." unique_id=427341374 node_paths=PackedStringArray("shop_face", "shop", "anim", "fade_screen") instance=ExtResource("18_5t7ax")]
 unique_name_in_owner = true
@@ -2096,8 +2120,6 @@ color = Color(0, 0, 0, 1)
 z_index = 4096
 idle_offset = Vector2(200, -100)
 return_duration = 0.25
-hitbox_generosity = 1.2
-hammer_growth_ratio = 0.08
 shadow_size_percent = 0.25
 shop_zone = NodePath("../ShopZone")
 _tapSound = SubResource("Resource_1ulx3")
@@ -2107,17 +2129,23 @@ _grid = NodePath("../Grid")
 _moleEventManager = NodePath("../MoleEventManager")
 _beatList = Array[ExtResource("35_rtikl")]([SubResource("Resource_1dyst"), SubResource("Resource_t753w"), SubResource("Resource_x5f0u"), SubResource("Resource_clow6"), ExtResource("62_cqtn5"), ExtResource("41_wnrib"), SubResource("Resource_f5ox4"), ExtResource("42_wg5sl"), SubResource("Resource_q872u"), SubResource("Resource_q872u"), ExtResource("41_wnrib"), SubResource("Resource_mm4bl"), ExtResource("43_0qxbg"), SubResource("Resource_dvaf0"), ExtResource("41_wnrib"), SubResource("Resource_wu6bs"), ExtResource("42_wg5sl"), SubResource("Resource_e8xrv"), SubResource("Resource_j46x5"), SubResource("Resource_m15sb")])
 _spawnEnabled = true
-_startDelay = 11.0
+_startDelay = 15.0
 
-[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "r_endLabel", "tasticket", "spawner", "a", "label_combos") instance=ExtResource("37_8iax6")]
+[node name="GameUIManager" parent="." unique_id=1688121716 node_paths=PackedStringArray("r_timerLabel", "r_playerTicketsLabel", "r_playerPourcentageTicketsLabel", "r_playerPourcentageTicketsProgressBar", "tasticket", "spawner", "a", "label_combos", "r_endMenu", "r_endText", "r_endLabel", "_retryButton", "_menuButton", "_quitButton") instance=ExtResource("37_8iax6")]
+r_timerLabel = NodePath("../Control2/Label")
 r_playerTicketsLabel = NodePath("../Decors/Control/PlayerTicketLabel")
 r_playerPourcentageTicketsLabel = NodePath("../Decors/Ecran_ticket/Control/CenterContainer/jeanjacques")
 r_playerPourcentageTicketsProgressBar = NodePath("../Decors/Ecran_ticket/Control/TextureProgressBar")
-r_endLabel = NodePath("../Decors/Control/EndLabel")
 tasticket = NodePath("../Decors/Bocal_bg/Bocal_bg3/Ticket_tas")
 spawner = NodePath("../Spawner")
 a = NodePath("../Decors/jaugecombo")
 label_combos = [NodePath("../Decors/Combo/Label"), NodePath("../Decors/Combo/Label2")]
+r_endMenu = NodePath("../Control")
+r_endText = NodePath("../Control/VBoxContainer/EndLabel")
+r_endLabel = NodePath("../Control/VBoxContainer/TimeLabel2")
+_retryButton = NodePath("../Control/VBoxContainer/RetryButton")
+_menuButton = NodePath("../Control/VBoxContainer/MenuButton")
+_quitButton = NodePath("../Control/VBoxContainer/QuitButton")
 
 [node name="Grid" parent="." unique_id=14147166 node_paths=PackedStringArray("MainGameScene") instance=ExtResource("38_8iax6")]
 position = Vector2(779, 736)
@@ -2156,3 +2184,114 @@ offset_bottom = 1065.0
 [node name="MoleEventManager" parent="." unique_id=1872972971 node_paths=PackedStringArray("_grid", "_fxWindow") instance=ExtResource("45_ucurr")]
 _grid = NodePath("../Grid")
 _fxWindow = NodePath("../Fenetre_fx")
+
+[node name="Control" type="Control" parent="." unique_id=1367085833]
+z_index = 4000
+layout_mode = 3
+anchors_preset = 0
+offset_left = -803.0
+offset_top = 1180.0
+offset_right = -763.0
+offset_bottom = 1220.0
+
+[node name="EndBulle" type="MarginContainer" parent="Control" unique_id=1269396811]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 1413.0
+offset_top = -1153.0
+offset_right = 2074.0
+offset_bottom = -294.15002
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control/EndBulle" unique_id=501413552]
+layout_mode = 2
+texture = ExtResource("82_kgsdy")
+patch_margin_left = 45
+patch_margin_top = 45
+patch_margin_right = 45
+patch_margin_bottom = 45
+
+[node name="TextureRect" type="TextureRect" parent="Control/EndBulle/NinePatchRect" unique_id=526774495]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -374.00098
+offset_top = -248.55
+offset_right = -0.00024414063
+offset_bottom = 63.450012
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("83_pah7u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=512769502]
+layout_mode = 0
+offset_left = 1532.0001
+offset_top = -1104.0
+offset_right = 1742.0001
+offset_bottom = -719.0
+scale = Vector2(1.9136845, 1.9536844)
+alignment = 1
+
+[node name="EndLabel" type="Label" parent="Control/VBoxContainer" unique_id=398675769]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Victory"
+label_settings = SubResource("LabelSettings_kgsdy")
+horizontal_alignment = 1
+
+[node name="TimeLabel2" type="Label" parent="Control/VBoxContainer" unique_id=564391430]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "0:25"
+label_settings = SubResource("LabelSettings_kgsdy")
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Control/VBoxContainer" unique_id=508753927]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = " "
+icon = ExtResource("84_pah7u")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="MenuButton" type="Button" parent="Control/VBoxContainer" unique_id=980362605]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = " "
+icon = ExtResource("85_qp7i2")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=1958449977]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = " "
+icon = ExtResource("86_n7chd")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Control2" type="Control" parent="." unique_id=178896905]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control2" unique_id=1880805200]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 18.0
+offset_right = 356.0
+offset_bottom = 87.0
+theme_override_font_sizes/font_size = 50
+text = "00:00"
+vertical_alignment = 2
+
+[connection signal="pressed" from="Control/VBoxContainer/RetryButton" to="GameUIManager" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/MenuButton" to="GameUIManager" method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/QuitButton" to="GameUIManager" method="_on_quit_button_pressed"]

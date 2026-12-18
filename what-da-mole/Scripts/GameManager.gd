@@ -25,6 +25,7 @@ var mouse_sensitivity: float = 1.0
 var _ticketNumberCurrent: int = 500
 var _gameDurationCurrent: float = 500
 var _comboCurrent: float = 0.0
+var _isEnd: bool = false
 
 @export_category("Sounds")
 @export var _ticketGainSound: SoundData
@@ -38,6 +39,12 @@ signal e_comboUpdate
 
 
 func _ready() -> void:
+	_isEnd = false
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("UI"), false)
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("SFX"), false)
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Ambiance"), false)
+
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_playerTickets = 0
 	_comboCurrent = 0.0
@@ -47,9 +54,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_gameDurationCurrent -= delta
-	if (_gameDurationCurrent <= 0):
+	if (_gameDurationCurrent <= 0 && !_isEnd):
 		EndGame()
+	else:
+		_gameDurationCurrent -= delta
 
 	# Baisse de la barre de combo chaque seconde
 	if _comboCurrent > 0.0 and _comboDecayPerSecond > 0.0:
@@ -68,8 +76,9 @@ func TicketGain(ticketAmount: int):
 
 	e_ticketUpdate.emit()
 
-	if (_ticketNumberCurrent <= 0):
+	if (_ticketNumberCurrent <= 0 && !_isEnd):
 		EndGame()
+		_isEnd = true
 
 
 func CanAfford(ticketAmount: int) -> bool:
@@ -119,6 +128,8 @@ func _modify_combo(delta_value: float) -> void:
 		e_comboUpdate.emit()
 		#Pi mettre code feedback combo ici je dirai
 
+func GetTimer()-> float:
+	return _gameDurationCurrent
 
 func GetComboMultiplier() -> int:
 	return int(_comboCurrent / _comboGap) + 1
@@ -139,3 +150,10 @@ func GetGlobalTickets() -> int:
 
 func GetPlayerTickets() -> int:
 	return _playerTickets
+
+func Reset():
+	_isEnd = false
+	_playerTickets = 0
+	_comboCurrent = 0.0
+	_ticketNumberCurrent = _TICKET_NUMBER
+	_gameDurationCurrent = _GAME_DURATION

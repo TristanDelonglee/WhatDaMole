@@ -7,13 +7,21 @@ enum TimerTypes {REMAINING, ELAPSED}
 @export var r_playerTicketsLabel: Label
 @export var r_playerPourcentageTicketsLabel: Label
 @export var r_playerPourcentageTicketsProgressBar: TextureProgressBar
-@export var r_endLabel: Label
 @export var tasticket: Sprite2D
 @export var spawner: Node
 @export var r_comboProgressBar: Range
 @export var r_comboMultiplierLabel: Label
 @export var a :Sprite2D
 @export var label_combos : Array[Label]
+
+@export var r_endMenu : Control
+@export var r_endText : Label
+@export var r_endLabel: Label
+
+
+@export var _retryButton : Button
+@export var _menuButton : Button
+@export var _quitButton : Button
 
 var ticketPourcentageCompletion: int = ((GameManager._playerTickets) / float(GameManager._TICKET_NUMBER) * 100)
 @export_category("UI Parameters")
@@ -24,7 +32,8 @@ var ticket_remaining_dettached
 
 
 func _ready() -> void:
-	SoundPlayerManager._startAmbiance = true
+	r_endMenu.visible = false
+	# SoundPlayerManager._startAmbiance = true
 	spawner.wavenature.connect(_updatestate)
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
@@ -58,15 +67,23 @@ func ProcessTimer():
 	if (!r_timerLabel):
 		return
 	if (_timerType == TimerTypes.REMAINING):
-		r_timerLabel.text = str(snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 0.001))
+		var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+		r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
 	else:
-		r_timerLabel.text = str(snapped(GameManager._gameDurationCurrent, 0.001))
+		var gameDuration: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+		r_timerLabel.text = str(gameDuration / 60) + ":" + str(gameDuration % 60)
 
 
 func EndGame() -> void:
-	# r_timerLabel.text = "end"
-	#r_endLabel.visible = true
-	print("End game")
+	var gameDuration = GameManager.GetTimer()
+	if(gameDuration <= 0):
+		r_endText.text = "Victory"
+	else:
+		r_endText.text = "Defeat"
+
+	var gameDurationText: int = snapped(GameManager._GAME_DURATION - GameManager._gameDurationCurrent, 1)
+	r_endLabel.text = str(gameDurationText / 60) + ":" + str(gameDurationText % 60)
+	r_endMenu.visible = true
 
 
 # Crée une barre et un label temporaires si aucun nœud n'est assigné dans l'inspecteur
@@ -200,3 +217,19 @@ func _on_game_manager_e_ticket_update() -> void:
 			#r_playerPourcentageTicketsProgressBar.value = ticketPourcentageCompletion
 		#tasticket.position.y = tasticket.position.y - (GameManager._playerTickets * 0.5)
 	pass
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
+	pass # Replace with function body.
+
+func _on_menu_button_pressed() -> void:
+	GameManager.Reset()
+	SoundPlayerManager.Reset()
+	get_tree().change_scene_to_file("res://Scenes/MainMenu_test.tscn")
+	pass # Replace with function body.
+
+func _on_retry_button_pressed() -> void:
+	GameManager.Reset()
+	SoundPlayerManager.Reset()
+	get_tree().change_scene_to_file("res://Scenes/MainGameScene.tscn")
+	pass # Replace with function body.
