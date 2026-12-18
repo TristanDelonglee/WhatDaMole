@@ -785,16 +785,15 @@ _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
-[sub_resource type="Resource" id="Resource_m15sb"]
-script = ExtResource("19_wnrib")
-_sounds = Array[AudioStream]([ExtResource("20_jsp78"), ExtResource("21_w0j25"), ExtResource("22_x5f0u"), ExtResource("23_clow6")])
-_bus = &"UI"
-metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+[sub_resource type="Resource" id="Resource_f3qum"]
+script = ExtResource("40_dlgdata")
+_speaker = 0
+_text = "Watch out for the Dark-Mole; hitting it resets your combo to 0!"
+metadata/_custom_type_script = "uid://mig7imu1npvw"
 
 [sub_resource type="Resource" id="Resource_gs06k"]
 script = ExtResource("19_wnrib")
 _sounds = Array[AudioStream]([ExtResource("20_wg5sl")])
-_bus = &"UI"
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
@@ -1666,7 +1665,7 @@ _slots = [NodePath("ShopSlot1"), NodePath("ShopSlot2"), NodePath("ShopSlot3")]
 _eventManager = NodePath("ShopEventManager")
 _descriptionBubble = NodePath("BullesInfoShop")
 _buySound = SubResource("Resource_3m183")
-_unlockSound = SubResource("Resource_m15sb")
+_unlockSound = SubResource("Resource_f3qum")
 _errorSound = SubResource("Resource_gs06k")
 
 [node name="ShopEventManager" type="Node" parent="Decors/Shop" unique_id=658475985 node_paths=PackedStringArray("_hammer", "_grid", "_spawner")]
