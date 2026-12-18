@@ -109,9 +109,7 @@ func _ready() -> void:
 	_apply_impact_size()
 
 
-func _exit_tree() -> void:
-	# Réaffiche le curseur système si on quitte la scène de jeu (ex. : retour au menu)
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 
 
 func _update_mouse_visibility() -> void:
@@ -122,7 +120,7 @@ func _update_mouse_visibility() -> void:
 	if current_scene != null and current_scene.name == "MainGameScene":
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
 
 # Met à jour la position du curseur et synchronise le curseur système pour les boutons UI

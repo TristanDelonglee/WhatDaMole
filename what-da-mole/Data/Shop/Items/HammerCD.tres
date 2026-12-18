@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="1_qjsmn"]
 [ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="2_jgvy5"]
-[ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="3_2nexf"]
+[ext_resource type="Texture2D" uid="uid://dia667qq2wk7o" path="res://Assets/sprite_peluches/Plush_Couldown.png" id="3_qjsmn"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="4_v8dr3"]
 
 [sub_resource type="Resource" id="Resource_8iax6"]
@@ -15,5 +15,5 @@ metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 script = ExtResource("4_v8dr3")
 _displayName = "Hammer Cooldown Upgrade"
 _description = "Reduce the time between hits from your hammer"
-_icon = ExtResource("3_2nexf")
+_icon = ExtResource("3_qjsmn")
 _effects = Array[ExtResource("1_qjsmn")]([SubResource("Resource_8iax6")])

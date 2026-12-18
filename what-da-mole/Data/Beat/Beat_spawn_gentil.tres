@@ -23,5 +23,5 @@ script = ExtResource("3_1gsht")
 _wavesNumber = 4
 _moleComposition = Array[ExtResource("1_emlx7")]([SubResource("Resource_maq6a"), SubResource("Resource_q14m2")])
 _moleNumberMin = 5
-_moleNumberMax = 5
+_moleNumberMax = 10
 metadata/_custom_type_script = "uid://dvkc5bni44c2n"

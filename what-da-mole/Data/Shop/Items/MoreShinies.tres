@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3 uid="uid://hmf1kraifthk"]
+
+[ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="1_f57xg"]
+[ext_resource type="Resource" uid="uid://rcvulbagwmhb" path="res://Data/Moles/RareMole.tres" id="2_r6tsb"]
+[ext_resource type="PackedScene" uid="uid://b04oaab6e5no4" path="res://Prefabs/mole.tscn" id="3_cgo1e"]
+[ext_resource type="Script" uid="uid://c0qcaaqrkl0l8" path="res://Scripts/Shop/Effects/UnlockMoleEffectData.gd" id="4_4qgxv"]
+[ext_resource type="Texture2D" uid="uid://cgbwh6hsal5wk" path="res://Assets/sprite_peluches/Plsuh_AngelMole.png" id="5_tfgk1"]
+[ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="6_tiew7"]
+
+[sub_resource type="Resource" id="Resource_l7kqg"]
+script = ExtResource("4_4qgxv")
+_moleData = ExtResource("2_r6tsb")
+_spawnWeight = 0.1
+metadata/_custom_type_script = "uid://c0qcaaqrkl0l8"
+
+[resource]
+script = ExtResource("6_tiew7")
+_displayName = "Shiny Mole Magnet"
+_description = "Increase the odds for Shiny Moles to spawn"
+_icon = ExtResource("5_tfgk1")
+_price = 620
+_effects = Array[ExtResource("1_f57xg")]([SubResource("Resource_l7kqg")])
+metadata/_custom_type_script = "uid://dww023kskit8m"

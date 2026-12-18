@@ -29,5 +29,6 @@ _displayName = "Tank"
 _icon = ExtResource("2_huoam")
 _healthMultiplier = 2.0
 _lifeCooldownMultiplier = 1.3
+_bonusTickets = 10
 _hitSound = SubResource("Resource_de88g")
 _dieSound = SubResource("Resource_6kh47")
