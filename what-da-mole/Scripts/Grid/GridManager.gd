@@ -93,6 +93,47 @@ func UpdateEnabledCells() -> void:
 			r_enabledCellsTab.append(cell)
 	pass
 
+# Retourne les coordonnées (x = colonne, y = ligne) d'une cellule, ou (-1, -1) si introuvable
+func GetCellCoords(cell: CellManager) -> Vector2i:
+	var index := r_cellsTab.find(cell)
+	if (index < 0 or _columnsNumberMax <= 0):
+		return Vector2i(-1, -1)
+	@warning_ignore("integer_division")
+	return Vector2i(index % _columnsNumberMax, index / _columnsNumberMax)
+
+# Retourne la cellule active à (row, column), ou null si hors limites / inactive
+func GetCellAt(row: int, column: int) -> CellManager:
+	if (row < 0 or row >= _rowsNumberMax or column < 0 or column >= _columnsNumberMax):
+		return null
+	var index := row * _columnsNumberMax + column
+	if (index < 0 or index >= r_cellsTab.size()):
+		return null
+	var cell := r_cellsTab[index]
+	if (cell == null or not cell._enabled):
+		return null
+	return cell
+
+# Retourne les cellules actives adjacentes (en croix par défaut, ou avec les diagonales)
+func GetAdjacentCells(cell: CellManager, includeDiagonals: bool = false) -> Array[CellManager]:
+	var result: Array[CellManager] = []
+	var coords := GetCellCoords(cell)
+	if (coords.x < 0):
+		return result
+
+	var directions: Array[Vector2i] = [
+		Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT
+	]
+	if (includeDiagonals):
+		directions.append_array([
+			Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)
+		])
+
+	for dir in directions:
+		var neighbor := GetCellAt(coords.y + dir.y, coords.x + dir.x)
+		if (neighbor != null):
+			result.append(neighbor)
+	return result
+
 # Generation grid tool
 func GenerateGrid() -> void:
 	if not Engine.is_editor_hint():
@@ -161,17 +202,14 @@ func GenerateGrid() -> void:
 # events
 func _on_increase_row_button_button_down() -> void:
 	IncreaseGridSize(false, true)
-	print("IncreaseGridSize row")
 	pass
 
 func _on_increase_column_button_button_down() -> void:
 	IncreaseGridSize(true, false)
-	print("IncreaseGridSize column")
 	pass
 
 func _on_increase_all_button_button_down() -> void:
 	IncreaseGridSize(true, true)
-	print("IncreaseGridSize both")
 	pass
 
 func _on_cell_mole_removed(cell: CellManager) -> void:

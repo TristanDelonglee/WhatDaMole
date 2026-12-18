@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MoleData" format=3 uid="uid://b71n12t1hf84d"]
+
+[ext_resource type="Script" uid="uid://b27uppbifp14c" path="res://Scripts/Mole/MoleData.gd" id="1_mole"]
+[ext_resource type="Script" uid="uid://cjf7yht1mjtgf" path="res://Scripts/Mole/Effects/MoleEffectData.gd" id="1_w225l"]
+[ext_resource type="Texture2D" uid="uid://dq1yc4blld5ig" path="res://Assets/Sprite_taupe/TaupeShield.png" id="2_huoam"]
+[ext_resource type="AudioStream" uid="uid://cfi6dgqcnopcc" path="res://Assets/Sounds/SFX/SFX_MOLE_SHIELD_DEAD.wav" id="2_seqwt"]
+[ext_resource type="Script" uid="uid://crkb20pt3ltdy" path="res://Scripts/Sound/SoundData.gd" id="3_ahqkq"]
+[ext_resource type="AudioStream" uid="uid://bdfiwa7ylp180" path="res://Assets/Sounds/SFX/SFX_MOLE_SHIELD_BLOCK.wav" id="4_yjgpi"]
+
+[sub_resource type="Resource" id="Resource_6kh47"]
+script = ExtResource("3_ahqkq")
+_sounds = Array[AudioStream]([ExtResource("2_seqwt")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[sub_resource type="Resource" id="Resource_de88g"]
+script = ExtResource("3_ahqkq")
+_sounds = Array[AudioStream]([ExtResource("4_yjgpi")])
+_pitchMin = 0.7999999999999999
+_pitchMax = 1.2
+metadata/_custom_type_script = "uid://crkb20pt3ltdy"
+
+[resource]
+script = ExtResource("1_mole")
+_displayName = "Tank"
+_icon = ExtResource("2_huoam")
+_healthMultiplier = 2.0
+_lifeCooldownMultiplier = 1.3
+_hitSound = SubResource("Resource_de88g")
+_dieSound = SubResource("Resource_6kh47")

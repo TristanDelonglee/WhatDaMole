@@ -5,16 +5,16 @@
 [ext_resource type="Script" uid="uid://c0qcaaqrkl0l8" path="res://Scripts/Shop/Effects/UnlockMoleEffectData.gd" id="3_7j8w4"]
 [ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="4_o1f0e"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="5_kclby"]
+[ext_resource type="Resource" uid="uid://bplr3ptkgc5nc" path="res://Data/Moles/NegativeMole.tres" id="6_negative"]
 
 [sub_resource type="Resource" id="Resource_unlock"]
 script = ExtResource("3_7j8w4")
-_molePrefab = ExtResource("2_58570")
+_moleData = ExtResource("6_negative")
 _spawnWeight = 0.5
 
 [resource]
 script = ExtResource("5_kclby")
-_id = &"unlock_mole"
-_displayName = "Nouvelle taupe"
+_displayName = "New mole"
 _description = "Add negatives mole."
 _icon = ExtResource("4_o1f0e")
 _price = 25
