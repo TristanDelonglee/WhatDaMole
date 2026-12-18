@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0hu2xi7uv84n"]
 
 [ext_resource type="Script" uid="uid://cufojfgng23ka" path="res://Scripts/UI/Settings.gd" id="1_qqnya"]
+[ext_resource type="AudioStream" uid="uid://b6h75oa4s8wt4" path="res://Assets/Sounds/UI/UI_SHOP_NOWAY.wav" id="2_bscdg"]
 [ext_resource type="PackedScene" uid="uid://b5uon08bxq3i3" path="res://Prefabs/hammerScene.tscn" id="2_hg628"]
 [ext_resource type="Texture2D" uid="uid://b7rj2cc68obj6" path="res://Assets_Option/PlaceHolder_Fond_Options.png" id="3_bdxpv"]
 [ext_resource type="Texture2D" uid="uid://dweu4r772tgrc" path="res://Assets_Option/Icone_Son.png" id="4_jpdgi"]
@@ -103,7 +104,7 @@ texture = ExtResource("19_viydq")
 expand_margin_top = 13.0
 expand_margin_bottom = 13.0
 
-[node name="Settings" type="Control" unique_id=1084285577]
+[node name="Settings" type="Control" unique_id=1084285577 node_paths=PackedStringArray("sensitivity_slider")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -111,6 +112,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qqnya")
+sensitivity_slider = NodePath("Options_Sens")
+_sound = ExtResource("2_bscdg")
+_volumeDiv = 15.0
 
 [node name="HammerScene" parent="." unique_id=1529440538 instance=ExtResource("2_hg628")]
 shadow_size_percent = 0.1
@@ -284,4 +288,12 @@ offset_right = 597.0
 offset_bottom = 1005.0
 text = "Back"
 
+[connection signal="drag_ended" from="Options_Master" to="." method="_on_options_master_drag_ended"]
+[connection signal="value_changed" from="Options_Master" to="." method="_on_options_master_value_changed"]
+[connection signal="drag_ended" from="Options_Ambiance" to="." method="_on_options_ambiance_drag_ended"]
+[connection signal="value_changed" from="Options_Ambiance" to="." method="_on_options_ambiance_value_changed"]
+[connection signal="drag_ended" from="Options_SFX" to="." method="_on_options_sfx_drag_ended"]
+[connection signal="value_changed" from="Options_SFX" to="." method="_on_options_sfx_value_changed"]
+[connection signal="drag_ended" from="Options_UI" to="." method="_on_options_ui_drag_ended"]
+[connection signal="value_changed" from="Options_UI" to="." method="_on_options_ui_value_changed"]
 [connection signal="pressed" from="BackBtn" to="." method="_on_back_btn_pressed"]

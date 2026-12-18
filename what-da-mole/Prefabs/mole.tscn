@@ -23,6 +23,7 @@
 [sub_resource type="Resource" id="Resource_3nbxp"]
 script = ExtResource("2_4aqsr")
 _sounds = Array[AudioStream]([ExtResource("4_vmtkg"), ExtResource("5_4mg83"), ExtResource("6_u2eam")])
+_bus = &"SFX"
 _pitchMin = 0.7999999999999999
 _pitchMax = 1.2999999999999998
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
@@ -30,6 +31,7 @@ metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 [sub_resource type="Resource" id="Resource_iylre"]
 script = ExtResource("2_4aqsr")
 _sounds = Array[AudioStream]([ExtResource("2_sxbte"), ExtResource("3_4v632"), ExtResource("4_x4nw8"), ExtResource("5_eopuq"), ExtResource("6_imh38")])
+_bus = &"SFX"
 _pitchMin = 0.8999999999999999
 _pitchMax = 1.1
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"

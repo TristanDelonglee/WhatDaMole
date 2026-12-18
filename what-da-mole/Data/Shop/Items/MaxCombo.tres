@@ -12,6 +12,9 @@ metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 
 [resource]
 script = ExtResource("2_c2qx4")
+_displayName = "Max Combo increase"
+_description = "Increase your Max Combo by 1"
 _icon = ExtResource("3_gasbk")
+_price = 900
 _effects = Array[ExtResource("1_ngcr3")]([SubResource("Resource_gasbk")])
 metadata/_custom_type_script = "uid://dww023kskit8m"

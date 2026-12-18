@@ -10,6 +10,7 @@
 [sub_resource type="Resource" id="Resource_8ywbo"]
 script = ExtResource("3_argju")
 _sounds = Array[AudioStream]([ExtResource("2_sdces")])
+_bus = &"SFX"
 metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [sub_resource type="Resource" id="Resource_combo"]

@@ -18,5 +18,6 @@ script = ExtResource("6_tiew7")
 _displayName = "Shiny Mole Magnet"
 _description = "Increase the odds for Shiny Moles to spawn"
 _icon = ExtResource("5_tfgk1")
+_price = 620
 _effects = Array[ExtResource("1_f57xg")]([SubResource("Resource_l7kqg")])
 metadata/_custom_type_script = "uid://dww023kskit8m"
