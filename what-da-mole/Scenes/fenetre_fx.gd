@@ -27,7 +27,11 @@ func _playfx(nmbr: int, corr: Vector2= Vector2(0.0,0.0), a=1):
 	if "emitting" in instance:
 		instance.emitting = true
 	if nmbr == 13 :
-		instance.set("amount", a)
+		var amnt = a 
+		if a == 0:
+			amnt = 1
+			pass
+		instance.set("amount", amnt)
 		pass
 		
 	add_child(instance)
