@@ -3,7 +3,7 @@ extends Node
 @export_category("References")
 @export var _ambianceSounds : AudioStream
 @export var _ambianceGain: float = 0.0
-@export var _ambianceBus: StringName = &"Ambiance"
+@export var _ambianceBusName: StringName = &"Ambiance"
 @export var _ambianceCooldownToDelete : float = 500
 
 var _ambiancePlayer : AudioStreamPlayer
@@ -39,7 +39,7 @@ func PlayAmbiance():
 
 	_ambiancePlayer.stream = _ambianceSounds
 	_ambiancePlayer.volume_db = _ambianceGain
-	_ambiancePlayer.bus = _ambianceBus
+	_ambiancePlayer.bus = _ambianceBusName
 
 	_ambiancePlayer.finished.connect(_ambiancePlayer.queue_free)
 	_ambiancePlayer.play()
