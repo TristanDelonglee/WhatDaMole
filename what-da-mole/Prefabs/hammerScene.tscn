@@ -52,10 +52,12 @@ script = ExtResource("1_tp1xr")
 idle_texture = ExtResource("2_toass")
 strike_texture = ExtResource("3_kouor")
 follow_smoothness = 20.0
-shadow_target_size = 3.0
+hitbox_generosity = 1.1
+hammer_growth_ratio = 0.1
 shadow_size_percent = 100.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1866437712]
+scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=250575795]
 shape = SubResource("CircleShape2D_n26dh")
