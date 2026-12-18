@@ -24,6 +24,7 @@ var ticket_remaining_dettached
 
 
 func _ready() -> void:
+	SoundPlayerManager._startAmbiance = true
 	spawner.wavenature.connect(_updatestate)
 	if (r_playerTicketsLabel):
 		r_playerTicketsLabel.text = str(ticketPourcentageCompletion) + "%"
@@ -176,7 +177,6 @@ func _on_game_manager_e_combo_update() -> void:
 				pass
 			n.text = "x" + str(GameManager.GetComboMultiplier())
 			pass
-
 
 func _on_game_manager_e_ticket_update() -> void:
 	ticketPourcentageCompletion = 100 - ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 100)
