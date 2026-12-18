@@ -30,7 +30,7 @@ func _ready() -> void:
 	if (r_playerPourcentageTicketsLabel && r_playerPourcentageTicketsProgressBar):
 		r_playerPourcentageTicketsLabel.text = str(GameManager._playerTickets) + " tickets"
 		r_playerPourcentageTicketsProgressBar.value = 100
-
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN   
 	_setup_fallback_combo_ui()
 	_on_game_manager_e_combo_update()
 

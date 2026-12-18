@@ -6,6 +6,8 @@ extends Node2D
 
 var _is_button_busy: bool = false
 
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _trigger_button_strike(anim_name: String) -> void:
 	if _is_button_busy:

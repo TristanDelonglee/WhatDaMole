@@ -8,11 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://b6y40oiaas7t8" path="res://Assets/sprite_mainmenu/play.png" id="3_tuo55"]
 [ext_resource type="Texture2D" uid="uid://btai10187aqoi" path="res://Assets/sprite_mainmenu/play_outline.png" id="4_6b6a7"]
 [ext_resource type="Texture2D" uid="uid://cp5u63n0gwx0h" path="res://Assets/Sprite_enviro/Machine.png" id="4_iijgc"]
-[ext_resource type="Texture2D" uid="uid://cxfxt8xjrwgx4" path="res://Assets/UI Menu/Option.png" id="8_tggdq"]
+[ext_resource type="Texture2D" uid="uid://drw3afgxuuak" path="res://Assets/UI Menu/IMG_2148.png" id="9_iijgc"]
 [ext_resource type="Texture2D" uid="uid://cfrg8lvku3oda" path="res://Assets/UI Menu/Option over jaune.png" id="9_vqxag"]
-[ext_resource type="Texture2D" uid="uid://c31walb0n35hf" path="res://Assets/UI Menu/OptionOver.png" id="10_qe277"]
 [ext_resource type="Texture2D" uid="uid://sgrv4iklvmsc" path="res://Assets/UI Menu/Quit.png" id="11_ngamk"]
 [ext_resource type="Texture2D" uid="uid://sa0h5sy7d1g6" path="res://Assets/UI Menu/Credit.png" id="11_qe277"]
+[ext_resource type="Texture2D" uid="uid://cbeyt8y3q755h" path="res://Assets/UI Menu/IMG_2149.png" id="11_yifru"]
 [ext_resource type="Texture2D" uid="uid://bq2nyx6xgcnh" path="res://Assets/UI Menu/QuitOver.png" id="12_3nmh2"]
 [ext_resource type="Texture2D" uid="uid://bpboihjcyuubn" path="res://Assets/UI Menu/CreditOver.png" id="12_ngamk"]
 
@@ -425,14 +425,14 @@ texture_hover = ExtResource("4_6b6a7")
 
 [node name="Button_option" type="TextureButton" parent="Control2" unique_id=872769347]
 layout_mode = 0
-offset_left = 1145.0
-offset_top = 285.0
-offset_right = 3065.0
-offset_bottom = 1475.0
+offset_left = 1100.0
+offset_top = 340.0
+offset_right = 4940.0
+offset_bottom = 2500.0
 scale = Vector2(0.2, 0.2)
-texture_normal = ExtResource("8_tggdq")
+texture_normal = ExtResource("9_iijgc")
 texture_pressed = ExtResource("9_vqxag")
-texture_hover = ExtResource("10_qe277")
+texture_hover = ExtResource("11_yifru")
 
 [node name="Button_quit" type="TextureButton" parent="Control2" unique_id=879041768]
 layout_mode = 0
@@ -459,6 +459,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
