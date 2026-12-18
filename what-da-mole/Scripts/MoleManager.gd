@@ -7,6 +7,10 @@ class_name MoleManager
 
 @export_category("fx")
 @export var fx_array: Array[PackedScene]
+@export var explo_fx : PackedScene
+@export var ShieldSupport : PackedScene
+@export var ShieldTank : Node2D
+@export var Wrong_fx : PackedScene
 
 @export_category("Sounds")
 @export var _appearSound: SoundData
@@ -22,9 +26,9 @@ class_name MoleManager
 @export var _positionOffset: Vector2 = Vector2(0, -1)
 @export var _ticketNumberBase: int = 1
 @export var _isNegaMole: bool = false
-@export var explo_fx : PackedScene
-@export var ShieldSupport : PackedScene
-@export var ShieldTank : Node2D
+
+
+
 
 
 var _isDead: bool = false
@@ -141,7 +145,9 @@ func Die():
 		if _moleData._displayName == "Explosive":
 			var exploinstance = explo_fx.instantiate()
 			add_child(exploinstance)
-			fxWindow._mediumshake()
+		if (_moleData._displayName) == "Negative":
+			var wrongfx = Wrong_fx.instantiate()
+			add_child(wrongfx)
 		pass
 	if (_moleData != null && _eventManager != null):
 		print(_moleData._displayName)

@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://b22qwt0fbub1r" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS_2.wav" id="5_4mg83"]
 [ext_resource type="AudioStream" uid="uid://dahh7a82pfyru" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_4.wav" id="5_eopuq"]
 [ext_resource type="AudioStream" uid="uid://h6tjqod6ws4k" path="res://Assets/Sounds/SFX/SFX_MOLE_DEAD_5.wav" id="6_imh38"]
+[ext_resource type="PackedScene" uid="uid://c26nvasrfxd7x" path="res://Assets/FX_scenes/wrong_taupe.tscn" id="6_mkwve"]
 [ext_resource type="AudioStream" uid="uid://lifu3wghbqx5" path="res://Assets/Sounds/SFX/SFX_MOLE_APPEARS_3.wav" id="6_u2eam"]
 [ext_resource type="Shader" uid="uid://gq3aab6o652f" path="res://Assets/shaders/Squiggle.gdshader" id="9_eopuq"]
 [ext_resource type="PackedScene" uid="uid://cb0nxg6u2ppa" path="res://Assets/FX_scenes/explosion_bombe.tscn" id="13_4mg83"]
@@ -265,14 +266,15 @@ script = ExtResource("1_u6efl")
 Anim = NodePath("AnimationPlayer")
 _sprite = NodePath("Alien")
 fx_array = Array[PackedScene]([ExtResource("2_eopuq"), ExtResource("3_imh38")])
+explo_fx = ExtResource("13_4mg83")
+ShieldSupport = ExtResource("14_u2eam")
+ShieldTank = NodePath("Shield")
+Wrong_fx = ExtResource("6_mkwve")
 _appearSound = SubResource("Resource_3nbxp")
 _dieSound = SubResource("Resource_iylre")
 _lifeCooldown = 2.0
 _desappearCooldown = 0.7
 _positionOffset = Vector2(0, 0)
-explo_fx = ExtResource("13_4mg83")
-ShieldSupport = ExtResource("14_u2eam")
-ShieldTank = NodePath("Shield")
 
 [node name="Alien" type="Sprite2D" parent="." unique_id=1355600532]
 z_index = 1
