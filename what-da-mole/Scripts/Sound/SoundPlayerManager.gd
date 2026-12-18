@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 		_ambianceCooldownToDelete -= delta
 	
 	if(_ambianceCooldownToDelete <= 0 && _ambiancePlayer):
-		_ambiancePlayer.stop()
+		# _ambiancePlayer.stop()
 		_ambiancePlayer.is_queued_for_deletion()
 
 	if(!_isStartedAmbiance && _startAmbiance):
