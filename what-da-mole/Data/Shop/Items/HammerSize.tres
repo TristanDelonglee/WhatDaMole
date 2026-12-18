@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="1_glvfi"]
 [ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="2_pivi8"]
-[ext_resource type="Texture2D" uid="uid://dt31bs5qvjcvi" path="res://Assets/sprite_peluches/IMG_4354.webp" id="3_eqghg"]
+[ext_resource type="Texture2D" uid="uid://dalkp8dy04kdt" path="res://Assets/sprite_peluches/Plush_BiggerHammer.png" id="3_ixspd"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="4_1o1uo"]
 
 [sub_resource type="Resource" id="Resource_r7gjv"]
@@ -14,5 +14,5 @@ metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 script = ExtResource("4_1o1uo")
 _displayName = "Hammer Size Upgrade"
 _description = "Increase the area of effect of your hammer"
-_icon = ExtResource("3_eqghg")
+_icon = ExtResource("3_ixspd")
 _effects = Array[ExtResource("1_glvfi")]([SubResource("Resource_r7gjv")])

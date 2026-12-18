@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://00iavakwta0u" path="res://Scripts/Shop/ShopEffectData.gd" id="1_ipgye"]
 [ext_resource type="Script" uid="uid://c8fbensp4rb4o" path="res://Scripts/Shop/Effects/StatEffectData.gd" id="2_mduyb"]
-[ext_resource type="Texture2D" uid="uid://dgnk41pkfrk7a" path="res://Assets/sprite_peluches/IMG_4344.webp" id="3_iv3hq"]
+[ext_resource type="Texture2D" uid="uid://bix2t0uaog8ud" path="res://Assets/sprite_peluches/Plush_Tickets.png" id="3_ipgye"]
 [ext_resource type="Script" uid="uid://dww023kskit8m" path="res://Scripts/Shop/ShopItemData.gd" id="4_513fn"]
 
 [sub_resource type="Resource" id="Resource_oev7u"]
@@ -14,6 +14,6 @@ metadata/_custom_type_script = "uid://c8fbensp4rb4o"
 script = ExtResource("4_513fn")
 _displayName = "Fortune's plush"
 _description = "Gain 1 more ticket per Mole"
-_icon = ExtResource("3_iv3hq")
+_icon = ExtResource("3_ipgye")
 _price = 20
 _effects = Array[ExtResource("1_ipgye")]([SubResource("Resource_oev7u")])
