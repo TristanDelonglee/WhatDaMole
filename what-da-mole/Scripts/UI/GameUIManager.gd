@@ -102,12 +102,12 @@ func _on_game_manager_e_combo_update() -> void:
 	var actualCombo = GameManager.GetComboMultiplier()
 	
 	if(actualCombo == 0):
-		a.texture = null
+		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/combojauge_empty.png")
 	else:
 		a.texture = load("res://Assets/Sprite_enviro/combo_jauge/" + str(clamp(actualCombo, 1, 8)) + ".png")
-		for n in actualCombo - 1:
+		for n in actualCombo :
 			%Fenetre_fx._playfx(n + 5)
-		
+
 	if r_comboMultiplierLabel:
 		r_comboMultiplierLabel.text = "x" + str(GameManager.GetComboMultiplier())
 		
