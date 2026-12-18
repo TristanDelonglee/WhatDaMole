@@ -34,7 +34,8 @@ script = ExtResource("1_vghhu")
 emitters = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=772012327]
-position = Vector2(307, 974)
+z_index = 500
+position = Vector2(333, 325)
 emitting = false
 texture = ExtResource("2_ww7ib")
 lifetime = 0.5
@@ -43,7 +44,8 @@ explosiveness = 0.7
 process_material = SubResource("ParticleProcessMaterial_y3uby")
 
 [node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=342643015]
-position = Vector2(1359, 976)
+z_index = 500
+position = Vector2(1222, 328)
 emitting = false
 texture = ExtResource("2_ww7ib")
 lifetime = 0.5
