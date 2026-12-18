@@ -15,5 +15,5 @@ script = ExtResource("4_x1m58")
 _displayName = "Grid extension"
 _description = "Add 1 row & column"
 _icon = ExtResource("3_8hai1")
-_price = 520
+_price = 540
 _effects = Array[ExtResource("1_6afgj")]([SubResource("Resource_grid")])

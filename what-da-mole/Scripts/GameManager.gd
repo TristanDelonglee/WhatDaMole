@@ -121,7 +121,7 @@ func _modify_combo(delta_value: float) -> void:
 
 
 func GetComboMultiplier() -> int:
-	return int(_comboCurrent / _comboGap)
+	return int(_comboCurrent / _comboGap) + 1
 
 
 func GetComboCurrent() -> float:

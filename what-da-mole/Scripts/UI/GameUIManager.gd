@@ -179,7 +179,7 @@ func _on_game_manager_e_combo_update() -> void:
 
 
 func _on_game_manager_e_ticket_update() -> void:
-	ticketPourcentageCompletion = ((GameManager._playerTickets) / float(GameManager._TICKET_NUMBER) * 100)
+	ticketPourcentageCompletion = 100 - ((GameManager._ticketNumberCurrent) / float(GameManager._TICKET_NUMBER) * 100)
 	if (r_playerTicketsLabel):
 		#r_playerTicketsLabel.text = str((GameManager._playerTickets/ GameManager._TICKET_NUMBER)*100)+ "%"
 		r_playerTicketsLabel.text = str(ticketPourcentageCompletion)+ "%"
