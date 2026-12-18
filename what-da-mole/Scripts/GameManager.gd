@@ -14,10 +14,8 @@ var mouse_sensitivity: float = 1.0
 # @export var _SPAWNER: Node
 
 @export_category("Combo Parameters")
-@export var _comboMax: float = 100.0
-@export var _thresholdX2: float = 25.0
-@export var _thresholdX3: float = 55.0
-@export var _thresholdX4: float = 85.0
+@export var _comboNbMax: int = 10
+@export var _comboGap: float = 30.0
 @export var _comboGainPerMole: float = 12.0
 @export var _comboDecayPerSecond: float = 4.0
 @export var _comboPenaltyEscape: float = 15.0
@@ -116,20 +114,14 @@ func PenalizeComboNegaMole() -> void:
 
 func _modify_combo(delta_value: float) -> void:
 	var previous := _comboCurrent
-	_comboCurrent = clampf(_comboCurrent + delta_value, 0.0, _comboMax)
+	_comboCurrent = clampf(_comboCurrent + delta_value, 0.0, _comboNbMax * _comboGap)
 	if not is_equal_approx(previous, _comboCurrent):
 		e_comboUpdate.emit()
 		#Pi mettre code feedback combo ici je dirai
 
 
 func GetComboMultiplier() -> int:
-	if _comboCurrent >= _thresholdX4:
-		return 4
-	elif _comboCurrent >= _thresholdX3:
-		return 3
-	elif _comboCurrent >= _thresholdX2:
-		return 2
-	return 1
+	return int(_comboCurrent / _comboGap)
 
 
 func GetComboCurrent() -> float:
@@ -137,7 +129,7 @@ func GetComboCurrent() -> float:
 
 
 func GetComboMax() -> float:
-	return _comboMax
+	return _comboGap * _comboNbMax
 
 
 # Getter / Setter

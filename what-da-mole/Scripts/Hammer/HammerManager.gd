@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 class_name HammerManager
 
 # Récupère les noeuds de la scène
@@ -25,12 +25,40 @@ class_name HammerManager
 @export var return_duration: float = 0.5
 # Dégâts envoyés à la cible
 @export var hammer_damage: int = 1
-# Rayon de base en pixels
+# Rayon de base en pixels (correspondant à l'ombre avant shadow_visual_scale)
 @export var base_radius: float = 16.0
+# Multiplicateur visuel de base de l'ombre (3.0 conserve la taille actuelle)
+@export var shadow_visual_scale: float = 3.0:
+	set(value):
+		shadow_visual_scale = maxf(value, 0.1)
+		if is_node_ready():
+			_apply_impact_size()
+# Multiplicateur de générosité de la zone de frappe par rapport à l'ombre (ex. 1.2 = +20 %)
+@export var hitbox_generosity: float = 1.2:
+	set(value):
+		hitbox_generosity = maxf(value, 0.1)
+		if is_node_ready():
+			_apply_impact_size()
+# Ratio de croissance du marteau par rapport à l'ombre (0.08 = 12x moins vite que l'ombre)
+@export var hammer_growth_ratio: float = 0.08:
+	set(value):
+		hammer_growth_ratio = maxf(value, 0.0)
+		if is_node_ready():
+			_apply_impact_size()
+# Plafond d'agrandissement du sprite du marteau (1.35 = +35 % maximum par rapport à la taille initiale)
+@export var hammer_max_scale_multiplier: float = 1.35:
+	set(value):
+		hammer_max_scale_multiplier = maxf(value, 1.0)
+		if is_node_ready():
+			_apply_impact_size()
+# Multiplicateur appliqué au bonus de taille reçu depuis le shop
+@export var shop_size_upgrade_multiplier: float = 2.0
+# Gain minimal de taille garanti à chaque achat positif dans le shop
+@export var shop_size_min_step: float = 0.4
 # Multiplicateur de taille de la zone d'impact et de l'ombre
 @export var shadow_target_size: float = 1.0:
 	set(value):
-		shadow_target_size = value
+		shadow_target_size = maxf(value, 0.1)
 		if is_node_ready():
 			_apply_impact_size()
 @export var shadow_size_percent: float = 0.1
@@ -48,8 +76,13 @@ var strike_target: Vector2 = Vector2.ZERO
 var return_start_pos: Vector2 = Vector2.ZERO
 var state_elapsed: float = 0.0
 
+var shadow_shape_node: CollisionShape2D = null
 var shadow_circle: CircleShape2D
+var query_circle: CircleShape2D
+var root_base_scale: Vector2 = Vector2.ONE
 var shadow_sprite_base_scale: Vector2 = Vector2.ONE
+var shadow_pop_multiplier: float = 1.0
+var _shadow_pop_tween: Tween = null
 
 # Position virtuelle du curseur à l'écran (pilotée par GameManager.mouse_sensitivity)
 var virtual_mouse_screen_pos: Vector2 = Vector2.ZERO
@@ -60,7 +93,8 @@ func _ready() -> void:
 	# Affiche le curseur système partout sauf dans MainGameScene (sans le piéger)
 	_update_mouse_visibility()
 	_update_mouse_visibility.call_deferred()
-	shadow_area.scale = Vector2.ONE
+
+	root_base_scale = scale
 
 	if shadow_sprite:
 		shadow_sprite_base_scale = shadow_sprite.scale
@@ -165,30 +199,47 @@ func _process(delta: float) -> void:
 				current_state = State.FOLLOW
 
 
-# Applique la taille de l'ombre
+# Applique la taille de l'ombre en accord avec shadow_visual_scale, shadow_target_size et l'effet pop d'achat
 func _apply_visual_scales(_current_shadow_factor: float) -> void:
 	if shadow_sprite:
-		shadow_sprite.scale = shadow_sprite_base_scale * 3
+		shadow_sprite.scale = shadow_sprite_base_scale * shadow_visual_scale * shadow_target_size * shadow_pop_multiplier
+
+
+# Calcule le facteur d'agrandissement très réduit et plafonné du marteau
+func _get_hammer_scale_factor() -> float:
+	var raw_factor := 1.0 + (shadow_target_size - 1.0) * hammer_growth_ratio
+	return clampf(raw_factor, 0.25, hammer_max_scale_multiplier)
+
+
+# Effet visuel de rebond sur l'ombre lors d'un achat d'agrandissement
+func _play_shadow_upgrade_pop() -> void:
+	if _shadow_pop_tween != null and _shadow_pop_tween.is_valid():
+		_shadow_pop_tween.kill()
+	shadow_pop_multiplier = 1.25
+	_shadow_pop_tween = create_tween()
+	_shadow_pop_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_shadow_pop_tween.tween_property(self, "shadow_pop_multiplier", 1.0, 0.25)
 
 
 # Prépare ou récupère la forme circulaire de shadow_area
 func _setup_shadow_shape() -> void:
-	var shape_node: CollisionShape2D = null
+	shadow_shape_node = null
 	for child in shadow_area.get_children():
 		if child is CollisionShape2D:
-			shape_node = child
+			shadow_shape_node = child
 			break
 
-	if shape_node == null:
-		shape_node = CollisionShape2D.new()
-		shadow_area.add_child(shape_node)
+	if shadow_shape_node == null:
+		shadow_shape_node = CollisionShape2D.new()
+		shadow_area.add_child(shadow_shape_node)
 
-	if shape_node.shape is CircleShape2D:
-		shadow_circle = shape_node.shape.duplicate() as CircleShape2D
+	if shadow_shape_node.shape is CircleShape2D:
+		shadow_circle = shadow_shape_node.shape.duplicate() as CircleShape2D
 	else:
 		shadow_circle = CircleShape2D.new()
 
-	shape_node.shape = shadow_circle
+	shadow_shape_node.shape = shadow_circle
+	query_circle = CircleShape2D.new()
 
 
 # Modifie dynamiquement la taille de la zone d'impact
@@ -196,11 +247,18 @@ func update_impact_size(new_size: float) -> void:
 	shadow_target_size = new_size
 
 
-# Applique le rayon physique et les échelles visuelles sans réassigner shadow_target_size
+# Applique le rayon physique, la taille de l'ombre et la croissance réduite du marteau
 func _apply_impact_size() -> void:
+	var hammer_factor := _get_hammer_scale_factor()
+
+	# Le marteau grandit beaucoup moins vite que l'ombre, sans perturber les animations de $Pivot
+	scale = root_base_scale * hammer_factor
+	if shadow_area:
+		shadow_area.scale = Vector2.ONE / hammer_factor
+
 	if shadow_circle == null:
 		_setup_shadow_shape()
-	shadow_circle.radius = base_radius * shadow_target_size
+	shadow_circle.radius = base_radius * shadow_visual_scale * shadow_target_size * hitbox_generosity
 
 	if current_state == State.FOLLOW:
 		_apply_visual_scales(shadow_target_size * shadow_size_percent)
@@ -213,6 +271,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if current_state == State.FOLLOW and not _is_clicking_shop():
 			_start_strike(shadow_area.get_global_mouse_position())
+
 
 # Vérifie si le curseur se trouve sur un élément ou la zone de la boutique
 func _is_clicking_shop() -> bool:
@@ -243,6 +302,7 @@ func _is_clicking_shop() -> bool:
 
 	return false
 
+
 # Remonte les parents du collider pour voir s'il appartient à un script du dossier Shop
 func _is_shop_node(node: Node) -> bool:
 	var current: Node = node
@@ -255,7 +315,7 @@ func _is_shop_node(node: Node) -> bool:
 		current = current.get_parent()
 	return false
 
-# Démarre la frappe
+
 # Démarre la frappe
 func _start_strike(target_pos: Vector2, is_gameplay_hit: bool = true) -> void:
 	strike_target = target_pos
@@ -305,21 +365,26 @@ func _start_return() -> void:
 		anim_player.play("return")
 
 
-# Détecte toutes les taupes présentes dans shadow_area ($Area2D)
+# Détecte toutes les taupes présentes dans shadow_area ($Area2D) en coordonnées monde réelles
 func _notify_targets_at(center_pos: Vector2) -> void:
-	if shadow_circle == null:
+	if shadow_circle == null or query_circle == null:
 		_setup_shadow_shape()
+
+	var query_center: Vector2 = shadow_shape_node.global_position if shadow_shape_node != null else center_pos
+	var world_scale: Vector2 = shadow_shape_node.global_scale if shadow_shape_node != null else shadow_area.global_scale
+	var radius_scale: float = maxf(absf(world_scale.x), absf(world_scale.y))
+	query_circle.radius = shadow_circle.radius * radius_scale
 
 	var space_state := shadow_area.get_world_2d().direct_space_state
 	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = shadow_circle
-	query.transform = Transform2D(0.0, center_pos)
+	query.shape = query_circle
+	query.transform = Transform2D(0.0, query_center)
 	query.collision_mask = shadow_area.collision_mask
 	query.collide_with_bodies = true
 	query.collide_with_areas = true
 	query.exclude = [shadow_area.get_rid()]
 
-	var results := space_state.intersect_shape(query, 32)
+	var results := space_state.intersect_shape(query, 128)
 	var hit_targets: Array[Node] = []
 
 	for item in results:
@@ -358,7 +423,14 @@ func IncreaseDamage(amount: int) -> void:
 	hammer_damage += amount
 
 func IncreaseHammerSize(size: float) -> void:
-	self.scale = Vector2(self.scale.x + size, self.scale.y + size)
+	var previous_size: float = shadow_target_size
+	var delta_size: float = size * shop_size_upgrade_multiplier
+	if size > 0.0:
+		delta_size = maxf(delta_size, shop_size_min_step)
+	# Le setter de shadow_target_size appelle automatiquement _apply_impact_size()
+	shadow_target_size = maxf(shadow_target_size + delta_size, 0.1)
+	_play_shadow_upgrade_pop()
+	print("Ombre : %.2f -> %.2f | Marteau : x%.2f" % [previous_size, shadow_target_size, _get_hammer_scale_factor()])
 
 func IncreaseReturnDuration(duration: float) -> void:
 	return_duration += duration

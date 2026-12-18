@@ -26,13 +26,10 @@ metadata/_custom_type_script = "uid://crkb20pt3ltdy"
 
 [node name="GameManager" type="Node" unique_id=1314821280]
 script = ExtResource("1_1smtt")
-_GAME_DURATION = 420.0
-_TICKET_NUMBER = 4800
-_comboMax = 80.0
-_thresholdX2 = 20.0
-_thresholdX3 = 40.0
-_thresholdX4 = 60.0
-_comboGainPerMole = 2.0
+_GAME_DURATION = 500.0
+_TICKET_NUMBER = 10000
+_comboNbMax = 9
+_comboGainPerMole = 10.0
 _comboDecayPerSecond = 0.0
 _comboPenaltyEscape = 1.0
 _comboPenaltyMiss = 0.0

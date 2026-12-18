@@ -63,7 +63,7 @@ visible = false
 
 [node name="wrongTaupe" parent="." unique_id=1497194416 instance=ExtResource("4_66b2a")]
 visible = false
-position = Vector2(955, 498)
+position = Vector2(954, 498)
 
 [node name="Combo1" parent="." unique_id=1935370620 instance=ExtResource("7_to37r")]
 visible = false
